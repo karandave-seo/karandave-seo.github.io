@@ -85,11 +85,12 @@
       --paper: #f6f5f0;
       --tile: #ffffff;
       --tile-alt: #eceae2;
-      --lime: #d9f99d;
-      --ink: #14211d;
-      --muted: #52605b;
+      --coral: #ffedd5;
+      --coral-border: #fb923c;
+      --ink: #1c1917;
+      --muted: #57534e;
       --line: #dedbd0;
-      --accent: #166534;
+      --accent: #c2410c;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -127,8 +128,8 @@
     }
 
     .topbar.is-scrolled {
-      box-shadow: 0 10px 30px -12px rgba(20, 33, 29, 0.14);
-      border-color: rgba(20, 33, 29, 0.14);
+      box-shadow: 0 10px 30px -12px rgba(28, 25, 23, 0.14);
+      border-color: rgba(28, 25, 23, 0.14);
     }
 
     .brand {
@@ -179,9 +180,9 @@
       justify-content: space-between;
     }
 
-    .tile-lime {
-      background: var(--lime);
-      border-color: #bef264;
+    .tile-coral {
+      background: var(--coral);
+      border-color: var(--coral-border);
     }
 
     .tile-soft {
@@ -278,6 +279,14 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 0.75rem;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+    }
+
+    .cap-card:hover {
+      transform: translateY(-3px);
+      background-color: var(--tile);
+      box-shadow: 0 12px 26px -12px rgba(28, 25, 23, 0.14);
+      border-color: var(--coral-border);
     }
 
     .cap-card h3 {
@@ -308,6 +317,14 @@
       font-weight: 600;
       padding: 0.25rem 0.6rem;
       border-radius: 999px;
+      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .cap-tag:hover {
+      transform: translateY(-1px);
+      background-color: var(--coral);
+      border-color: var(--coral-border);
+      color: var(--ink);
     }
 
     /* 5-Step Approach Grid (Step 5) */
@@ -334,8 +351,8 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       color: var(--accent);
-      background: var(--lime);
-      border: 1px solid #bef264;
+      background: var(--coral);
+      border: 1px solid var(--coral-border);
       padding: 0.18rem 0.52rem;
       border-radius: 999px;
       width: fit-content;
@@ -354,7 +371,7 @@
       line-height: 1.48;
     }
 
-    /* Experience & Education inside Lime Tile */
+    /* Experience & Education inside Coral Tile */
     .exp-stack {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -363,8 +380,8 @@
     }
 
     .exp-card {
-      background: rgba(255, 255, 255, 0.55);
-      border: 1px solid rgba(20, 33, 29, 0.14);
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(194, 65, 12, 0.22);
       border-radius: 15px;
       padding: 0.95rem 1.1rem;
     }
@@ -390,30 +407,30 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--ink);
-      opacity: 0.75;
+      opacity: 0.78;
     }
 
     .exp-desc {
       font-size: 0.88rem;
       color: var(--ink);
-      opacity: 0.88;
+      opacity: 0.9;
       line-height: 1.5;
     }
 
-    .lime-footer {
+    .coral-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 0.75rem;
       flex-wrap: wrap;
       padding-top: 0.85rem;
-      border-top: 1px dashed rgba(20, 33, 29, 0.22);
+      border-top: 1px dashed rgba(194, 65, 12, 0.32);
     }
 
-    .lime-note {
+    .coral-note {
       font-size: 0.84rem;
       color: var(--ink);
-      opacity: 0.85;
+      opacity: 0.88;
       font-weight: 500;
     }
 
@@ -484,6 +501,13 @@
       padding: 0.85rem 1rem;
       font-size: 0.88rem;
       color: var(--muted);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .case-box:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px -10px rgba(28, 25, 23, 0.14);
+      border-color: var(--coral-border);
     }
 
     .case-box strong {
@@ -555,38 +579,20 @@
       text-decoration: underline;
       text-underline-offset: 3px;
     }
-.cap-card {
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
-    }
-
-    .cap-card:hover {
-      transform: translateY(-3px);
-      background-color: var(--tile);
-      box-shadow: 0 12px 26px -12px rgba(20, 33, 29, 0.14);
-      border-color: rgba(20, 33, 29, 0.24);
-    }
-
-    .cap-tag {
-      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-    }
-
-    .cap-tag:hover {
-      transform: translateY(-1px);
-      background-color: var(--lime);
-      border-color: #bef264;
-      color: var(--ink);
-    }
 
     @media (prefers-reduced-motion: reduce) {
       .cap-card,
-      .cap-tag {
+      .cap-tag,
+      .case-box {
         transition: none;
       }
       .cap-card:hover,
-      .cap-tag:hover {
+      .cap-tag:hover,
+      .case-box:hover {
         transform: none;
       }
     }
+
     @media (max-width: 960px) {
       .approach-grid { grid-template-columns: repeat(2, 1fr); }
     }
@@ -692,7 +698,7 @@
             Certified in <a href="https://ahrefs.com/academy/certificate/6e52d1c975794d499a972223feb83484" target="_blank" rel="noopener noreferrer" style="color: var(--ink); text-decoration: underline; text-underline-offset: 3px;">Ahrefs' Marketing Platform</a> (August 2026), working daily with GSC, GA4, Looker Studio, Semrush, Ahrefs, Screaming Frog, Odoo, and WordPress.
           </div>
 
-          <div class="case-box" style="background: var(--lime); border-color: #bef264; color: var(--ink);">
+          <div class="case-box" style="background: var(--coral); border-color: var(--coral-border); color: var(--ink);">
             <strong style="color: var(--ink);">Open Opportunities</strong>
             Available for SEO, digital marketing, and market research roles, academic/industry collaborations, and select project work.
             <div style="margin-top: 0.65rem; font-size: 0.85rem; font-weight: 600;">
@@ -911,8 +917,9 @@
           </div>
         </div>
       </section>
-      <!-- 06. Experience & Education Lime Tile -->
-      <section id="experience" class="tile tile-lime span-12">
+
+      <!-- 06. Experience & Education Coral Tile -->
+      <section id="experience" class="tile tile-coral span-12">
         <div>
           <span class="eyebrow" style="color: var(--ink);">Background &amp; Credentials</span>
           <h2>Experience &amp; Education</h2>
@@ -937,8 +944,8 @@
             </div>
           </div>
         </div>
-        <div class="lime-footer">
-          <span class="lime-note">Full career &amp; academic record</span>
+        <div class="coral-footer">
+          <span class="coral-note">Full career &amp; academic record</span>
           <a href="resume.html" class="btn btn-sm">View Resume &rarr;</a>
         </div>
       </section>
