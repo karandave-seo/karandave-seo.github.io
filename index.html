@@ -182,7 +182,7 @@
 
     .tile-coral {
       background: var(--coral);
-      border-color: var(--coral-border);
+      border-color: var(--line);
     }
 
     .tile-soft {
@@ -260,7 +260,7 @@
       text-underline-offset: 3px;
     }
 
-    .anchor-link:hover { color: var(--accent); }
+    .anchor-link:hover { color: var(--ink); }
 
     /* Dedicated What I Can Do Grid (Step 4) */
     .cap-grid {
@@ -286,7 +286,7 @@
       transform: translateY(-3px);
       background-color: var(--tile);
       box-shadow: 0 12px 26px -12px rgba(28, 25, 23, 0.14);
-      border-color: var(--coral-border);
+      border-color: var(--line);
     }
 
     .cap-card h3 {
@@ -322,8 +322,8 @@
 
     .cap-tag:hover {
       transform: translateY(-1px);
-      background-color: var(--coral);
-      border-color: var(--coral-border);
+      background-color: var(--tile-alt);
+      border-color: var(--line);
       color: var(--ink);
     }
 
@@ -472,7 +472,7 @@
     .text-link {
       font-size: 0.88rem;
       font-weight: 700;
-      color: var(--accent);
+      color: var(--ink);
       text-decoration: none;
     }
 
@@ -508,7 +508,7 @@
     .case-box:hover {
       transform: translateY(-3px);
       box-shadow: 0 10px 24px -10px rgba(28, 25, 23, 0.14);
-      border-color: var(--coral-border);
+      border-color: var(--line);
     }
 
     .case-box strong {
@@ -546,6 +546,59 @@
       color: var(--muted);
       font-size: 0.9rem;
       max-width: 78ch;
+    }
+
+    /* Projects & Research: dark, high-contrast treatment */
+    #research {
+      background: #262626;
+      border-color: #3B3B3B;
+      color: #F5F5F5;
+    }
+
+    #research h2,
+    #research h3,
+    #research .case-box strong {
+      color: #FFFFFF;
+    }
+
+    #research .eyebrow,
+    #research .lead,
+    #research .project-summary {
+      color: #D0D0D0;
+    }
+
+    #research .project-card {
+      background: #303030;
+      border-color: #484848;
+      color: #E8E8E8;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+    }
+
+    #research .case-box {
+      background: #3B3B3B;
+      border-color: #505050;
+      color: #E2E2E2;
+    }
+
+    #research .case-box:hover {
+      border-color: #666666;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+    }
+
+    #research .case-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    #research .case-list li {
+      list-style: none;
+      padding-left: 0;
+      margin: 0.2rem 0;
+    }
+
+    #research .case-list li::marker {
+      content: "";
     }
 
     /* Tools & Tech Stack Tile */
@@ -727,7 +780,7 @@
             Certified in <a href="https://ahrefs.com/academy/certificate/6e52d1c975794d499a972223feb83484" target="_blank" rel="noopener noreferrer" style="color: var(--ink); text-decoration: underline; text-underline-offset: 3px;">Ahrefs' Marketing Platform</a> (August 2026), working daily with GSC, GA4, Looker Studio, Semrush, Ahrefs, Screaming Frog, Odoo, and WordPress.
           </div>
 
-          <div class="case-box" style="background: var(--coral); border-color: var(--coral-border); color: var(--ink);">
+          <div class="case-box" style="background: var(--coral); border-color: var(--line); color: var(--ink);">
             <strong style="color: var(--ink);">Open Opportunities</strong>
             Available for SEO, digital marketing, and market research roles, academic/industry collaborations, and select project work.
             <div style="margin-top: 0.65rem; font-size: 0.85rem; font-weight: 600;">
