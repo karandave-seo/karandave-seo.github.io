@@ -97,7 +97,7 @@
     html { scroll-behavior: smooth; }
 
     body {
-      background: var(--paper);
+      background: #F5F4F1;
       color: var(--ink);
       font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
       line-height: 1.6;
@@ -198,6 +198,15 @@
 
     .tile-soft {
       background: var(--tile-alt);
+    }
+
+    /* Hero section color treatment */
+    .hero-main {
+      background: #FFFFFF;
+    }
+
+    .hero-glance {
+      background: #ECEAE4;
     }
 
     .span-8 { grid-column: span 8; }
@@ -719,7 +728,7 @@
 
     <main class="bento-grid">
             <!-- 01. Hero Tile -->
-      <section class="tile span-8">
+      <section class="tile hero-main span-8">
         <div>
           <span class="eyebrow">SEO &bull; Marketing Analytics &bull; Consumer Research</span>
           <h1>Practical SEO &amp; Growth Backed by Data</h1>
@@ -735,7 +744,7 @@
       </section>
 
       <!-- At a Glance Tile -->
-      <aside class="tile tile-soft span-4">
+      <aside class="tile hero-glance span-4">
         <span class="eyebrow">At a Glance</span>
         <ul class="anchor-list">
           <li>
