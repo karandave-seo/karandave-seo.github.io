@@ -520,6 +520,34 @@
       margin-bottom: 0.25rem;
     }
 
+    .project-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .project-card {
+      background: var(--tile);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1.2rem;
+    }
+
+    .project-card h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.18rem;
+      line-height: 1.3;
+      margin: 0.55rem 0 0.3rem;
+      color: var(--ink);
+    }
+
+    .project-summary {
+      color: var(--muted);
+      font-size: 0.9rem;
+      max-width: 78ch;
+    }
+
     /* Tools & Tech Stack Tile */
     .stack-grid {
       display: grid;
@@ -613,7 +641,7 @@
         <a href="#about">About</a>
         <a href="#capabilities">Capabilities</a>
         <a href="#approach">Approach</a>
-        <a href="case-studies.html">Projects</a>
+        <a href="#research">Projects</a>
         <a href="resume.html">Resume</a>
         <a href="https://www.linkedin.com/in/karan-dave-984a883a8/" target="_blank" rel="noopener noreferrer" class="pill-cta">LinkedIn</a>
       </nav>
@@ -631,7 +659,7 @@
         </div>
         <div>
           <a href="#capabilities" class="btn">What I Work On</a>
-          <a href="case-studies.html" class="btn btn-outline">Projects &amp; Research</a>
+          <a href="#research" class="btn btn-outline">Projects &amp; Research</a>
           <a href="resume.html" class="btn btn-outline">Resume</a>
         </div>
       </section>
@@ -864,57 +892,116 @@
         </div>
       </section>
 
-      <!-- 05. Featured Projects & Research (Step 6) -->
-   <section id="research" class="tile span-12">
-  <div class="case-header">
-    <div>
-      <span class="eyebrow">Applied Work &bull; Projects &amp; Research</span>
-      <h2>Projects &amp; Research Studies</h2>
-    </div>
-    <a href="case-studies.html" class="text-link">Full Case Studies &rarr;</a>
-  </div>
+      <!-- 05. Projects & Research -->
+      <section id="research" class="tile span-12">
+        <div class="case-header">
+          <div>
+            <span class="eyebrow">Applied work &bull; Projects &amp; research</span>
+            <h2>Projects &amp; research</h2>
+            <p class="lead" style="margin-bottom: 0.25rem; max-width: 78ch;">
+              Selected SEO work and research projects, outlining the context, work carried out, and practical focus of each project.
+            </p>
+          </div>
+        </div>
 
-  <div class="case-points">
-    <div class="case-box" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem;">
-      <div>
-        <span class="step-num" style="margin-bottom: 0.55rem;">Local &amp; Technical SEO &bull; Odoo</span>
-        <h3 style="font-family: 'Fraunces', serif; font-size: 1.05rem; color: var(--ink); margin-bottom: 0.35rem;">
-          Shree Swaminarayan Jewellers
-        </h3>
-        <p>
-          Worked on local search visibility, Google Business Profile optimization, on-page structure, JSON-LD schema, and Looker Studio reporting for Chandkheda and Tragad store pages on Odoo.
-        </p>
-      </div>
-      <a href="case-studies.html" class="text-link" style="font-size: 0.84rem;">Read Breakdown &rarr;</a>
-    </div>
+        <div class="project-list">
+          <article class="project-card">
+            <div>
+              <span class="step-num">Local &amp; retail SEO &bull; Odoo</span>
+              <h3>Shree Swaminarayan Jewellers</h3>
+              <p class="project-summary">Local search optimization and reporting for the Chandkheda and Tragad store pages.</p>
+            </div>
+            <div class="case-points">
+              <div class="case-box">
+                <strong>Challenge</strong>
+                Strengthen local search visibility, establish clear entity signals across showroom locations, and bring organic search and website engagement data into a unified reporting view.
+              </div>
+              <div class="case-box">
+                <strong>Work carried out</strong>
+                <ul class="case-list">
+                  <li>Reviewed and optimized Google Business Profile listings, including NAP consistency.</li>
+                  <li>Worked on on-page structure and custom <code>LocalBusiness</code> and <code>Organization</code> JSON-LD markup on Odoo pages.</li>
+                  <li>Created Looker Studio reporting using Google Search Console and GA4 data.</li>
+                </ul>
+              </div>
+              <div class="case-box">
+                <strong>Tools &amp; focus</strong>
+                Odoo, Google Business Profile, JSON-LD, Google Search Console, GA4, and Looker Studio. Focused on local discovery, indexing hygiene, and ongoing performance monitoring.
+              </div>
+            </div>
+          </article>
 
-    <div class="case-box" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem;">
-      <div>
-        <span class="step-num" style="margin-bottom: 0.55rem;">Consumer Research &bull; Ahmedabad</span>
-        <h3 style="font-family: 'Fraunces', serif; font-size: 1.05rem; color: var(--ink); margin-bottom: 0.35rem;">
-          EV Two-Wheeler Buyer Factors
-        </h3>
-        <p>
-          Researched purchase drivers for electric two-wheelers in Ahmedabad using primary and secondary data, focusing on upfront cost, charging access, and buyer trust.
-        </p>
-      </div>
-      <a href="case-studies.html" class="text-link" style="font-size: 0.84rem;">Read Findings &rarr;</a>
-    </div>
+          <article class="project-card">
+            <div>
+              <span class="step-num">Technical &amp; on-page SEO &bull; B2B</span>
+              <h3>B2B service architecture at SHALIGRAM</h3>
+              <p class="project-summary">Technical audits, keyword intent clustering, and service-page optimization across WordPress and Odoo.</p>
+            </div>
+            <div class="case-points">
+              <div class="case-box">
+                <strong>Challenge</strong>
+                Improve the organization and search focus of B2B service content, while reviewing crawlability, internal linking, metadata, and structured data.
+              </div>
+              <div class="case-box">
+                <strong>Work carried out</strong>
+                <ul class="case-list">
+                  <li>Reviewed XML sitemaps, <code>robots.txt</code>, canonicals, metadata, and indexing signals.</li>
+                  <li>Grouped target keywords using Hub-and-Spoke clustering and mapped them to search intent.</li>
+                  <li>Worked on JSON-LD markup, on-page copy, and heading hierarchy.</li>
+                </ul>
+              </div>
+              <div class="case-box">
+                <strong>Tools &amp; focus</strong>
+                WordPress, Odoo, Google Search Console, GA4, Semrush, Ahrefs, Screaming Frog, and Rank Math. Deliverables included audit findings, content briefs, and ongoing search performance tracking.
+              </div>
+            </div>
+          </article>
 
-    <div class="case-box" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem;">
-      <div>
-        <span class="step-num" style="margin-bottom: 0.55rem;">Marketing Strategy &bull; AI</span>
-        <h3 style="font-family: 'Fraunces', serif; font-size: 1.05rem; color: var(--ink); margin-bottom: 0.35rem;">
-          AI in Marketing Models
-        </h3>
-        <p>
-          Compared Mechanical, Thinking, and Feeling AI applications across Meta, Amazon, Spotify, and Netflix to examine how data-driven targeting, recommendations, and engagement work in practice.
-        </p>
-      </div>
-      <a href="case-studies.html" class="text-link" style="font-size: 0.84rem;">Read Analysis &rarr;</a>
-    </div>
-  </div>
-</section>
+          <article class="project-card">
+            <div>
+              <span class="step-num">Consumer &amp; market research &bull; Ahmedabad</span>
+              <h3>Factors influencing electric two-wheeler purchases</h3>
+              <p class="project-summary">Research into the economic, practical, and brand-related factors that shape electric two-wheeler purchase decisions in Ahmedabad.</p>
+            </div>
+            <div class="case-points">
+              <div class="case-box">
+                <strong>Research objective</strong>
+                Examine the factors that influence buyer consideration and purchase decisions for electric two-wheelers in the Ahmedabad market.
+              </div>
+              <div class="case-box">
+                <strong>Factors examined</strong>
+                Upfront purchase price, running-cost savings, real-world battery range, charging convenience, service reliability, and brand trust.
+              </div>
+              <div class="case-box">
+                <strong>Research focus</strong>
+                Primary and secondary research, with survey analysis using Excel or Google Sheets. The work explored how cost-of-ownership clarity and confidence in range and charging may affect buyer consideration.
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div>
+              <span class="step-num">Marketing strategy &bull; AI research</span>
+              <h3>AI models and their role in marketing</h3>
+              <p class="project-summary">A comparative study of AI applications across Meta, Amazon, Spotify, and Netflix.</p>
+            </div>
+            <div class="case-points">
+              <div class="case-box">
+                <strong>Research objective</strong>
+                Explore how different AI capabilities and business models influence marketing activities, customer experience, and competitive positioning.
+              </div>
+              <div class="case-box">
+                <strong>Models examined</strong>
+                Compared Mechanical, Thinking, and Feeling AI concepts across advertising, retail recommendations, content discovery, and subscription engagement.
+              </div>
+              <div class="case-box">
+                <strong>Companies reviewed</strong>
+                Meta, Amazon, Spotify, and Netflix. The analysis considered personalization, targeting, recommendations, engagement, competition, and ethical considerations.
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
 
       <!-- 06. Experience & Education Coral Tile -->
       <section id="experience" class="tile tile-coral span-12">
