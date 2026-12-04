@@ -548,36 +548,42 @@
       max-width: 78ch;
     }
 
-    /* Projects & Research: dark, high-contrast treatment */
+    /* Projects & Research: white section with two dark card levels */
     #research {
-      background: #262626;
-      border-color: #3B3B3B;
-      color: #F5F5F5;
+      background: var(--tile);
+      border-color: var(--line);
+      color: var(--ink);
     }
 
-    #research h2,
-    #research h3,
-    #research .case-box strong {
-      color: #FFFFFF;
+    #research h2 {
+      color: var(--ink);
     }
 
     #research .eyebrow,
-    #research .lead,
-    #research .project-summary {
-      color: #D0D0D0;
+    #research .lead {
+      color: var(--muted);
     }
 
     #research .project-card {
-      background: #303030;
-      border-color: #484848;
-      color: #E8E8E8;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+      background: #262626;
+      border-color: #3B3B3B;
+      color: #F5F5F5;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+    }
+
+    #research .project-card h3,
+    #research .project-card .case-box strong {
+      color: #FFFFFF;
+    }
+
+    #research .project-card .project-summary {
+      color: #D0D0D0;
     }
 
     #research .case-box {
       background: #3B3B3B;
       border-color: #505050;
-      color: #E2E2E2;
+      color: #E8E8E8;
     }
 
     #research .case-box:hover {
