@@ -282,6 +282,24 @@
 
     .anchor-link:hover { color: var(--ink); }
 
+    /* About section: warm backdrop, white content card, soft info boxes */
+    #about {
+      background: #F3F1ED;
+      border-color: #E4E0D8;
+    }
+
+    #about .about-card {
+      background: #FFFFFF;
+      border: 1px solid #E8E5DE;
+      border-radius: 16px;
+      padding: 1.2rem;
+    }
+
+    #about .case-box {
+      background: #FAF9F6 !important;
+      border-color: #EAE7E0;
+    }
+
     /* Dedicated What I Can Do Grid (Step 4) */
     .cap-grid {
       display: grid;
@@ -772,6 +790,7 @@
 
       <!-- 02. Revised About Me Tile -->
       <section id="about" class="tile tile-soft span-12">
+        <div class="about-card">
         <div class="case-header">
           <div>
             <span class="eyebrow">About Me &bull; Marketing Mindset</span>
@@ -816,6 +835,7 @@
               <a href="https://www.linkedin.com/in/karan-dave-984a883a8/" target="_blank" rel="noopener noreferrer" style="color: var(--ink); text-decoration: underline; text-underline-offset: 3px;">LinkedIn</a>.
             </div>
           </div>
+        </div>
         </div>
       </section>
 
