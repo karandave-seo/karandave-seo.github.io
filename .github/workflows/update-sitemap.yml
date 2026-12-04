@@ -29,12 +29,17 @@ jobs:
             echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
 
             find . -name "*.html" -not -path "./.*" | sort | while read -r file; do
-              # Skip pages marked with noindex (such as resume.html)
+              # Skip pages marked noindex (such as resume.html).
               if grep -qi 'name="robots"[^>]*noindex' "$file"; then
                 continue
               fi
 
               clean_path="${file#./}"
+
+              # Google Search Console verification files are not content pages.
+              case "$clean_path" in
+                google*.html) continue ;;
+              esac
               if [ "$clean_path" = "index.html" ]; then
                 loc="$BASE_URL/"
               else
