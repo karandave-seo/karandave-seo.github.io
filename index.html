@@ -31,6 +31,7 @@
   <meta name="twitter:title" content="Karan Dave — SEO Analyst &amp; Marketing Analytics Portfolio" />
   <meta name="twitter:description" content="Digital marketing and SEO portfolio of Karan Dave, featuring B2B service optimization, local SEO projects, GSC and GA4 reporting, and market research work." />
   <meta name="twitter:image" content="https://karandave-seo.github.io/og-image.jpg" />
+  <meta name="twitter:image:alt" content="Karan Dave — Digital Marketing, SEO, Marketing Analytics &amp; Market Research" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,46 +39,71 @@
 
   <!-- Structured Data (Person Schema) -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": "https://karandave-seo.github.io/#person",
-    "name": "Karan Dave",
-    "url": "https://karandave-seo.github.io/",
-    "email": "mailto:davekaran955@gmail.com",
-    "sameAs": [
-      "https://www.linkedin.com/in/karandave-seo"
-    ],
-    "jobTitle": "SEO Analyst",
-    "description": "Digital marketing professional combining marketing principles, SEO, marketing analytics, and consumer research to identify growth opportunities and support data-driven business decisions.",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "SHALIGRAM",
-      "url": "https://www.shaligram.io/"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://karandave-seo.github.io/#website",
+      "url": "https://karandave-seo.github.io/",
+      "name": "Karan Dave",
+      "publisher": {
+        "@id": "https://karandave-seo.github.io/#person"
+      }
     },
-    "alumniOf": {
-      "@type": "EducationalOrganization",
-      "name": "Indus University"
+    {
+      "@type": "ProfilePage",
+      "@id": "https://karandave-seo.github.io/#profile",
+      "url": "https://karandave-seo.github.io/",
+      "name": "Karan Dave — SEO Analyst & Marketing Analytics Portfolio",
+      "isPartOf": {
+        "@id": "https://karandave-seo.github.io/#website"
+      },
+      "mainEntity": {
+        "@id": "https://karandave-seo.github.io/#person"
+      }
     },
-    "knowsAbout": [
-      "Digital Marketing",
-      "Search Engine Optimization (SEO)",
-      "Technical SEO",
-      "Marketing Analytics",
-      "Market & Consumer Research",
-      "Google Analytics 4",
-      "Google Search Console",
-      "Keyword Research & Clustering",
-      "JSON-LD Schema Markup",
-      "AI in Marketing"
-    ],
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Ahmedabad",
-      "addressRegion": "Gujarat",
-      "addressCountry": "IN"
+    {
+      "@type": "Person",
+      "@id": "https://karandave-seo.github.io/#person",
+      "name": "Karan Dave",
+      "url": "https://karandave-seo.github.io/",
+      "email": "mailto:davekaran955@gmail.com",
+      "sameAs": [
+        "https://www.linkedin.com/in/karandave-seo"
+      ],
+      "jobTitle": "SEO Analyst",
+      "description": "Digital marketing professional combining marketing principles, SEO, marketing analytics, and consumer research to identify growth opportunities and support data-driven business decisions.",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "SHALIGRAM",
+        "url": "https://www.shaligram.io/"
+      },
+      "alumniOf": {
+        "@type": "EducationalOrganization",
+        "name": "Indus University"
+      },
+      "knowsAbout": [
+        "Digital Marketing",
+        "Search Engine Optimization (SEO)",
+        "Technical SEO",
+        "Marketing Analytics",
+        "Market & Consumer Research",
+        "Google Analytics 4",
+        "Google Search Console",
+        "Keyword Research & Clustering",
+        "JSON-LD Schema Markup",
+        "AI in Marketing"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Ahmedabad",
+        "addressRegion": "Gujarat",
+        "addressCountry": "IN"
+      }
     }
-  }
+  ]
+}
   </script>
 
   <style>
@@ -1216,7 +1242,7 @@
 
       <!-- 07. Tools & Tech Stack Tile -->
       <section id="stack" class="tile tile-soft span-12">
-        <span class="eyebrow">Tools &amp; Tech Stack</span>
+        <h2 class="eyebrow" style="font-size: inherit; margin: 0;">Tools &amp; Tech Stack</h2>
         <div class="stack-grid">
           <div class="stack-group">
             <span class="stack-group-title">SEO &amp; Analytics</span>
