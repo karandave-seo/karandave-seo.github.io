@@ -12,6 +12,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: sitemap-main
+  cancel-in-progress: false
+
 jobs:
   build-sitemap:
     runs-on: ubuntu-latest
@@ -19,48 +23,61 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
 
       - name: Generate sitemap.xml
         run: |
-          BASE_URL="https://karandave-seo.github.io"
-          {
-            echo '<?xml version="1.0" encoding="UTF-8"?>'
-            echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import quote, urljoin
+          import subprocess
+          import xml.etree.ElementTree as ET
 
-            find . -name "*.html" -not -path "./.*" | sort | while read -r file; do
-              # Skip pages marked noindex (such as resume.html).
-              if grep -qi 'name="robots"[^>]*noindex' "$file"; then
-                continue
-              fi
+          base = "https://karandave-seo.github.io/"
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.excluded = False
+                  self.canonicals = []
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == "meta":
+                      name = (a.get("name") or "").lower()
+                      content = (a.get("content") or "").lower()
+                      if name in ("robots", "googlebot") and any(x in content.replace(",", " ").split() for x in ("noindex", "none")):
+                          self.excluded = True
+                      if (a.get("http-equiv") or "").lower() == "refresh":
+                          self.excluded = True
+                  if tag == "link" and "canonical" in (a.get("rel") or "").lower().split():
+                      if a.get("href"):
+                          self.canonicals.append(a["href"])
 
-              clean_path="${file#./}"
-
-              # Google Search Console verification files are not content pages.
-              case "$clean_path" in
-                google*.html) continue ;;
-              esac
-              if [ "$clean_path" = "index.html" ]; then
-                loc="$BASE_URL/"
-              elif [[ "$clean_path" == */index.html ]]; then
-                loc="$BASE_URL/${clean_path%index.html}"
-              else
-                loc="$BASE_URL/$clean_path"
-              fi
-
-              lastmod=$(git log -1 --format="%cs" -- "$file")
-              if [ -z "$lastmod" ]; then
-                lastmod=$(date -u +"%Y-%m-%d")
-              fi
-
-              echo "  <url>"
-              echo "    <loc>$loc</loc>"
-              echo "    <lastmod>$lastmod</lastmod>"
-              echo "  </url>"
-            done
-
-            echo '</urlset>'
-          } > sitemap.xml
+          root = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+          files = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")
+          for file in sorted(files):
+              p = Path(file)
+              if p.suffix.lower() != ".html" or any(part.startswith((".", "_")) for part in p.parts):
+                  continue
+              if p.name.lower() == "404.html" or (len(p.parts) == 1 and p.name.startswith("google")):
+                  continue
+              page = Page()
+              page.feed(p.read_text(encoding="utf-8"))
+              if page.excluded:
+                  continue
+              relative = file[:-len("index.html")] if p.name == "index.html" else file
+              loc = base + quote(relative, safe="/")
+              if any(urljoin(loc, c) != loc for c in page.canonicals):
+                  continue
+              entry = ET.SubElement(root, "url")
+              ET.SubElement(entry, "loc").text = loc
+              lastmod = subprocess.check_output(["git", "log", "-1", "--format=%cs", "--", file], text=True).strip()
+              if lastmod:
+                  ET.SubElement(entry, "lastmod").text = lastmod
+          ET.indent(root, space="  ")
+          Path("sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(root, encoding="unicode") + "\n", encoding="utf-8")
+          PY
 
       - name: Commit updated sitemap.xml
         run: |
