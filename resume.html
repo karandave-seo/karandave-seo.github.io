@@ -48,7 +48,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #FFF0F2;
+      background: rgba(255, 255, 255, 1);
       backdrop-filter: blur(0px);
       -webkit-backdrop-filter: blur(0px);
       border: 1px solid var(--line);
@@ -652,7 +652,7 @@
       const alpha = 1 - progress * (1 - minAlpha);
       const blur = progress * 12;
 
-      topbar.style.background = `rgba(255, 240, 242, ${alpha.toFixed(3)})`;
+      topbar.style.background = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
       topbar.style.backdropFilter = `blur(${blur.toFixed(1)}px)`;
       topbar.style.webkitBackdropFilter = `blur(${blur.toFixed(1)}px)`;
       topbar.classList.toggle('is-scrolled', window.scrollY > 8);
