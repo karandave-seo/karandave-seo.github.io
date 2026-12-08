@@ -312,12 +312,14 @@
     }
 
     /* Competencies & Tools */
-    .skill-group + .skill-group {
-      margin-top: 0.95rem;
-    }
+    .skill-group + .skill-group { margin-top: 0; }
+    .skill-group { min-width: 0; }
+    .skill-group-label { display: flex; align-items: center; gap: 0.5rem; position: relative; padding-bottom: 0.75rem; }
+    .skill-group-label svg { width: 20px; height: 20px; flex: 0 0 20px; }
+    .skill-group-label::after { content: ""; position: absolute; bottom: 0; left: 0; width: 44px; height: 3px; border-radius: 3px; background: #A8BED5; }
 
     .skill-group-label {
-      display: block;
+      display: flex;
       font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -704,7 +706,7 @@
         <h2>Core competencies &amp; technical stack</h2>
         <div class="bento-grid" style="margin-top: 0.25rem;">
           <div class="span-4 skill-group">
-            <span class="skill-group-label">Technical &amp; Local SEO</span>
+            <span class="skill-group-label"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span>Technical &amp; Local SEO</span></span>
             <div class="pill-wrap">
               <span class="pill">Technical Site Audits</span>
               <span class="pill">XML Sitemaps &amp; Robots.txt</span>
@@ -714,7 +716,7 @@
             </div>
           </div>
           <div class="span-4 skill-group">
-            <span class="skill-group-label">Analytics &amp; SEO Platforms</span>
+            <span class="skill-group-label"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5m0 14h16M8 15v-4m5 4V7m5 8V3"/></svg><span>Analytics &amp; SEO Platforms</span></span>
             <div class="pill-wrap">
               <span class="pill">Google Search Console</span>
               <span class="pill">Google Analytics 4 (GA4)</span>
@@ -726,7 +728,7 @@
             </div>
           </div>
           <div class="span-4 skill-group">
-            <span class="skill-group-label">Content, CMS &amp; Research</span>
+            <span class="skill-group-label"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg><span>Content, CMS &amp; Research</span></span>
             <div class="pill-wrap">
               <span class="pill">Keyword Research &amp; Clustering</span>
               <span class="pill">Search Intent Mapping</span>
