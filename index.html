@@ -859,6 +859,26 @@
       #capabilities h2, #capabilities h3, #capabilities .lead, #capabilities .cap-card p, #capabilities .eyebrow, #capabilities .cap-tag { color: CanvasText; }
       #capabilities .text-link { color: LinkText; }
     }
+    /* Floating cards: marketing approach only. */
+    @media screen {
+      #approach .approach-step {
+        background: #F8FBFD;
+        border-color: #DCE5EC;
+        box-shadow: 0 5px 12px rgba(38,59,80,.07), 0 12px 24px rgba(38,59,80,.08);
+        transition: transform .25s ease, box-shadow .25s ease;
+      }
+      #approach .approach-step h3 { color: #262626; }
+      #approach .approach-step p { color: #3B3B3B; }
+    }
+    @media screen and (hover: hover) and (prefers-reduced-motion: no-preference) {
+      #approach .approach-step:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 24px rgba(38,59,80,.13), 0 18px 30px rgba(38,59,80,.08);
+      }
+    }
+    @media screen and (forced-colors: active) {
+      #approach .approach-step { box-shadow: none; border-color: CanvasText; }
+    }
   </style>
 </head>
 <body>
