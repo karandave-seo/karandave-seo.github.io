@@ -17,7 +17,7 @@
       --paper: #f6f5f0;
       --tile: #ffffff;
       --tile-alt: #eceae2;
-      --lime: #d9f99d;
+      --lime: #EEF2F5;
       --ink: #14211d;
       --muted: #52605b;
       --line: #dedbd0;
@@ -115,7 +115,7 @@
 
     .tile-lime {
       background: var(--lime);
-      border-color: #bef264;
+      border-color: #DCE5EC;
     }
 
     .tile-soft {
@@ -245,8 +245,8 @@
     }
 
     .lime-entry {
-      background: rgba(255, 255, 255, 0.58);
-      border: 1px solid rgba(20, 33, 29, 0.14);
+      background: #F8FAFC;
+      border: 1px solid #E1E8EF;
       border-radius: 16px;
       padding: 1.1rem 1.2rem;
     }
@@ -332,7 +332,7 @@
     /* Project Highlights Grid */
     .project-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.85rem;
       margin-top: 0.25rem;
     }
@@ -415,10 +415,14 @@
         break-inside: avoid;
       }
       .tile-lime {
-        background: #f4fce3 !important;
+        background: #EEF2F5 !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
+    }
+    @media print {
+      .cv-entry, .project-box, .lime-entry, .skill-group { break-inside: avoid; }
+      a { color: #111 !important; }
     }
   </style>
 </head>
@@ -441,7 +445,7 @@
         <div>
           <span class="eyebrow">Curriculum Vitae</span>
           <h1>Karan Dave</h1>
-          <div class="role-sub">Technical SEO &bull; Digital Strategy &bull; Market Research</div>
+          <div class="role-sub">SEO Analyst &bull; Marketing Analytics &bull; Market Research</div>
           <p class="lead">
             SEO Analyst at SHALIGRAM with hands-on experience in technical SEO, B2B service-page optimization, local SEO, keyword research, structured data and search performance reporting. BBA graduate from Indus University with a background in marketing analytics and consumer research.
           </p>
@@ -463,6 +467,10 @@
           <li>
             <span class="meta-label">Current Organization</span>
             <a href="https://www.shaligram.io/" target="_blank" rel="noopener noreferrer" class="meta-link">SHALIGRAM</a> (SEO Analyst)
+          </li>
+          <li>
+            <span class="meta-label">Email</span>
+            <a href="mailto:davekaran955@gmail.com" class="meta-link">davekaran955@gmail.com</a>
           </li>
           <li>
             <span class="meta-label">Portfolio</span>
@@ -545,6 +553,8 @@
               <span class="pill">Google Search Console</span>
               <span class="pill">Google Analytics 4 (GA4)</span>
               <span class="pill">Semrush</span>
+              <span class="pill">Ahrefs</span>
+              <span class="pill">Screaming Frog</span>
               <span class="pill">Looker Studio</span>
               <span class="pill">Excel / Google Sheets</span>
             </div>
@@ -552,7 +562,9 @@
           <div class="span-4 skill-group">
             <span class="skill-group-label">Content, CMS &amp; Research</span>
             <div class="pill-wrap">
-              <span class="pill">Keyword Clustering</span>
+              <span class="pill">Keyword Research &amp; Clustering</span>
+              <span class="pill">Search Intent Mapping</span>
+              <span class="pill">On-Page SEO</span>
               <span class="pill">B2B Content Strategy</span>
               <span class="pill">Odoo CMS</span>
               <span class="pill">WordPress</span>
@@ -560,6 +572,12 @@
             </div>
           </div>
         </div>
+      </section>
+
+      <section class="tile span-12">
+        <span class="eyebrow">Professional development</span>
+        <h2>Certifications</h2>
+        <p><a href="https://ahrefs.com/academy/certificate/6e52d1c975794d499a972223feb83484" target="_blank" rel="noopener noreferrer" style="color: var(--ink); text-decoration: underline; text-underline-offset: 3px;">Ahrefs' Marketing Platform</a> — August 2026</p>
       </section>
 
       <!-- Selected Projects & Research Tile -->
