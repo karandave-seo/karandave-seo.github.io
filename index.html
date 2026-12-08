@@ -808,6 +808,8 @@
     #experience { background: #EAF2ED; }
     #experience .exp-card { background: #F8FCF9; border-color: #D5E2D9; }
     #experience .coral-footer { border-top-color: #C7D8CD; }
+      #stack .stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 640px) { #stack .stack-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -1216,21 +1218,31 @@
 
       <!-- 07. Tools & Tech Stack Tile -->
       <section id="stack" class="tile tile-soft span-12">
-        <span class="eyebrow">Tools &amp; Tech Stack</span>
+        <span class="eyebrow">Tools &amp; practical workflows</span>
+        <h2>Marketing tools and technologies</h2>
+        <p class="lead">Tools, platforms and workflows I use for search optimization, performance analysis, website management and research.</p>
         <div class="stack-grid">
           <div class="stack-group">
-            <span class="stack-group-title">SEO &amp; Analytics</span>
+            <span class="stack-group-title">SEO and search visibility</span>
             <div class="tool-pills">
               <span class="tool-pill">Google Search Console</span>
-              <span class="tool-pill">GA4</span>
               <span class="tool-pill">Semrush</span>
               <span class="tool-pill">Ahrefs</span>
               <span class="tool-pill">Screaming Frog</span>
               <span class="tool-pill">Rank Math SEO</span>
+              <span class="tool-pill">Google Business Profile</span>
             </div>
           </div>
           <div class="stack-group">
-            <span class="stack-group-title">CMS &amp; Technical</span>
+            <span class="stack-group-title">Analytics and reporting</span>
+            <div class="tool-pills">
+              <span class="tool-pill">GA4</span>
+              <span class="tool-pill">Looker Studio</span>
+              <span class="tool-pill">Excel / Google Sheets</span>
+            </div>
+          </div>
+          <div class="stack-group">
+            <span class="stack-group-title">CMS and technical technologies</span>
             <div class="tool-pills">
               <span class="tool-pill">Odoo</span>
               <span class="tool-pill">WordPress</span>
@@ -1240,12 +1252,9 @@
             </div>
           </div>
           <div class="stack-group">
-            <span class="stack-group-title">Research &amp; Workflows</span>
+            <span class="stack-group-title">Research and content workflows</span>
             <div class="tool-pills">
-              <span class="tool-pill">Looker Studio</span>
-              <span class="tool-pill">Excel / Sheets</span>
               <span class="tool-pill">Keyword Clustering</span>
-              <span class="tool-pill">Google Business Profile</span>
             </div>
           </div>
         </div>
