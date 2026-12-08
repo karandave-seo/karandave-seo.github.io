@@ -454,6 +454,23 @@
     .btn:hover, .btn-outline:hover, .pill-cta:hover { background: #3B3B3B; border-color: #3B3B3B; color: #FFFFFF !important; }
     .btn:focus-visible, .pill-cta:focus-visible { outline: 2px solid #262626; outline-offset: 3px; }
     @media print { .tile { background: #FFFFFF !important; } }
+    /* Liquid glass: screen-only, preserving the two-tone tile hierarchy. */
+    @media screen {
+      .tile {
+        background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(234,242,250,.86) 40%, rgba(212,231,245,.78) 85%, rgba(255,255,255,.88));
+        border-color: #D4E4EF;
+        box-shadow: inset 0 2px 3px #FFFFFF, inset 0 -3px 7px rgba(167,196,223,.21), 0 6px 18px rgba(105,137,164,.12);
+        color: #3B3B3B;
+      }
+      .tile.tile-light-background {
+        background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(245,249,253,.92) 40%, rgba(234,242,250,.78) 85%, rgba(255,255,255,.94));
+      }
+      .tile .eyebrow, .tile .meta-label, .tile .cv-date, .tile .skill-group-label { color: #475569; }
+    }
+    @media screen and (forced-colors: active) {
+      .tile, .tile.tile-light-background { background: Canvas; color: CanvasText; border-color: CanvasText; box-shadow: none; }
+      .tile .eyebrow, .tile .meta-label, .tile .cv-date, .tile .skill-group-label { color: CanvasText; }
+    }
   </style>
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
   <meta property="og:type" content="website" />
