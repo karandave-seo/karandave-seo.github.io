@@ -16,8 +16,8 @@
     :root {
       --paper: #FFFFFF;
       --tile: #ffffff;
-      --tile-alt: #FFFFFF;
-      --lime: #FFFFFF;
+      --tile-alt: #EAF2FA;
+      --lime: #EAF2FA;
       --ink: #262626;
       --muted: #3B3B3B;
       --line: #DCE5EC;
@@ -104,7 +104,7 @@
     }
 
     .tile {
-      background: var(--tile);
+      background: #EAF2FA;
       border: 1px solid var(--line);
       border-radius: 22px;
       padding: 1.65rem;
@@ -438,6 +438,7 @@
     h1, h2, h3 { color: var(--ink); }
     .btn:hover, .btn-outline:hover, .pill-cta:hover { background: #3B3B3B; border-color: #3B3B3B; color: #FFFFFF !important; }
     .btn:focus-visible, .pill-cta:focus-visible { outline: 2px solid #262626; outline-offset: 3px; }
+    @media print { .tile { background: #FFFFFF !important; } }
   </style>
 </head>
 <body>
