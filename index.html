@@ -760,7 +760,52 @@
       #approach { background: #FFF8F9; }
     #approach .approach-step { background: #FFFFFF; }
     #approach .step-num { background: #FFF8F9; color: #262626; border-color: #FFF8F9; }
-  </style>
+      #market-research {
+      background: #EEF2F5;
+      border-color: var(--line);
+      color: var(--ink);
+    }
+    #market-research h2,
+    #market-research .eyebrow,
+    #market-research .lead {
+      color: var(--ink);
+    }
+    #market-research .project-card {
+      background: #F8FBFD;
+      border-color: #E3EBF0;
+      color: #171717;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.10);
+    }
+    #market-research .project-card h3,
+    #market-research .project-card .case-box strong {
+      color: #171717;
+    }
+    #market-research .project-card .project-summary {
+      color: #242424;
+    }
+    #market-research .case-box {
+      background: #FFFFFF;
+      border-color: #E6E6E6;
+      color: #202020;
+    }
+    #market-research .case-box:hover {
+      border-color: #D8D8D8;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+    }
+    #market-research .case-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    #market-research .case-list li {
+      list-style: none;
+      padding-left: 0;
+      margin: 0.2rem 0;
+    }
+    #market-research .case-list li::marker {
+      content: "";
+    }
+</style>
 </head>
 <body>
   <div class="bento-wrap">
@@ -1012,20 +1057,7 @@
               <span class="cap-tag">Responsible AI Usage</span>
             </div>
           </div>
-<div class="cap-card">
-            <div>
-              <h3>Brand and business marketing</h3>
-              <p>Apply academic marketing frameworks to understand brand positioning, customer value and competitive differentiation.</p>
-            </div>
-            <div class="cap-tags">
-              <span class="cap-tag">Brand positioning</span>
-              <span class="cap-tag">Marketing mix (4Ps &amp; 7Ps)</span>
-              <span class="cap-tag">Unique selling proposition</span>
-              <span class="cap-tag">Competitive positioning</span>
-              <span class="cap-tag">Customer value proposition</span>
-              <span class="cap-tag">Brand communication</span>
-            </div>
-          </div>
+
         </div>
       </section>
 
@@ -1076,10 +1108,10 @@
       <section id="research" class="tile span-12">
         <div class="case-header">
           <div>
-            <span class="eyebrow">Applied work &bull; Projects &amp; research</span>
-            <h2>Projects &amp; research</h2>
+            <span class="eyebrow">Applied work &bull; Practical execution</span>
+            <h2>Featured projects and case studies</h2>
             <p class="lead" style="margin-bottom: 0.25rem; max-width: 78ch;">
-              Selected SEO projects and marketing research, highlighting the challenges addressed, my contributions, and practical deliverables.
+              Selected projects demonstrating the application of SEO, analytical thinking and digital marketing capabilities to business challenges.
             </p>
           </div>
         </div>
@@ -1093,7 +1125,7 @@
             </div>
             <div class="case-points">
               <div class="case-box">
-                <strong>Challenge</strong>
+                <strong>Project objective</strong>
                 Strengthen local search visibility, establish clear entity signals across showroom locations, and bring organic search and website engagement data into a unified reporting view.
               </div>
               <div class="case-box">
@@ -1105,11 +1137,11 @@
                 </ul>
               </div>
               <div class="case-box">
-                <strong>Tools used</strong>
+                <strong>Tools and methodology</strong>
                 Odoo, Google Business Profile, JSON-LD, Google Search Console, GA4, and Looker Studio.
               </div>
               <div class="case-box">
-                <strong>Deliverables</strong>Google Business Profile listing updates, location-page structured data work, and a Looker Studio dashboard combining search and website engagement data.
+                <strong>Key deliverables</strong>Google Business Profile listing updates, location-page structured data work, and a Looker Studio dashboard combining search and website engagement data.
               </div>
             </div>
           </article>
@@ -1122,7 +1154,7 @@
             </div>
             <div class="case-points">
               <div class="case-box">
-                <strong>Challenge</strong>
+                <strong>Project objective</strong>
                 Improve the organization and search focus of B2B service content, while reviewing crawlability, internal linking, metadata, and structured data.
               </div>
               <div class="case-box">
@@ -1134,18 +1166,22 @@
                 </ul>
               </div>
               <div class="case-box">
-                <strong>Tools used</strong>
+                <strong>Tools and methodology</strong>
                 WordPress, Odoo, Google Search Console, GA4, Semrush, Ahrefs, Screaming Frog, and Rank Math.
               </div>
               <div class="case-box">
-                <strong>Deliverables</strong>Technical audit findings, keyword-to-page mapping, service-page content briefs, and ongoing search performance tracking.
+                <strong>Key deliverables</strong>Technical audit findings, keyword-to-page mapping, service-page content briefs, and ongoing search performance tracking.
               </div>
             </div>
           </article>
 
           
 
-          <article class="project-card">
+          
+        </div>
+      </section>
+
+      <section id="market-research" class="tile span-12"><div class="case-header"><div><span class="eyebrow">Academic &amp; independent research</span><h2>Market and consumer research</h2><p class="lead" style="margin-bottom: 0.25rem; max-width: 78ch;">Research exploring consumer behavior, emerging technologies and their implications for marketing decisions.</p></div></div><div class="project-list"><article class="project-card">
             <div>
               <span class="step-num">Marketing strategy &bull; AI research</span>
               <h3>AI models and their role in marketing</h3>
@@ -1169,8 +1205,7 @@
               </div>
             </div>
           </article>
-        </div>
-      </section>
+<article class="project-card"><div><span class="step-num">Academic &bull; Consumer research</span><h3>EV two-wheeler purchase drivers in Ahmedabad</h3><p class="project-summary">Primary market research on urban two-wheeler buyers.</p></div><div class="case-points"><div class="case-box"><strong>Research objective</strong>Understand factors influencing electric two-wheeler purchase decisions in Ahmedabad.</div><div class="case-box"><strong>Research methodology</strong>Primary market research among urban two-wheeler buyers.</div><div class="case-box"><strong>Research areas</strong>Price sensitivity, range expectations, charging infrastructure and brand perception.</div><div class="case-box"><strong>Marketing relevance</strong>Understanding purchase drivers can inform customer-focused positioning and communication.</div></div></article></div></section>
 
 
 
