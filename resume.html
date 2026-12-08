@@ -320,13 +320,24 @@
     }
 
     .pill {
-      background: #D9E8FA;
+      background: #EEF5FC;
       border: 1px solid var(--line);
       color: var(--ink);
       font-size: 0.82rem;
       font-weight: 600;
       padding: 0.32rem 0.68rem;
       border-radius: 999px;
+      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .pill:hover {
+      transform: translateY(-1px);
+      background-color: #E1ECF8;
+      border-color: #D5E0E9;
+      color: var(--ink);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pill { transition: none; }
+      .pill:hover { transform: none; }
     }
 
     /* Project Highlights Grid */
