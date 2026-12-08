@@ -834,6 +834,29 @@
     #experience { background: #EAF2ED; }
     #experience .exp-card { background: #F8FCF9; border-color: #D5E2D9; }
     #experience .coral-footer { border-top-color: #C7D8CD; }
+    /* Liquid glass finish, scoped to core capabilities only. */
+    @media screen {
+      #capabilities {
+        background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(234,242,250,.86) 40%, rgba(212,231,245,.78) 85%, rgba(255,255,255,.88));
+        border-color: #D4E4EF;
+        box-shadow: inset 0 2px 3px #FFFFFF, inset 0 -3px 7px rgba(167,196,223,.21), 0 6px 18px rgba(105,137,164,.12);
+      }
+      #capabilities .cap-card {
+        background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(245,249,253,.92) 40%, rgba(234,242,250,.78) 85%, rgba(255,255,255,.94));
+        border-color: #D4E4EF;
+        box-shadow: inset 0 2px 3px #FFFFFF, inset 0 -3px 7px rgba(167,196,223,.21), 0 6px 18px rgba(105,137,164,.12);
+      }
+      #capabilities .cap-card:hover {
+        border-color: #B8CDDF;
+        box-shadow: inset 0 2px 3px #FFFFFF, inset 0 -3px 7px rgba(167,196,223,.21), 0 12px 26px -12px rgba(105,137,164,.32);
+      }
+      #capabilities h2, #capabilities h3, #capabilities .text-link, #capabilities .cap-tag, #capabilities .cap-tag:hover { color: #262626; }
+      #capabilities .lead, #capabilities .cap-card p { color: #3B3B3B; }
+      #capabilities .eyebrow { color: #475569; }
+    }
+    @media screen and (forced-colors: active) {
+      #capabilities, #capabilities .cap-card, #capabilities .cap-card:hover { background: Canvas; border-color: CanvasText; box-shadow: none; }
+    }
   </style>
 </head>
 <body>
