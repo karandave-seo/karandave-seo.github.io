@@ -859,6 +859,27 @@
       #capabilities h2, #capabilities h3, #capabilities .lead, #capabilities .cap-card p, #capabilities .eyebrow, #capabilities .cap-tag { color: CanvasText; }
       #capabilities .text-link { color: LinkText; }
     }
+    /* Soft layered depth: marketing approach only. */
+    @media screen {
+      #approach .approach-grid { gap: 1rem; padding: 0 6px 6px 0; }
+      #approach .approach-step {
+        background: #F8FBFD;
+        border-color: #D2DCE7;
+        box-shadow: 3px 3px 0 #E2EBF3, 6px 6px 0 #D2E0EC;
+        transition: transform .22s ease, box-shadow .22s ease;
+      }
+      #approach .approach-step h3 { color: #262626; }
+      #approach .approach-step p { color: #3B3B3B; }
+    }
+    @media screen and (hover: hover) and (prefers-reduced-motion: no-preference) {
+      #approach .approach-step:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 5px 5px 0 #E2EBF3, 8px 8px 0 #D2E0EC;
+      }
+    }
+    @media screen and (forced-colors: active) {
+      #approach .approach-step { box-shadow: none; border-color: CanvasText; }
+    }
   </style>
 </head>
 <body>
