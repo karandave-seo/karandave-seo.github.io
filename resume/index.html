@@ -64,11 +64,22 @@
     }
 
     .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
       font-family: 'Fraunces', serif;
       font-weight: 700;
       font-size: 1.2rem;
       text-decoration: none;
       color: var(--ink);
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      flex: 0 0 28px;
+      border-radius: 6px;
     }
 
     .top-links {
@@ -456,23 +467,136 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": "https://karandave-seo.github.io/resume/#webpage",
-  "url": "https://karandave-seo.github.io/resume/",
-  "name": "Resume | Karan Dave — Technical SEO, Digital Strategy & Market Research",
-  "isPartOf": {
-    "@id": "https://karandave-seo.github.io/#website"
-  },
-  "about": {
-    "@id": "https://karandave-seo.github.io/#person"
-  }
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": "https://karandave-seo.github.io/resume/#webpage",
+      "url": "https://karandave-seo.github.io/resume/",
+      "name": "Resume | Karan Dave — Technical SEO, Digital Strategy & Market Research",
+      "description": "Resume and portfolio of Karan Dave, SEO Analyst at SHALIGRAM and BBA graduate from Indus University in Ahmedabad, Gujarat, specializing in technical SEO, marketing analytics, content strategy, and market research.",
+      "mainEntity": {
+        "@id": "https://karandave-seo.github.io/#person"
+      },
+      "isPartOf": {
+        "@id": "https://karandave-seo.github.io/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://karandave-seo.github.io/resume/#breadcrumb"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://karandave-seo.github.io/#website",
+      "url": "https://karandave-seo.github.io/",
+      "name": "Karan Dave",
+      "publisher": {
+        "@id": "https://karandave-seo.github.io/#person"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://karandave-seo.github.io/#person",
+      "name": "Karan Dave",
+      "url": "https://karandave-seo.github.io/",
+      "email": "mailto:davekaran955@gmail.com",
+      "jobTitle": "SEO Analyst",
+      "description": "SEO Analyst at SHALIGRAM and BBA graduate from Indus University combining business education, practical SEO execution, marketing analytics, and consumer research.",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "SHALIGRAM",
+        "url": "https://www.shaligram.io/"
+      },
+      "alumniOf": {
+        "@type": "EducationalOrganization",
+        "name": "Indus University",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Ahmedabad",
+          "addressRegion": "Gujarat",
+          "addressCountry": "IN"
+        }
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Ahmedabad",
+        "addressRegion": "Gujarat",
+        "addressCountry": "IN"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/karandave-seo"
+      ],
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Certified in Ahrefs' Marketing Platform",
+          "credentialCategory": "Certificate",
+          "dateCreated": "2026-08",
+          "url": "https://ahrefs.com/academy/certificate/6e52d1c975794d499a972223feb83484",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Ahrefs"
+          }
+        }
+      ],
+      "knowsAbout": [
+        "Digital Marketing",
+        "Search Engine Optimization (SEO)",
+        "Technical SEO Audits",
+        "On-Page SEO",
+        "Keyword Research & Clustering",
+        "Search Intent Analysis",
+        "Competitor SEO Analysis",
+        "Internal Linking",
+        "Local SEO",
+        "Structured Data (JSON-LD)",
+        "Marketing Analytics & Reporting",
+        "Google Search Console",
+        "Google Analytics 4 (GA4)",
+        "Looker Studio",
+        "Semrush",
+        "Ahrefs",
+        "Screaming Frog",
+        "Rank Math SEO",
+        "Content Marketing & Strategy",
+        "Market & Consumer Research",
+        "Digital Marketing Strategy",
+        "AI in Marketing",
+        "Odoo",
+        "WordPress",
+        "GitHub Pages (Jekyll)"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://karandave-seo.github.io/resume/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://karandave-seo.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Resume",
+          "item": "https://karandave-seo.github.io/resume/"
+        }
+      ]
+    }
+  ]
 }
   </script>
 </head>
 <body>
   <div class="bento-wrap">
     <header class="topbar" id="topbar">
-      <a href="https://karandave-seo.github.io/" class="brand">Karan Dave</a>
+      <a href="https://karandave-seo.github.io/" class="brand">
+        <img src="/favicon.png" alt="" class="brand-icon" width="28" height="28">
+        <span>Karan Dave</span>
+      </a>
       <nav class="top-links">
 
         <a href="https://www.linkedin.com/in/karandave-seo" target="_blank" rel="noopener noreferrer" class="pill-cta">LinkedIn</a>
