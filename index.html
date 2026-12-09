@@ -914,6 +914,21 @@
         box-shadow: inset 0 0 6px #FFFFFF;
       }
     }
+    /* Champagne satin professional overview. */
+    .hero-glance {
+      background: linear-gradient(125deg, #FBF8F0 0%, #E9DFC9 38%, #F9F5EB 53%, #F5EFE1 100%);
+      border-color: #E5DCC3;
+      box-shadow: inset 0 2px 3px #FFFFFF;
+      color: #262626;
+    }
+    .hero-glance .anchor-list li { display: flex; align-items: flex-start; gap: .65rem; border-color: #DCD2BB; }
+    .hero-glance .glance-detail { min-width: 0; flex: 1; }
+    .hero-glance .glance-icon { width: 18px; height: 18px; flex: 0 0 18px; color: #786744; margin-top: 2px; }
+    .hero-glance .anchor-label { color: #57534E; }
+    @media (forced-colors: active) {
+      .hero-glance { background: Canvas; color: CanvasText; border-color: CanvasText; box-shadow: none; }
+      .hero-glance .glance-icon, .hero-glance .anchor-label { color: CanvasText; }
+    }
   </style>
 </head>
 <body>
@@ -955,24 +970,24 @@
         <span class="eyebrow">At a Glance</span>
         <ul class="anchor-list">
           <li>
-            <span class="anchor-label">Name</span>
-            <strong>Karan Dave</strong>
+            <svg class="glance-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-4h6v4M8 7h2m4 0h2M8 11h2m4 0h2"/></svg>
+            <div class="glance-detail"><span class="anchor-label">Organization</span>
+            <a href="https://www.shaligram.io/" target="_blank" rel="noopener noreferrer" class="anchor-link"><strong>SHALIGRAM</strong></a></div>
           </li>
           <li>
-            <span class="anchor-label">Core Focus</span>
-            <strong>SEO &bull; Analytics &bull; Market Research</strong>
+            <svg class="glance-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18M7 15l5-5 4 3 5-7"/></svg>
+            <div class="glance-detail"><span class="anchor-label">Core focus</span>
+            <strong>SEO &bull; Analytics &bull; Market Research</strong></div>
           </li>
           <li>
-            <span class="anchor-label">Current Experience</span>
-            <a href="https://www.shaligram.io/" target="_blank" rel="noopener noreferrer" class="anchor-link"><strong>SHALIGRAM</strong></a>
+            <svg class="glance-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 10 10-5 10 5-10 5-10-5Zm4 2v5c4 3 8 3 12 0v-5m4-2v6"/></svg>
+            <div class="glance-detail"><span class="anchor-label">Education</span>
+            BBA, <strong>Indus University</strong></div>
           </li>
           <li>
-            <span class="anchor-label">Education</span>
-            BBA, <strong>Indus University</strong>
-          </li>
-          <li>
-            <span class="anchor-label">Location</span>
-            <strong>Ahmedabad</strong>, Gujarat
+            <svg class="glance-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <div class="glance-detail"><span class="anchor-label">Location</span>
+            <strong>Ahmedabad</strong>, Gujarat</div>
           </li>
         </ul>
       </aside>
