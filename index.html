@@ -879,6 +879,34 @@
     @media screen and (forced-colors: active) {
       #approach .approach-step { box-shadow: none; border-color: CanvasText; }
     }
+    /* Recessed experience cards and champagne gold stack glow. */
+    @media screen {
+      #experience .exp-card {
+        background: #E2ECE5;
+        border-color: #D5E2D9;
+        box-shadow: inset 3px 3px 7px #CBD9CF, inset -3px -3px 7px #FFFFFF;
+      }
+      #stack .stack-group {
+        background: #FFFFFF;
+        border-color: #E5DCC3;
+        box-shadow: 0 0 15px #C9B17B65;
+        transition: box-shadow .25s ease, border-color .25s ease;
+      }
+    }
+    @media screen and (hover: hover) {
+      #stack .stack-group:hover {
+        border-color: #C9B17B;
+        box-shadow: 0 0 24px #C9B17BAA;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #stack .stack-group { transition: none; }
+    }
+    @media screen and (forced-colors: active) {
+      #experience .exp-card, #stack .stack-group, #stack .stack-group:hover {
+        background: Canvas; border-color: CanvasText; box-shadow: none;
+      }
+    }
   </style>
 </head>
 <body>
