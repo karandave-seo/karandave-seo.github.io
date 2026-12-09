@@ -929,6 +929,23 @@
       .hero-glance { background: Canvas; color: CanvasText; border-color: CanvasText; box-shadow: none; }
       .hero-glance .glance-icon, .hero-glance .anchor-label { color: CanvasText; }
     }
+    /* Grey capability cards with inward press on hover. */
+    @media screen {
+      #capabilities { background: #FFFFFF; border-color: #E2E8F0; box-shadow: none; }
+      #capabilities .cap-card { background: #F0F1F3; border-color: #DCE0E5; box-shadow: none; transform: none; transition: background .25s ease, box-shadow .25s ease, border-color .25s ease, transform .25s ease; }
+      #capabilities .cap-tag { background: #FFFFFF; transition: transform .25s ease; }
+    }
+    @media screen and (hover: hover) {
+      #capabilities .cap-card:hover { background: #DFEAF4; border-color: #B8C9DA; box-shadow: inset 5px 5px 12px #AFC2D5, inset -4px -4px 10px #F8FBFD; transform: scale(.985); }
+      #capabilities .cap-tag:hover { background: #FFFFFF; transform: scale(1.07); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #capabilities .cap-card, #capabilities .cap-tag { transition: none; }
+      #capabilities .cap-card:hover, #capabilities .cap-tag:hover { transform: none; }
+    }
+    @media screen and (forced-colors: active) {
+      #capabilities, #capabilities .cap-card, #capabilities .cap-card:hover, #capabilities .cap-tag, #capabilities .cap-tag:hover { background: Canvas; border-color: CanvasText; box-shadow: none; }
+    }
   </style>
 </head>
 <body>
