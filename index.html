@@ -929,6 +929,23 @@
       .hero-glance { background: Canvas; color: CanvasText; border-color: CanvasText; box-shadow: none; }
       .hero-glance .glance-icon, .hero-glance .anchor-label { color: CanvasText; }
     }
+    /* Solid icy blue capabilities: recessed to raised. */
+    @media screen {
+      #capabilities { background: #E4EDF6; border-color: #C6D9E8; box-shadow: none; }
+      #capabilities .cap-card { background: #DFEAF4; border-color: #CDDFEA; box-shadow: inset 4px 4px 9px #BDCFDF, inset -4px -4px 9px #FFFFFF; transition: background .25s ease, box-shadow .25s ease, transform .25s ease, border-color .25s ease; }
+      #capabilities .cap-tag { background: #FFFFFF; transition: transform .25s ease; }
+    }
+    @media screen and (hover: hover) {
+      #capabilities .cap-card:hover { background: #F8FBFD; border-color: #CDDFEA; box-shadow: 0 5px 15px #38577525; transform: translateY(-3px); }
+      #capabilities .cap-tag:hover { background: #FFFFFF; transform: scale(1.07); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #capabilities .cap-card, #capabilities .cap-tag { transition: none; }
+      #capabilities .cap-card:hover, #capabilities .cap-tag:hover { transform: none; }
+    }
+    @media screen and (forced-colors: active) {
+      #capabilities, #capabilities .cap-card, #capabilities .cap-card:hover, #capabilities .cap-tag, #capabilities .cap-tag:hover { background: Canvas; border-color: CanvasText; box-shadow: none; }
+    }
   </style>
 </head>
 <body>
