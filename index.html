@@ -1077,6 +1077,21 @@
     #about .about-highlight { background:#F4F6F8; border:1px solid #E1E7ED; border-radius:12px; padding:1rem; font-size:.94rem; line-height:1.55; color:var(--muted); overflow-wrap:anywhere; }
     #about .about-highlight > strong { display:block; color:var(--ink); font-size:1rem; margin-bottom:.4rem; }
     @media(max-width:760px) { #about .about-editorial { grid-template-columns:1fr; gap:1.25rem; } #about .case-header { flex-wrap:wrap; gap:.75rem; } #about .about-highlight { padding:.9rem; } }
+    #about .about-highlight { padding:0; overflow:hidden; }
+    #about .about-accordion-heading { margin:0; font:inherit; }
+    #about .about-trigger { display:flex; align-items:center; gap:.65rem; width:100%; min-height:52px; padding:.9rem 1rem; text-align:left; border:0; background:transparent; color:var(--ink); font:inherit; font-weight:600; cursor:pointer; }
+    #about .about-trigger svg { width:20px; height:20px; flex:0 0 20px; color:#52718C; }
+    #about .about-trigger span:nth-child(2) { flex:1; }
+    #about .about-trigger:focus-visible { outline:2px solid #52718C; outline-offset:-4px; border-radius:10px; }
+    #about .about-indicator { position:relative; width:14px; height:14px; flex:0 0 14px; }
+    #about .about-indicator::before,#about .about-indicator::after { content:""; position:absolute; background:currentColor; width:12px; height:1.5px; top:6px; left:1px; }
+    #about .about-indicator::after { transform:rotate(90deg); transition:transform 350ms ease; }
+    #about .is-active .about-indicator::after { transform:rotate(0); }
+    #about .about-panel-content { padding:0 1rem 1rem; }
+    #about.about-enhanced .about-panel { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows 350ms cubic-bezier(.25,.8,.25,1),opacity 250ms ease; }
+    #about.about-enhanced .is-active .about-panel { grid-template-rows:1fr; opacity:1; }
+    #about .about-panel-inner { min-height:0; overflow:hidden; }
+    @media(prefers-reduced-motion:reduce) { #about .about-panel,#about .about-indicator::after { transition:none!important; } }
   </style>
 </head>
 <body>
@@ -1170,18 +1185,15 @@
         </div>
 
         <div class="about-highlights">
-          <div class="about-highlight">
-            <strong>Practical SEO experience</strong>
+          <div class="about-highlight is-active"><h3 class="about-accordion-heading"><button type="button" class="about-trigger" aria-expanded="true" aria-controls="about-panel-0" id="about-trigger-0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 13h18"/></svg><span>Practical SEO experience</span><span class="about-indicator" aria-hidden="true"></span></button></h3><div class="about-panel" id="about-panel-0" role="region" aria-labelledby="about-trigger-0"><div class="about-panel-inner"><div class="about-panel-content">
             Technical SEO audits, XML sitemaps, <code>robots.txt</code>, indexing checks, JSON-LD schema, Hub-and-Spoke keyword clustering, and local/retail SEO (<a href="https://shreeswaminarayanjewellers.odoo.com/" target="_blank" rel="noopener noreferrer" style="color: var(--ink); text-decoration: underline; text-underline-offset: 3px;">Shree Swaminarayan Jewellers</a>).
-          </div>
+          </div></div></div></div>
 
-          <div class="about-highlight">
-            <strong>Certifications and tools</strong>
+          <div class="about-highlight"><h3 class="about-accordion-heading"><button type="button" class="about-trigger" aria-expanded="false" aria-controls="about-panel-1" id="about-trigger-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="m8 12-2 9 6-3 6 3-2-9"/></svg><span>Certifications and tools</span><span class="about-indicator" aria-hidden="true"></span></button></h3><div class="about-panel" id="about-panel-1" role="region" aria-labelledby="about-trigger-1"><div class="about-panel-inner"><div class="about-panel-content">
             Certified in <a href="https://ahrefs.com/academy/certificate/6e52d1c975794d499a972223feb83484" target="_blank" rel="noopener noreferrer" style="color: var(--ink); text-decoration: underline; text-underline-offset: 3px;">Ahrefs' Marketing Platform</a> (August 2026), with practical experience using GSC, GA4, Looker Studio, Semrush, Ahrefs, Odoo, and WordPress.
-          </div>
+          </div></div></div></div>
 
-          <div class="about-highlight">
-            <strong>Professional opportunities</strong>
+          <div class="about-highlight"><h3 class="about-accordion-heading"><button type="button" class="about-trigger" aria-expanded="false" aria-controls="about-panel-2" id="about-trigger-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 12l5-5 4 2 4-2 5 5-7 7-3-1-2-2-2-2z"/></svg><span>Professional opportunities</span><span class="about-indicator" aria-hidden="true"></span></button></h3><div class="about-panel" id="about-panel-2" role="region" aria-labelledby="about-trigger-2"><div class="about-panel-inner"><div class="about-panel-content">
             Available for SEO, digital marketing, and market research roles, academic/industry collaborations, and select project work.
             <div style="margin-top: 0.65rem; font-size: 0.85rem; font-weight: 600;">
               Connect via
@@ -1189,7 +1201,7 @@
               or
               <a href="https://www.linkedin.com/in/karandave-seo" target="_blank" rel="noopener noreferrer" style="color: var(--ink); text-decoration: underline; text-underline-offset: 3px;">LinkedIn</a>.
             </div>
-          </div>
+          </div></div></div></div>
         </div>
         </div>
         </div>
@@ -1568,5 +1580,6 @@ window.addEventListener('resize',()=>activate(active));})();
 <script>
 (()=>{const header=document.getElementById('topbar'),toggle=header.querySelector('.nav-toggle'),nav=document.getElementById('primary-navigation'),mobile=matchMedia('(max-width:760px)');function setOpen(open){header.classList.toggle('nav-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');}header.classList.add('nav-enhanced');toggle.addEventListener('click',()=>setOpen(!header.classList.contains('nav-open')));nav.addEventListener('click',e=>{if(e.target.closest('a')&&mobile.matches)setOpen(false);});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&header.classList.contains('nav-open')){setOpen(false);toggle.focus();}});document.addEventListener('click',e=>{if(!header.contains(e.target))setOpen(false);});mobile.addEventListener('change',()=>setOpen(false));})();
 </script>
+<script>(()=>{const section=document.getElementById('about'),cards=[...section.querySelectorAll('.about-highlight')];if(cards.length!==3)return;function activate(index){cards.forEach((card,i)=>{const active=i===index;card.classList.toggle('is-active',active);card.querySelector('button').setAttribute('aria-expanded',String(active));const panel=card.querySelector('.about-panel');panel.inert=!active;panel.setAttribute('aria-hidden',String(!active));});}activate(0);section.classList.add('about-enhanced');cards.forEach((card,i)=>card.querySelector('button').addEventListener('click',()=>activate(i)));})();</script>
 </body>
 </html>
