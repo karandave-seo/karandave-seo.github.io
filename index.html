@@ -1046,6 +1046,25 @@
       #topbar.nav-enhanced .top-links a { padding:0 12px; }
       #topbar.nav-enhanced .top-links .pill-cta { justify-content:center; margin-top:4px; }
     }
+    /* Hero and at-a-glance refinement */
+    .hero-main { padding:clamp(1.5rem,3.4vw,2.75rem); display:flex; flex-direction:column; justify-content:center; gap:1.5rem; }
+    .hero-main h1 { font-size:clamp(2rem,4.2vw,3.4rem); line-height:1.12; margin:.75rem 0 1rem; letter-spacing:-.035em; }
+    .hero-main .lead { font-size:1.0625rem; line-height:1.65; max-width:62ch; }
+    .hero-main .hero-actions { display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; }
+    .hero-main .hero-actions .btn { margin:0; min-height:44px; display:inline-flex; align-items:center; justify-content:center; }
+    .hero-glance { padding:clamp(1.25rem,2.4vw,2rem); display:flex; flex-direction:column; justify-content:center; }
+    .hero-glance .anchor-list li { gap:.75rem; }
+    .hero-glance .glance-detail { font-size:.95rem; line-height:1.45; }
+    @media(max-width:760px) {
+      .hero-main { padding:1.4rem; gap:1.25rem; }
+      .hero-main h1 { font-size:clamp(2rem,8vw,2.6rem); }
+      .hero-main .lead { font-size:1rem; }
+      .hero-glance { padding:1rem 1.25rem; }
+      .hero-glance .anchor-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; }
+      .hero-glance .anchor-list li { padding:.5rem 0; border:0; gap:.5rem; }
+      .hero-glance .glance-detail { font-size:.85rem; overflow-wrap:anywhere; }
+    }
+    @media(max-width:360px) { .hero-glance .anchor-list { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -1069,15 +1088,15 @@
             <!-- 01. Hero Tile -->
       <section class="tile hero-main span-8">
         <div>
-          <span class="eyebrow">Digital Marketing &bull; SEO &bull; Marketing Analytics &bull; Market Research</span>
+          <span class="eyebrow">SEO Analyst &bull; Digital Marketing &bull; Analytics &bull; Research</span>
           <h1>Where marketing, data, and technology meet</h1>
           <p class="lead">
             I combine marketing knowledge, analytical thinking, and digital technologies to understand consumer behavior, improve online visibility, identify growth opportunities, and support data-driven business decisions.
           </p>
         </div>
-        <div>
-          <a href="#capabilities" class="btn">Explore my capabilities</a>
-          <a href="#research" class="btn btn-outline">View my projects</a>
+        <div class="hero-actions">
+          <a href="#research" class="btn">Explore my work &rarr;</a>
+          <a href="/resume/" class="btn btn-outline">View resume</a>
 
         </div>
       </section>
