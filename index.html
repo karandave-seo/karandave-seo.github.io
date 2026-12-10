@@ -1127,6 +1127,25 @@
       #approach .approach-step:not(:last-child)::after { top:44px; left:21px; width:2px; height:calc(100% - 44px); }
     }
     @media(forced-colors:active) { #approach .approach-step:not(:last-child)::after { background:CanvasText; } #approach .step-num { border-color:CanvasText; } }
+    /* Reversible process highlights without layout shifts */
+    #approach .approach-step { transition:color 280ms ease; }
+    #approach .approach-step .step-num,#approach .approach-step h3,#approach .approach-step p,#approach .approach-step::after { transition:background-color 280ms ease,color 280ms ease,border-color 280ms ease,opacity 280ms ease; }
+    #approach .approach-step.is-current .step-num { background:#59404A; color:#fff; border-color:#59404A; }
+    #approach .approach-step.is-current h3 { color:#59404A; }
+    #approach .approach-step.is-current p { color:#262626; }
+    #approach .approach-step.is-current::after { background:#94636F; }
+    @media(min-width:900px) and (hover:hover) {
+      #approach .approach-step:hover .step-num { background:#59404A; color:#fff; border-color:#59404A; }
+      #approach .approach-step:hover h3 { color:#59404A; }
+      #approach .approach-step:hover p { color:#262626; }
+      #approach .approach-step:hover::after { background:#94636F; }
+    }
+    @media(max-width:899px) {
+      #approach.approach-enhanced .approach-step:not(.is-current) p { opacity:.85; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      #approach .approach-step,#approach .approach-step * ,#approach .approach-step::after { transition:none!important; }
+    }
   </style>
 </head>
 <body>
@@ -1616,5 +1635,6 @@ window.addEventListener('resize',()=>activate(active));})();
 (()=>{const header=document.getElementById('topbar'),toggle=header.querySelector('.nav-toggle'),nav=document.getElementById('primary-navigation'),mobile=matchMedia('(max-width:760px)');function setOpen(open){header.classList.toggle('nav-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');}header.classList.add('nav-enhanced');toggle.addEventListener('click',()=>setOpen(!header.classList.contains('nav-open')));nav.addEventListener('click',e=>{if(e.target.closest('a')&&mobile.matches)setOpen(false);});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&header.classList.contains('nav-open')){setOpen(false);toggle.focus();}});document.addEventListener('click',e=>{if(!header.contains(e.target))setOpen(false);});mobile.addEventListener('change',()=>setOpen(false));})();
 </script>
 <script>(()=>{const section=document.getElementById('about'),cards=[...section.querySelectorAll('.about-highlight')];if(cards.length!==3)return;function activate(index){cards.forEach((card,i)=>{const active=i===index;card.classList.toggle('is-active',active);card.querySelector('button').setAttribute('aria-expanded',String(active));const panel=card.querySelector('.about-panel');panel.inert=!active;panel.setAttribute('aria-hidden',String(!active));});}activate(0);section.classList.add('about-enhanced');cards.forEach((card,i)=>card.querySelector('button').addEventListener('click',()=>activate(i)));})();</script>
+<script>(()=>{const section=document.getElementById('approach');if(!section)return;const steps=[...section.querySelectorAll('.approach-step')],mobile=matchMedia('(max-width:899px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');let pending=false;function update(){pending=false;let active=-1;if(mobile.matches&&!reduce.matches){const rect=section.getBoundingClientRect(),target=innerHeight*.48;if(rect.top<innerHeight&&rect.bottom>0){let distance=Infinity;steps.forEach((step,i)=>{const r=step.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const d=Math.abs((r.top+r.bottom)/2-target);if(d<distance){distance=d;active=i;}}});}}section.classList.toggle('approach-enhanced',mobile.matches&&!reduce.matches);steps.forEach((step,i)=>step.classList.toggle('is-current',i===active));}function schedule(){if(!pending){pending=true;requestAnimationFrame(update);}}addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);mobile.addEventListener('change',schedule);reduce.addEventListener('change',schedule);schedule();})();</script>
 </body>
 </html>
