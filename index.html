@@ -1029,6 +1029,23 @@
     @media (max-width:899px), (max-height:649px) {
       #capabilities.cap-enhanced .is-active .cap-label { font-size:1.1rem; }
     }
+    /* Header navigation redesign */
+    #topbar { padding:.7rem 1.25rem; gap:1rem; }
+    #topbar .top-links { gap:1.2rem; }
+    #topbar .top-links a { display:inline-flex; align-items:center; min-height:44px; }
+    #topbar .nav-toggle { display:none; }
+    #topbar a:focus-visible, #topbar button:focus-visible { outline:2px solid #365B7C; outline-offset:3px; }
+    #about, #capabilities, #research { scroll-margin-top:100px; }
+    @media (max-width:760px) {
+      #topbar { flex-wrap:wrap; padding:.55rem .85rem; gap:.5rem; }
+      #topbar .brand { min-height:44px; }
+      #topbar .top-links { width:100%; flex-wrap:wrap; gap:.5rem 1rem; }
+      #topbar.nav-enhanced .nav-toggle { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border:1px solid #DCE5EC; border-radius:10px; background:#fff; color:#262626; cursor:pointer; }
+      #topbar.nav-enhanced .top-links { display:none; }
+      #topbar.nav-enhanced.nav-open .top-links { display:flex; flex-direction:column; align-items:stretch; gap:2px; padding-top:8px; border-top:1px solid #E2E8F0; }
+      #topbar.nav-enhanced .top-links a { padding:0 12px; }
+      #topbar.nav-enhanced .top-links .pill-cta { justify-content:center; margin-top:4px; }
+    }
   </style>
 </head>
 <body>
@@ -1038,11 +1055,11 @@
         <img src="/favicon.png" alt="" class="brand-icon" width="28" height="28">
         <span>Karan Dave</span>
       </a>
-      <nav class="top-links">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <nav class="top-links" id="primary-navigation" aria-label="Main navigation">
         <a href="#about">About</a>
-
-        <a href="#approach">Approach</a>
-
+        <a href="#capabilities">Capabilities</a>
+        <a href="#research">Projects</a>
         <a href="/resume/">Resume</a>
         <a href="https://www.linkedin.com/in/karandave-seo" target="_blank" rel="noopener noreferrer" class="pill-cta">LinkedIn</a>
       </nav>
@@ -1515,6 +1532,9 @@ section.classList.add('cap-enhanced');activate(0);
 if('IntersectionObserver' in window && !motion.matches){const entrance=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){section.classList.add('cap-entered');entrance.disconnect();}},{threshold:0.1});entrance.observe(section.querySelector('.cap-grid'));}
 cards.forEach((card,i)=>{const button=card.querySelector('button');function choose(){activate(i);}button.addEventListener('click',choose);card.addEventListener('mouseenter',()=>{if(desktop.matches&&matchMedia('(hover:hover)').matches)choose();});button.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();const j=(i+(['ArrowRight','ArrowDown'].includes(e.key)?1:5))%6;cards[j].querySelector('button').focus({preventScroll:true});activate(j);}});});
 window.addEventListener('resize',()=>activate(active));})();
+</script>
+<script>
+(()=>{const header=document.getElementById('topbar'),toggle=header.querySelector('.nav-toggle'),nav=document.getElementById('primary-navigation'),mobile=matchMedia('(max-width:760px)');function setOpen(open){header.classList.toggle('nav-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');}header.classList.add('nav-enhanced');toggle.addEventListener('click',()=>setOpen(!header.classList.contains('nav-open')));nav.addEventListener('click',e=>{if(e.target.closest('a')&&mobile.matches)setOpen(false);});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&header.classList.contains('nav-open')){setOpen(false);toggle.focus();}});document.addEventListener('click',e=>{if(!header.contains(e.target))setOpen(false);});mobile.addEventListener('change',()=>setOpen(false));})();
 </script>
 </body>
 </html>
