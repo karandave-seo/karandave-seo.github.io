@@ -946,6 +946,34 @@
     @media screen and (forced-colors: active) {
       #capabilities, #capabilities .cap-card, #capabilities .cap-card:hover, #capabilities .cap-tag, #capabilities .cap-tag:hover { background: Canvas; border-color: CanvasText; box-shadow: none; }
     }
+ 
+    /* Scroll-driven capability accordion; static grid without JS. */
+    #capabilities .cap-trigger { display:none; }
+    #capabilities.cap-enhanced { background:#fff; box-shadow:none; }
+    #capabilities.cap-enhanced .cap-grid { display:flex; gap:8px; align-items:stretch; }
+    #capabilities.cap-enhanced .cap-card, #capabilities.cap-enhanced .cap-card:hover { flex:1 1 0; min-width:0; padding:0; overflow:hidden; background:var(--cap-tone); border:1px solid #CBD5E1; box-shadow:none; transform:none; display:flex; flex-direction:column; justify-content:flex-start; transition:flex .45s ease; }
+    #capabilities.cap-enhanced .cap-card.is-active { flex:8 1 0; }
+    #capabilities.cap-enhanced .cap-trigger { display:flex; flex-direction:column; align-items:center; gap:12px; width:100%; flex:1; background:transparent; border:0; color:#262626; padding:14px 4px; font:inherit; cursor:pointer; }
+    #capabilities.cap-enhanced .cap-trigger:focus-visible { outline:2px solid #365B7C; outline-offset:-4px; }
+    #capabilities.cap-enhanced .cap-label { writing-mode:vertical-rl; transform:rotate(180deg); font-weight:600; font-size:.85rem; }
+    #capabilities.cap-enhanced .is-active .cap-trigger { flex:0; flex-direction:row; padding:12px 18px; }
+    #capabilities.cap-enhanced .is-active .cap-label { writing-mode:horizontal-tb; transform:none; }
+    #capabilities.cap-enhanced .cap-detail { padding:16px 18px; }
+    #capabilities.cap-enhanced .cap-detail[hidden] { display:none; }
+    #capabilities.cap-enhanced .cap-tag { background:#fff; }
+    @media (min-width:900px) and (min-height:650px) and (prefers-reduced-motion:no-preference) {
+      #capabilities.cap-enhanced .cap-scroll { height:calc(100vh + 850px); }
+      #capabilities.cap-enhanced .cap-sticky { position:sticky; top:85px; }
+      #capabilities.cap-enhanced .cap-grid { min-height:390px; }
+    }
+    @media (max-width:899px), (max-height:649px) {
+      #capabilities.cap-enhanced .cap-grid { flex-direction:column; }
+      #capabilities.cap-enhanced .cap-card, #capabilities.cap-enhanced .cap-card:hover { flex:auto; }
+      #capabilities.cap-enhanced .cap-trigger { flex-direction:row; padding:16px; }
+      #capabilities.cap-enhanced .cap-label { writing-mode:horizontal-tb; transform:none; }
+      #capabilities.cap-enhanced .cap-detail { display:block; }
+    }
+    @media (prefers-reduced-motion:reduce) { #capabilities.cap-enhanced .cap-card { transition:none; } }
   </style>
 </head>
 <body>
@@ -1075,10 +1103,8 @@
           I combine marketing fundamentals, analytical capabilities and digital tools to address business and marketing challenges. My practical work focuses on SEO, content planning, performance reporting and research, supported by broader marketing knowledge.
         </p>
 
-        <div class="cap-grid">
-          <div class="cap-card">
-            <div>
-              <h3>Search engine optimization (SEO)</h3>
+        <div class="cap-scroll"><div class="cap-sticky"><div class="cap-grid">
+          <div class="cap-card" style="--cap-tone:#DCE9F7"><button type="button" class="cap-trigger" aria-expanded="true" aria-controls="cap-detail-0"><span class="cap-number">01</span><span class="cap-label">Search engine optimization (SEO)</span></button><div class="cap-detail" id="cap-detail-0"><div><h3>Search engine optimization (SEO)</h3>
               <p>Audit site structure, crawlability, indexation, metadata, internal links, and structured data. Use keyword and competitor research to guide on-page improvements and strengthen organic search visibility.</p>
             </div>
             <div class="cap-tags">
@@ -1091,11 +1117,9 @@
               <span class="cap-tag">Local SEO</span>
               <span class="cap-tag">Structured Data (JSON-LD)</span>
             </div>
-          </div>
+          </div></div>
 
-          <div class="cap-card">
-            <div>
-              <h3>Marketing analytics and reporting</h3>
+          <div class="cap-card" style="--cap-tone:#DDF1EB"><button type="button" class="cap-trigger" aria-expanded="true" aria-controls="cap-detail-1"><span class="cap-number">02</span><span class="cap-label">Marketing analytics and reporting</span></button><div class="cap-detail" id="cap-detail-1"><div><h3>Marketing analytics and reporting</h3>
               <p>Use Google Search Console and GA4 data to monitor organic visibility, clicks, CTR, landing-page engagement, and acquisition trends. Build Looker Studio reports to make performance easier to review.</p>
             </div>
             <div class="cap-tags">
@@ -1107,11 +1131,9 @@
               <span class="cap-tag">Performance Reporting</span>
               <span class="cap-tag">Data Visualization</span>
             </div>
-          </div>
+          </div></div>
 
-          <div class="cap-card">
-            <div>
-              <h3>Content marketing and strategy</h3>
+          <div class="cap-card" style="--cap-tone:#EAE2F6"><button type="button" class="cap-trigger" aria-expanded="true" aria-controls="cap-detail-2"><span class="cap-number">03</span><span class="cap-label">Content marketing and strategy</span></button><div class="cap-detail" id="cap-detail-2"><div><h3>Content marketing and strategy</h3>
               <p>Plan and refine search-focused content using keyword mapping, search intent, content gaps, and competitor analysis.</p>
             </div>
             <div class="cap-tags">
@@ -1122,11 +1144,9 @@
               <span class="cap-tag">Keyword Mapping</span>
               <span class="cap-tag">Search-Focused Content Briefs</span>
             </div>
-          </div>
+          </div></div>
 
-          <div class="cap-card">
-            <div>
-              <h3>Market and consumer research</h3>
+          <div class="cap-card" style="--cap-tone:#F7E2E8"><button type="button" class="cap-trigger" aria-expanded="true" aria-controls="cap-detail-3"><span class="cap-number">04</span><span class="cap-label">Market and consumer research</span></button><div class="cap-detail" id="cap-detail-3"><div><h3>Market and consumer research</h3>
               <p>Conduct primary and secondary research into customer preferences, purchase factors, and market conditions. Analyze survey responses and competitor information to understand the findings.</p>
             </div>
             <div class="cap-tags">
@@ -1137,11 +1157,9 @@
               <span class="cap-tag">SWOT Analysis</span>
               <span class="cap-tag">Survey Analysis</span>
             </div>
-          </div>
+          </div></div>
 
-          <div class="cap-card">
-            <div>
-              <h3>Digital marketing strategy</h3>
+          <div class="cap-card" style="--cap-tone:#F5E9D5"><button type="button" class="cap-trigger" aria-expanded="true" aria-controls="cap-detail-4"><span class="cap-number">05</span><span class="cap-label">Digital marketing strategy</span></button><div class="cap-detail" id="cap-detail-4"><div><h3>Digital marketing strategy</h3>
               <p>Connect audience needs and business goals with channel priorities, customer journeys, and practical ideas for customer acquisition and engagement.</p>
             </div>
             <div class="cap-tags">
@@ -1152,11 +1170,9 @@
               <span class="cap-tag">B2B &amp; B2C Concepts</span>
               <span class="cap-tag">Lead Generation Strategy</span>
             </div>
-          </div>
+          </div></div>
 
-          <div class="cap-card">
-            <div>
-              <h3>AI in marketing</h3>
+          <div class="cap-card" style="--cap-tone:#DFE7EE"><button type="button" class="cap-trigger" aria-expanded="true" aria-controls="cap-detail-5"><span class="cap-number">06</span><span class="cap-label">AI in marketing</span></button><div class="cap-detail" id="cap-detail-5"><div><h3>AI in marketing</h3>
               <p>Compare how platforms use recommendation systems, personalization, and generative AI, and assess where these approaches fit into marketing workflows.</p>
             </div>
             <div class="cap-tags">
@@ -1167,10 +1183,9 @@
               <span class="cap-tag">AI-Assisted Content Research</span>
               <span class="cap-tag">Responsible AI Usage</span>
             </div>
-          </div>
+          </div></div>
 
-        </div>
-      </section>
+        </div></div></div></section>
 
       <!-- 04. How I Approach Marketing Challenges -->
       <section id="approach" class="tile tile-soft span-12">
@@ -1438,5 +1453,13 @@
       });
     }
   </script>
+<script>
+(()=>{const section=document.getElementById('capabilities');if(!section)return;const cards=[...section.querySelectorAll('.cap-card')],track=section.querySelector('.cap-scroll');if(cards.length!==6)return;const desktop=matchMedia('(min-width:900px) and (min-height:650px)'),motion=matchMedia('(prefers-reduced-motion:reduce)');let active=0,lastY=window.scrollY,manualY=lastY,manual=false,queued=false;
+function activate(i){active=i;cards.forEach((card,j)=>{const selected=i===j;card.classList.toggle('is-active',selected);card.querySelector('button').setAttribute('aria-expanded',String(selected||!desktop.matches));card.querySelector('.cap-detail').hidden=desktop.matches&&!selected;});}
+section.classList.add('cap-enhanced');activate(0);
+cards.forEach((card,i)=>{const button=card.querySelector('button');function choose(){manual=true;manualY=window.scrollY;activate(i);}button.addEventListener('click',choose);card.addEventListener('mouseenter',()=>{if(desktop.matches&&matchMedia('(hover:hover)').matches)choose();});button.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();const j=(i+(['ArrowRight','ArrowDown'].includes(e.key)?1:5))%6;cards[j].querySelector('button').focus();manual=true;manualY=window.scrollY;activate(j);}});});
+function update(){queued=false;const y=window.scrollY;if(motion.matches)return;if(manual&&Math.abs(y-manualY)<35)return;manual=false;if(desktop.matches){const rect=track.getBoundingClientRect();const travel=track.offsetHeight-section.querySelector('.cap-sticky').offsetHeight;const progress=Math.max(0,Math.min(.9999,(85-rect.top)/Math.max(1,travel)));activate(Math.floor(progress*6));}else{const target=innerHeight*.45;let best=active,d=Infinity;cards.forEach((card,i)=>{const r=card.getBoundingClientRect();const delta=Math.abs(r.top+r.height/2-target);if(delta<d){d=delta;best=i;}});activate(best);}lastY=y;}
+window.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(update);}},{passive:true});window.addEventListener('resize',()=>{activate(active);update();});})();
+</script>
 </body>
 </html>
