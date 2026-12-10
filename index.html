@@ -961,10 +961,27 @@
     #capabilities.cap-enhanced .cap-detail { padding:16px 18px; }
     #capabilities.cap-enhanced .cap-detail[hidden] { display:none; }
     #capabilities.cap-enhanced .cap-tag { background:#fff; }
-    @media (min-width:900px) and (min-height:650px) and (prefers-reduced-motion:no-preference) {
-      #capabilities.cap-enhanced .cap-scroll { height:calc(100vh + 850px); }
-      #capabilities.cap-enhanced .cap-sticky { position:sticky; top:85px; }
-      #capabilities.cap-enhanced .cap-grid { min-height:390px; }
+    #capabilities .cap-scroll { height:auto; }
+    #capabilities .cap-sticky { position:static; }
+    @media (min-width:900px) and (min-height:650px) {
+      #capabilities.cap-enhanced .cap-grid { height:440px; }
+      #capabilities.cap-enhanced .cap-detail { min-height:0; flex:1; overflow:auto; }
+      #capabilities.cap-enhanced .cap-card { min-height:0; }
+      #capabilities.cap-enhanced .is-active .cap-detail { animation:cap-content-in .28s ease both; }
+    }
+    @keyframes cap-content-in { from { opacity:0; } to { opacity:1; } }
+    @keyframes cap-entrance { from { opacity:.35; } to { opacity:1; } }
+    @media (prefers-reduced-motion:no-preference) {
+      #capabilities.cap-entered .cap-card { animation:cap-entrance .45s ease both; }
+      #capabilities.cap-entered .cap-card:nth-child(2) { animation-delay:45ms; }
+      #capabilities.cap-entered .cap-card:nth-child(3) { animation-delay:90ms; }
+      #capabilities.cap-entered .cap-card:nth-child(4) { animation-delay:135ms; }
+      #capabilities.cap-entered .cap-card:nth-child(5) { animation-delay:180ms; }
+      #capabilities.cap-entered .cap-card:nth-child(6) { animation-delay:225ms; }
+    }
+    @media (prefers-reduced-motion:reduce) { #capabilities.cap-enhanced .cap-detail { animation:none; } }
+    @media (max-width:899px), (max-height:649px) {
+      #capabilities.cap-enhanced .cap-card.is-active { flex:auto; border-color:#64748b; box-shadow:inset 0 0 0 1px #64748b; }
     }
     @media (max-width:899px), (max-height:649px) {
       #capabilities.cap-enhanced .cap-grid { flex-direction:column; }
@@ -1457,8 +1474,9 @@
 (()=>{const section=document.getElementById('capabilities');if(!section)return;const cards=[...section.querySelectorAll('.cap-card')],track=section.querySelector('.cap-scroll');if(cards.length!==6)return;const desktop=matchMedia('(min-width:900px) and (min-height:650px)'),motion=matchMedia('(prefers-reduced-motion:reduce)');let active=0,lastY=window.scrollY,manualY=lastY,manual=false,queued=false;
 function activate(i){active=i;cards.forEach((card,j)=>{const selected=i===j;card.classList.toggle('is-active',selected);card.querySelector('button').setAttribute('aria-expanded',String(selected||!desktop.matches));card.querySelector('.cap-detail').hidden=desktop.matches&&!selected;});}
 section.classList.add('cap-enhanced');activate(0);
-cards.forEach((card,i)=>{const button=card.querySelector('button');function choose(){manual=true;manualY=window.scrollY;activate(i);}button.addEventListener('click',choose);card.addEventListener('mouseenter',()=>{if(desktop.matches&&matchMedia('(hover:hover)').matches)choose();});button.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();const j=(i+(['ArrowRight','ArrowDown'].includes(e.key)?1:5))%6;cards[j].querySelector('button').focus();manual=true;manualY=window.scrollY;activate(j);}});});
-function update(){queued=false;const y=window.scrollY;if(motion.matches)return;if(manual&&Math.abs(y-manualY)<35)return;manual=false;if(desktop.matches){const rect=track.getBoundingClientRect();const travel=track.offsetHeight-section.querySelector('.cap-sticky').offsetHeight;const progress=Math.max(0,Math.min(.9999,(85-rect.top)/Math.max(1,travel)));activate(Math.floor(progress*6));}else{const target=innerHeight*.45;let best=active,d=Infinity;cards.forEach((card,i)=>{const r=card.getBoundingClientRect();const delta=Math.abs(r.top+r.height/2-target);if(delta<d){d=delta;best=i;}});activate(best);}lastY=y;}
+if('IntersectionObserver' in window && !motion.matches){const entrance=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){section.classList.add('cap-entered');entrance.disconnect();}},{threshold:0.1});entrance.observe(section.querySelector('.cap-grid'));}
+cards.forEach((card,i)=>{const button=card.querySelector('button');function choose(){manual=true;manualY=window.scrollY;activate(i);}button.addEventListener('click',choose);card.addEventListener('mouseenter',()=>{if(desktop.matches&&matchMedia('(hover:hover)').matches)choose();});button.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();const j=(i+(['ArrowRight','ArrowDown'].includes(e.key)?1:5))%6;cards[j].querySelector('button').focus({preventScroll:true});manual=true;manualY=window.scrollY;activate(j);}});});
+function update(){queued=false;const y=window.scrollY;if(motion.matches)return;if(manual&&Math.abs(y-manualY)<35)return;manual=false;if(desktop.matches){return;}else{const target=innerHeight*.45;let best=active,d=Infinity;cards.forEach((card,i)=>{const r=card.getBoundingClientRect();const delta=Math.abs(r.top+r.height/2-target);if(delta<d){d=delta;best=i;}});activate(best);}lastY=y;}
 window.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(update);}},{passive:true});window.addEventListener('resize',()=>{activate(active);update();});})();
 </script>
 </body>
