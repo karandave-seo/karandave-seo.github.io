@@ -1239,6 +1239,17 @@
 #market-research.mr-ready .mr-book:hover{--mr-height:calc(var(--mr-base,620px) + 30px)}
 }
 @media(prefers-reduced-motion:reduce){#market-research.mr-ready .mr-turn{transition:none!important}}
+</style><style>
+@media(max-width:760px){
+#market-research.mr-ready .mr-turn{display:block;position:relative}
+#market-research.mr-ready .mr-cover{min-height:350px;gap:.8rem;position:relative}
+#market-research.mr-ready .mr-cover>svg{width:42px;height:42px}
+#market-research.mr-ready .mr-back{position:absolute;inset:0;visibility:hidden;overflow:hidden}
+#market-research.mr-ready .mr-flipped .mr-cover{position:absolute;inset:0;visibility:hidden;overflow:hidden}
+#market-research.mr-ready .mr-flipped .mr-back{position:relative;inset:auto;visibility:visible;overflow:visible}
+#market-research.mr-ready .mr-book:not(.mr-selected) .mr-spine{min-height:0}
+#market-research.mr-ready .mr-open{margin-top:0}
+}
 </style></head>
 <body>
   <div class="bento-wrap">
