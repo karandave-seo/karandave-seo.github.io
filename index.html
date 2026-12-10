@@ -1144,6 +1144,43 @@
     }
     @media(forced-colors:active) { #approach.approach-auto .approach-step:not(:last-child)::after { background:CanvasText; } }
   </style>
+<style>
+#research{background:#FFFFFF}
+#research .pj-list{display:grid;gap:1.25rem;margin-top:1rem}
+#research .pj-card{--pj-main:#DCE8F2;--pj-soft:#F0F5FA;--pj-accent:#456581;display:grid;gap:.65rem;padding:clamp(.75rem,2vw,1.15rem);border:1px solid #E5E7EB;border-radius:18px;background:#FFFFFF;min-width:0}
+#research .pj-tone-1{--pj-main:#F4E0E8;--pj-soft:#FBF3F7;--pj-accent:#90637B}
+#research .pj-hero,#research .pj-skill,#research .pj-panel,#research .pj-tools{border-radius:12px;padding:clamp(.85rem,2vw,1.2rem);min-width:0}
+#research .pj-hero{background:var(--pj-main);position:relative}
+#research .pj-hero h3{margin:.45rem 0;font-size:clamp(1.25rem,2.3vw,1.7rem)}
+#research .pj-hero .step-num{display:block;background:none;color:var(--pj-accent);padding:0;width:auto;height:auto;font-size:.78rem;font-weight:600}
+#research .pj-index{float:right;font-size:.72rem;color:#57534e;margin-left:.5rem}
+#research .pj-hero .project-summary{margin:0;line-height:1.55}
+#research .pj-skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+#research .pj-skill{background:var(--pj-soft);display:flex;flex-direction:column;align-items:center;text-align:center;gap:.35rem}
+#research .pj-skill svg{width:30px;height:30px;color:var(--pj-accent)}
+#research .pj-skill strong{font-size:.95rem}
+#research .pj-skill span{font-size:.82rem;color:#57534e}
+#research .pj-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+#research .pj-panel{background:var(--pj-soft);font-size:.94rem;line-height:1.6}
+#research .pj-panel h4,#research .pj-tools h4{font-size:1rem;margin:0 0 .55rem;color:#262626}
+#research .pj-1,#research .pj-2{grid-column:span 2}
+#research .pj-3{background:var(--pj-main)}
+#research .pj-panel ul{margin:0;padding-left:1.15rem}
+#research .pj-panel li+li{margin-top:.3rem}
+#research .pj-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;padding:0;margin:.7rem 0;list-style:none}
+#research .pj-flow li{position:relative;display:grid;place-items:center;gap:.25rem;background:white;border:1px solid var(--pj-accent);border-radius:8px;padding:.5rem .15rem;margin:0;font-size:.8rem;color:var(--pj-accent);font-weight:600;overflow-wrap:anywhere}
+#research .pj-flow li:not(:last-child):after{content:"";position:absolute;width:.4rem;height:1px;right:-.4rem;background:var(--pj-accent)}
+#research .pj-flow span{font-size:.7rem}
+#research .pj-tools{background:#F7F7F7}
+#research .pj-tools ul{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;padding:0;margin:0}
+#research .pj-tools li{background:white;border:1px solid #E5E7EB;border-radius:999px;padding:.25rem .65rem;font-size:.82rem}
+#research .pj-switch,#research .pj-controls{display:none}
+#research [hidden]{display:none!important}
+#research button:focus-visible{outline:2px solid #456581;outline-offset:3px}
+@media(hover:hover) and (pointer:fine){#research .pj-skill,#research .pj-panel{transition:box-shadow .3s ease}#research .pj-skill:hover,#research .pj-panel:hover{box-shadow:inset 0 0 0 1px var(--pj-accent),0 3px 9px #0000000b}}
+@media(max-width:760px){#research .pj-card{padding:.6rem}#research .pj-details{grid-template-columns:1fr}#research .pj-panel{grid-column:auto}#research .pj-skill{padding:.6rem .2rem}#research .pj-skill strong{font-size:.75rem;overflow-wrap:anywhere}#research .pj-skill span{display:none}#research .pj-skill svg{width:23px;height:23px}#research.pj-enhanced .pj-switch,#research.pj-enhanced .pj-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}#research .pj-switch{margin-top:1rem}#research button[data-pj-project],#research button[data-pj-tab]{font:inherit;font-size:.85rem;min-height:44px;padding:.5rem .25rem;border:1px solid #E5E7EB;border-radius:9px;background:var(--pj-soft,#F7F7F7);color:#262626;cursor:pointer}#research button[data-pj-project="0"][aria-pressed="true"]{background:#DCE8F2;border-color:#456581}#research button[data-pj-project="1"][aria-pressed="true"]{background:#F4E0E8;border-color:#90637B}#research button[data-pj-tab][aria-pressed="true"]{background:var(--pj-main);border-color:var(--pj-accent)}#research .pj-index{float:none;display:block;margin:0 0 .4rem}#research .pj-list{margin-top:.65rem}}
+@media(prefers-reduced-motion:no-preference){#research .pj-enter{animation:pjEnter .35s ease both}@keyframes pjEnter{from{opacity:.4;transform:translateY(3px)}to{opacity:1;transform:none}}}
+</style>
 </head>
 <body>
   <div class="bento-wrap">
@@ -1409,70 +1446,34 @@
           </div>
         </div>
 
-        <div class="project-list">
-          <article class="project-card">
-            <div>
+        <div class="pj-switch" role="group" aria-label="Select project"><button type="button" data-pj-project="0" aria-controls="pj-project-0" aria-pressed="true">SHALIGRAM</button><button type="button" data-pj-project="1" aria-controls="pj-project-1" aria-pressed="false">Jewellers</button></div><div class="pj-list"><article class="pj-card pj-tone-0" id="pj-project-0"><div class="pj-hero"><span class="pj-index">Project 01</span>
               <span class="step-num">Technical &amp; on-page SEO &bull; B2B</span>
               <h3>B2B service architecture at SHALIGRAM</h3>
               <p class="project-summary">Technical audits, keyword intent clustering, and service-page optimization across WordPress and Odoo.</p>
-            </div>
-            <div class="case-points">
-              <div class="case-box">
-                <strong>Project objective</strong>
+            </div><div class="pj-skills"><div class="pj-skill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><strong>Technical audits</strong><span>Crawlability and indexing</span></div><div class="pj-skill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M12 8v5M5 17v-4h14v4"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/></svg><strong>Keyword mapping</strong><span>Hub-and-spoke clustering</span></div><div class="pj-skill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5-7 7 7 7m8-14 7 7-7 7M14 3l-4 18"/></svg><strong>Structured data</strong><span>JSON-LD implementation</span></div></div><div class="pj-controls" role="group" aria-label="Project details"><button type="button" data-pj-tab="0" aria-controls="pj-0-0" aria-pressed="false">Objective</button><button type="button" data-pj-tab="1" aria-controls="pj-0-1" aria-pressed="true">Contributions</button><button type="button" data-pj-tab="2" aria-controls="pj-0-2" aria-pressed="false">Workflow</button><button type="button" data-pj-tab="3" aria-controls="pj-0-3" aria-pressed="false">Deliverables</button></div><div class="pj-details"><div class="pj-panel pj-0" id="pj-0-0"><h4>Project objective</h4>
                 Improve the organization and search focus of B2B service content, while reviewing crawlability, internal linking, metadata, and structured data.
-              </div>
-              <div class="case-box">
-                <strong>My contributions</strong>
+              </div><div class="pj-panel pj-1" id="pj-0-1"><h4>My contributions</h4>
                 <ul class="case-list">
                   <li>Reviewed XML sitemaps, <code>robots.txt</code>, canonicals, metadata, and indexing signals.</li>
                   <li>Grouped target keywords using Hub-and-Spoke clustering and mapped them to search intent.</li>
                   <li>Worked on JSON-LD markup, on-page copy, and heading hierarchy.</li>
                 </ul>
-              </div>
-              <div class="case-box">
-                <strong>Tools and methodology</strong>
-                WordPress, Odoo, Google Search Console, GA4, Semrush, Ahrefs, Screaming Frog, and Rank Math.
-              </div>
-              <div class="case-box">
-                <strong>Key deliverables</strong>Technical audit findings, keyword-to-page mapping, service-page content briefs, and ongoing search performance tracking.
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div>
+              </div><div class="pj-panel pj-2" id="pj-0-2"><h4>Optimization workflow</h4><ol class="pj-flow"><li><span>01</span>Audit</li><li><span>02</span>Map</li><li><span>03</span>Optimize</li><li><span>04</span>Track</li></ol><small>Illustrative project methodology</small></div><div class="pj-panel pj-3" id="pj-0-3"><h4>Key deliverables</h4>Technical audit findings, keyword-to-page mapping, service-page content briefs, and ongoing search performance tracking.
+              </div></div><div class="pj-tools"><h4>Tools and methodology</h4><ul><li>WordPress</li><li>Odoo</li><li>Google Search Console</li><li>GA4</li><li>Semrush</li><li>Ahrefs</li><li>Rank Math</li></ul></div></article>
+<article class="pj-card pj-tone-1" id="pj-project-1"><div class="pj-hero"><span class="pj-index">Project 02</span>
               <span class="step-num">Local &amp; retail SEO &bull; Odoo</span>
               <h3>Shree Swaminarayan Jewellers</h3>
               <p class="project-summary">Local SEO and search performance reporting for the Chandkheda and Tragad showroom pages.</p>
-            </div>
-            <div class="case-points">
-              <div class="case-box">
-                <strong>Project objective</strong>
+            </div><div class="pj-skills"><div class="pj-skill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2"/></svg><strong>Local search</strong><span>Business Profile optimization</span></div><div class="pj-skill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg><strong>Entity optimization</strong><span>NAP and structured data</span></div><div class="pj-skill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M6 16l5-6 4 3 6-8"/></svg><strong>Analytics reporting</strong><span>GSC and GA4 insights</span></div></div><div class="pj-controls" role="group" aria-label="Project details"><button type="button" data-pj-tab="0" aria-controls="pj-1-0" aria-pressed="false">Objective</button><button type="button" data-pj-tab="1" aria-controls="pj-1-1" aria-pressed="true">Contributions</button><button type="button" data-pj-tab="2" aria-controls="pj-1-2" aria-pressed="false">Workflow</button><button type="button" data-pj-tab="3" aria-controls="pj-1-3" aria-pressed="false">Deliverables</button></div><div class="pj-details"><div class="pj-panel pj-0" id="pj-1-0"><h4>Project objective</h4>
                 Strengthen local search visibility, establish clear entity signals across showroom locations, and bring organic search and website engagement data into a unified reporting view.
-              </div>
-              <div class="case-box">
-                <strong>My contributions</strong>
+              </div><div class="pj-panel pj-1" id="pj-1-1"><h4>My contributions</h4>
                 <ul class="case-list">
                   <li>Reviewed and optimized Google Business Profile listings, including NAP consistency.</li>
                   <li>Worked on on-page structure and custom <code>LocalBusiness</code> and <code>Organization</code> JSON-LD markup on Odoo pages.</li>
                   <li>Created Looker Studio reporting using Google Search Console and GA4 data.</li>
                 </ul>
-              </div>
-              <div class="case-box">
-                <strong>Tools and methodology</strong>
-                Odoo, Google Business Profile, JSON-LD, Google Search Console, GA4, and Looker Studio.
-              </div>
-              <div class="case-box">
-                <strong>Key deliverables</strong>Google Business Profile listing updates, location-page structured data work, and a Looker Studio dashboard combining search and website engagement data.
-              </div>
-            </div>
-          </article>
-
-          
-
-          
-        </div>
-      </section>
+              </div><div class="pj-panel pj-2" id="pj-1-2"><h4>Optimization workflow</h4><ol class="pj-flow"><li><span>01</span>Review</li><li><span>02</span>Optimize</li><li><span>03</span>Report</li><li><span>04</span>Evaluate</li></ol><small>Illustrative project methodology</small></div><div class="pj-panel pj-3" id="pj-1-3"><h4>Key deliverables</h4>Google Business Profile listing updates, location-page structured data work, and a Looker Studio dashboard combining search and website engagement data.
+              </div></div><div class="pj-tools"><h4>Tools and methodology</h4><ul><li>Odoo</li><li>Google Business Profile</li><li>JSON-LD</li><li>Google Search Console</li><li>GA4</li><li>Looker Studio</li></ul></div></article></div></section>
 
       <section id="market-research" class="tile span-12"><div class="case-header"><div><span class="eyebrow">Academic &amp; independent research</span><h2>Market and consumer research</h2><p class="lead" style="margin-bottom: 0.25rem; max-width: 78ch;">Research exploring consumer behavior, emerging technologies and their implications for marketing decisions.</p></div></div><div class="project-list"><article class="project-card">
             <div>
@@ -1633,5 +1634,6 @@ window.addEventListener('resize',()=>activate(active));})();
 </script>
 <script>(()=>{const section=document.getElementById('about'),cards=[...section.querySelectorAll('.about-highlight')];if(cards.length!==3)return;function activate(index){cards.forEach((card,i)=>{const active=i===index;card.classList.toggle('is-active',active);card.querySelector('button').setAttribute('aria-expanded',String(active));const panel=card.querySelector('.about-panel');panel.inert=!active;panel.setAttribute('aria-hidden',String(!active));});}activate(0);section.classList.add('about-enhanced');cards.forEach((card,i)=>card.querySelector('button').addEventListener('click',()=>activate(i)));})();</script>
 <script>(()=>{const section=document.getElementById('approach');if(!section)return;const steps=[...section.querySelectorAll('.approach-step')],mobile=matchMedia('(max-width:899px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');let value=-.01,target=-.01,frame=0,last=0;const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));function paint(){steps.forEach((step,i)=>{step.style.setProperty('--line-fill',clamp(value-i,0,1)*100+'%');step.classList.toggle('is-reached',value>=i-.001);step.classList.toggle('is-current',value>=0&&Math.round(value)===i);});}function tick(now){const dt=last?Math.min(now-last,40):16;last=now;const diff=target-value;value=reduce.matches||Math.abs(diff)<.008?target:value+Math.sign(diff)*Math.min(Math.abs(diff),dt/145);paint();if(value!==target){frame=requestAnimationFrame(tick);}else{frame=0;last=0;}}function go(v){target=v;if(!frame)frame=requestAnimationFrame(tick);}function scrollProgress(){if(!mobile.matches)return;const y=innerHeight*.48,points=steps.map(step=>{const r=step.querySelector('.step-num').getBoundingClientRect();return r.top+r.height/2;});if(y<points[0]){go(-.01);return;}for(let i=0;i<points.length-1;i++){if(y<points[i+1]){go(i+clamp((y-points[i])/(points[i+1]-points[i]),0,1));return;}}go(steps.length-1);}let autoFrame=0,elapsed=0,previous=0,visible=false;function autoPaint(p,fade){steps.forEach((step,i)=>{step.style.setProperty('--line-fill',clamp(p-i,0,1)*100+'%');step.style.setProperty('--loop-fade',fade);step.style.setProperty('--node-tone',clamp((p-i+.2)/.2,0,1)*fade*100+'%');});}function stopAuto(){cancelAnimationFrame(autoFrame);autoFrame=0;previous=0;}function autoTick(now){autoFrame=0;if(mobile.matches||reduce.matches||!visible||document.hidden){previous=0;return;}if(previous)elapsed+=Math.min(50,now-previous);previous=now;const t=elapsed%6300;let p=0,fade=1;if(t<4000)p=t/1000;else if(t<5200)p=4;else if(t<5900){p=4;const u=(t-5200)/700;fade=1-u*u*(3-2*u);}else fade=0;autoPaint(p,fade);autoFrame=requestAnimationFrame(autoTick);}function sync(){stopAuto();if(mobile.matches){section.classList.remove('approach-auto');scrollProgress();return;}cancelAnimationFrame(frame);frame=0;last=0;section.classList.add('approach-auto');if(reduce.matches){autoPaint(4,1);return;}if(visible&&!document.hidden)autoFrame=requestAnimationFrame(autoTick);}new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();},{threshold:.15}).observe(section.querySelector('.approach-grid'));addEventListener('scroll',scrollProgress,{passive:true});addEventListener('resize',scrollProgress);mobile.addEventListener('change',sync);reduce.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);paint();sync();})();</script>
+<script>(()=>{const r=document.getElementById('research');if(!r)return;const cards=[...r.querySelectorAll('.pj-card')],switches=[...r.querySelectorAll('[data-pj-project]')],mq=matchMedia('(max-width:760px)');let project=0;const tabs=[1,1];function animate(el){el.classList.remove('pj-enter');void el.offsetWidth;el.classList.add('pj-enter')}function render(){cards.forEach((c,i)=>{c.hidden=mq.matches&&i!==project;c.querySelectorAll('.pj-panel').forEach((p,k)=>p.hidden=mq.matches&&k!==tabs[i]);c.querySelectorAll('[data-pj-tab]').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===tabs[i])))});switches.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===project)))}switches.forEach((b,i)=>b.addEventListener('click',()=>{project=i;render();animate(cards[i])}));cards.forEach((c,i)=>c.querySelectorAll('[data-pj-tab]').forEach((b,k)=>b.addEventListener('click',()=>{tabs[i]=k;render();animate(c.querySelectorAll('.pj-panel')[k])})));mq.addEventListener('change',render);r.classList.add('pj-enhanced');render();})();</script>
 </body>
 </html>
