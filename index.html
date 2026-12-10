@@ -991,6 +991,17 @@
       #capabilities.cap-enhanced .cap-detail { display:block; }
     }
     @media (prefers-reduced-motion:reduce) { #capabilities.cap-enhanced .cap-card { transition:none; } }
+    @media (max-width:899px), (max-height:649px) {
+      #capabilities.cap-enhanced .cap-trigger,
+      #capabilities.cap-enhanced .is-active .cap-trigger { padding:16px; min-height:56px; text-align:left; }
+      #capabilities.cap-enhanced .cap-label { flex:1; }
+      #capabilities.cap-enhanced .cap-trigger::after { content:"+"; font-size:1.25rem; line-height:1; }
+      #capabilities.cap-enhanced .is-active .cap-trigger::after { content:"−"; }
+      #capabilities.cap-enhanced .cap-detail { padding:0 16px 16px; }
+      #capabilities.cap-enhanced .cap-detail[hidden] { display:none; }
+      #capabilities.cap-enhanced .cap-detail .cap-tags { margin-top:16px; }
+      #capabilities.cap-enhanced .cap-card { transition:none; }
+    }
   </style>
 </head>
 <body>
@@ -1471,13 +1482,12 @@
     }
   </script>
 <script>
-(()=>{const section=document.getElementById('capabilities');if(!section)return;const cards=[...section.querySelectorAll('.cap-card')],track=section.querySelector('.cap-scroll');if(cards.length!==6)return;const desktop=matchMedia('(min-width:900px) and (min-height:650px)'),motion=matchMedia('(prefers-reduced-motion:reduce)');let active=0,lastY=window.scrollY,manualY=lastY,manual=false,queued=false;
-function activate(i){active=i;cards.forEach((card,j)=>{const selected=i===j;card.classList.toggle('is-active',selected);card.querySelector('button').setAttribute('aria-expanded',String(selected||!desktop.matches));card.querySelector('.cap-detail').hidden=desktop.matches&&!selected;});}
+(()=>{const section=document.getElementById('capabilities');if(!section)return;const cards=[...section.querySelectorAll('.cap-card')],track=section.querySelector('.cap-scroll');if(cards.length!==6)return;const desktop=matchMedia('(min-width:900px) and (min-height:650px)'),motion=matchMedia('(prefers-reduced-motion:reduce)');let active=0;
+function activate(i){active=i;cards.forEach((card,j)=>{const selected=i===j;card.classList.toggle('is-active',selected);card.querySelector('button').setAttribute('aria-expanded',String(selected));card.querySelector('.cap-detail').hidden=!selected;});}
 section.classList.add('cap-enhanced');activate(0);
 if('IntersectionObserver' in window && !motion.matches){const entrance=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){section.classList.add('cap-entered');entrance.disconnect();}},{threshold:0.1});entrance.observe(section.querySelector('.cap-grid'));}
-cards.forEach((card,i)=>{const button=card.querySelector('button');function choose(){manual=true;manualY=window.scrollY;activate(i);}button.addEventListener('click',choose);card.addEventListener('mouseenter',()=>{if(desktop.matches&&matchMedia('(hover:hover)').matches)choose();});button.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();const j=(i+(['ArrowRight','ArrowDown'].includes(e.key)?1:5))%6;cards[j].querySelector('button').focus({preventScroll:true});manual=true;manualY=window.scrollY;activate(j);}});});
-function update(){queued=false;const y=window.scrollY;if(motion.matches)return;if(manual&&Math.abs(y-manualY)<35)return;manual=false;if(desktop.matches){return;}else{const target=innerHeight*.45;let best=active,d=Infinity;cards.forEach((card,i)=>{const r=card.getBoundingClientRect();const delta=Math.abs(r.top+r.height/2-target);if(delta<d){d=delta;best=i;}});activate(best);}lastY=y;}
-window.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(update);}},{passive:true});window.addEventListener('resize',()=>{activate(active);update();});})();
+cards.forEach((card,i)=>{const button=card.querySelector('button');function choose(){activate(i);}button.addEventListener('click',choose);card.addEventListener('mouseenter',()=>{if(desktop.matches&&matchMedia('(hover:hover)').matches)choose();});button.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();const j=(i+(['ArrowRight','ArrowDown'].includes(e.key)?1:5))%6;cards[j].querySelector('button').focus({preventScroll:true});activate(j);}});});
+window.addEventListener('resize',()=>activate(active));})();
 </script>
 </body>
 </html>
