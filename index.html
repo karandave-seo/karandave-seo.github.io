@@ -1109,6 +1109,24 @@
       #capabilities.cap-enhanced.cap-resizing .cap-detail { overflow:hidden; }
       #capabilities.cap-enhanced .cap-detail { overflow-x:hidden; }
     }
+    /* Connected marketing process */
+    #approach { background:#FFF8F9; padding:clamp(1.25rem,3vw,2.25rem); scroll-margin-top:100px; }
+    #approach .approach-grid { list-style:none; padding:0; margin:1.75rem 0 0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1rem; }
+    #approach .approach-step,#approach .approach-step:hover { position:relative; min-width:0; padding:0; background:transparent; border:0; border-radius:0; box-shadow:none; transform:none; display:flex; flex-direction:column; gap:.75rem; }
+    #approach .approach-step:not(:last-child)::after { content:""; position:absolute; top:21px; left:44px; width:calc(100% + 1rem - 44px); height:2px; background:#D8B9BF; }
+    #approach .step-num { position:relative; z-index:1; display:grid; place-items:center; width:44px; height:44px; flex:0 0 44px; border:1px solid #D8B9BF; border-radius:50%; background:#F4DFE3; color:#59404A; font-size:.85rem; font-weight:700; }
+    #approach .approach-step h3 { font-size:1.05rem; line-height:1.35; margin:0; }
+    #approach .approach-step p { font-size:.94rem; line-height:1.6; margin:0; }
+    @media(max-width:899px) {
+      #approach .approach-grid { grid-template-columns:1fr; gap:0; }
+      #approach .approach-step,#approach .approach-step:hover { display:grid; grid-template-columns:44px minmax(0,1fr); column-gap:1rem; row-gap:.35rem; padding-bottom:1.5rem; }
+      #approach .approach-step:last-child { padding-bottom:0; }
+      #approach .step-num { grid-column:1; grid-row:1 / span 2; }
+      #approach .approach-step h3,#approach .approach-step p { grid-column:2; }
+      #approach .approach-step h3 { padding-top:.25rem; }
+      #approach .approach-step:not(:last-child)::after { top:44px; left:21px; width:2px; height:calc(100% - 44px); }
+    }
+    @media(forced-colors:active) { #approach .approach-step:not(:last-child)::after { background:CanvasText; } #approach .step-num { border-color:CanvasText; } }
   </style>
 </head>
 <body>
@@ -1330,37 +1348,37 @@
           </p>
         </div>
 
-        <div class="approach-grid">
-          <div class="approach-step">
+        <ol class="approach-grid">
+          <li class="approach-step">
             <span class="step-num">01</span>
             <h3>Understand the business</h3>
             <p>Clarify the product or service, intended audience, priority locations or markets, and the business outcome the work should support.</p>
-          </div>
+          </li>
 
-          <div class="approach-step">
+          <li class="approach-step">
             <span class="step-num">02</span>
             <h3>Research and analyze</h3>
             <p>Review keyword demand, search results, competitor pages, customer research, and available data from tools such as Search Console and GA4.</p>
-          </div>
+          </li>
 
-          <div class="approach-step">
+          <li class="approach-step">
             <span class="step-num">03</span>
             <h3>Identify opportunities</h3>
             <p>Find issues such as weak search coverage, unclear page intent, technical barriers, content gaps, or friction in the customer journey.</p>
-          </div>
+          </li>
 
-          <div class="approach-step">
+          <li class="approach-step">
             <span class="step-num">04</span>
             <h3>Develop a strategy</h3>
             <p>Prioritize changes by relevance, likely impact, and effort, then turn the findings into clear SEO, content, or reporting actions.</p>
-          </div>
+          </li>
 
-          <div class="approach-step">
+          <li class="approach-step">
             <span class="step-num">05</span>
             <h3>Measure and evaluate</h3>
             <p>Track suitable measures such as impressions, clicks, CTR, organic landing-page engagement, and local search visibility; use the results to decide what to review next.</p>
-          </div>
-        </div>
+          </li>
+        </ol>
       </section>
 
       <!-- 05. Projects & Research -->
