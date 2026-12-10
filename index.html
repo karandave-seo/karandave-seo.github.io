@@ -1104,6 +1104,11 @@
       #capabilities.cap-enhanced .is-active .cap-trigger { min-height:56px; padding:16px; text-align:left; }
       #capabilities.cap-enhanced .cap-label { line-height:1.35; }
     }
+    /* Avoid transient scrollbars while desktop panels resize. */
+    @media (min-width:900px) and (min-height:650px) {
+      #capabilities.cap-enhanced.cap-resizing .cap-detail { overflow:hidden; }
+      #capabilities.cap-enhanced .cap-detail { overflow-x:hidden; }
+    }
   </style>
 </head>
 <body>
@@ -1583,7 +1588,7 @@
   </script>
 <script>
 (()=>{const section=document.getElementById('capabilities');if(!section)return;const cards=[...section.querySelectorAll('.cap-card')],track=section.querySelector('.cap-scroll');if(cards.length!==6)return;const desktop=matchMedia('(min-width:900px) and (min-height:650px)'),motion=matchMedia('(prefers-reduced-motion:reduce)');let active=0;
-function activate(i){active=i;cards.forEach((card,j)=>{const selected=i===j;card.classList.toggle('is-active',selected);card.querySelector('button').setAttribute('aria-expanded',String(selected));const detail=card.querySelector('.cap-detail');detail.hidden=desktop.matches&&!selected;detail.inert=!selected;detail.setAttribute('aria-hidden',String(!selected));});}
+let overflowTimer;function activate(i){clearTimeout(overflowTimer);section.classList.add('cap-resizing');overflowTimer=setTimeout(()=>section.classList.remove('cap-resizing'),500);active=i;cards.forEach((card,j)=>{const selected=i===j;card.classList.toggle('is-active',selected);card.querySelector('button').setAttribute('aria-expanded',String(selected));const detail=card.querySelector('.cap-detail');detail.hidden=desktop.matches&&!selected;detail.inert=!selected;detail.setAttribute('aria-hidden',String(!selected));});}
 section.classList.add('cap-enhanced');activate(0);
 if('IntersectionObserver' in window && !motion.matches){const entrance=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){section.classList.add('cap-entered');entrance.disconnect();}},{threshold:0.1});entrance.observe(section.querySelector('.cap-grid'));}
 cards.forEach((card,i)=>{const button=card.querySelector('button');function choose(){activate(i);}button.addEventListener('click',choose);card.addEventListener('mouseenter',()=>{if(desktop.matches&&matchMedia('(hover:hover)').matches)choose();});button.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();const j=(i+(['ArrowRight','ArrowDown'].includes(e.key)?1:5))%6;cards[j].querySelector('button').focus({preventScroll:true});activate(j);}});});
