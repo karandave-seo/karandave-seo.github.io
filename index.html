@@ -1065,6 +1065,18 @@
       .hero-glance .glance-detail { font-size:.85rem; overflow-wrap:anywhere; }
     }
     @media(max-width:360px) { .hero-glance .anchor-list { grid-template-columns:1fr; } }
+    /* About editorial layout */
+    #about { background:#FFFFFF; border-color:#E4E0D8; padding:clamp(1.25rem,3vw,2.25rem); }
+    #about .about-card { padding:0; border:0; background:transparent; }
+    #about .case-header { margin-bottom:1.25rem; }
+    #about .about-editorial { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:clamp(1.25rem,3vw,2.5rem); align-items:start; }
+    #about .about-narrative { display:grid; gap:1rem; font-size:1rem; line-height:1.65; color:var(--muted); }
+    #about .about-narrative p { margin:0; }
+    #about .about-philosophy { border-left:3px solid #7894AD; padding:.65rem 0 .65rem 1rem; color:var(--ink); font-weight:600; }
+    #about .about-highlights { display:grid; gap:.75rem; }
+    #about .about-highlight { background:#F4F6F8; border:1px solid #E1E7ED; border-radius:12px; padding:1rem; font-size:.94rem; line-height:1.55; color:var(--muted); overflow-wrap:anywhere; }
+    #about .about-highlight > strong { display:block; color:var(--ink); font-size:1rem; margin-bottom:.4rem; }
+    @media(max-width:760px) { #about .about-editorial { grid-template-columns:1fr; gap:1.25rem; } #about .case-header { flex-wrap:wrap; gap:.75rem; } #about .about-highlight { padding:.9rem; } }
   </style>
 </head>
 <body>
@@ -1139,10 +1151,10 @@
             <span class="eyebrow">About me &bull; Marketing mindset</span>
             <h2>A marketing mindset backed by data and research</h2>
           </div>
-          <a href="/resume/" class="text-link">View Full Resume &rarr;</a>
+          <a href="/resume/" class="text-link">View full resume &rarr;</a>
         </div>
 
-        <div style="display: grid; gap: 0.85rem; font-size: 0.96rem; color: var(--muted); max-width: 82ch; margin: 0.45rem 0 1.15rem;">
+        <div class="about-editorial"><div class="about-narrative">
           <p>
             I'm <strong style="color: var(--ink);">Karan Dave</strong>, an SEO Analyst at <strong style="color: var(--ink);">SHALIGRAM</strong> and a BBA graduate from Indus University. I combine my business education with practical SEO experience and an interest in marketing strategy, consumer behavior and business growth.
           </p>
@@ -1152,24 +1164,24 @@
           <p>
             Through academic research, independent learning and practical work at SHALIGRAM, I bring together SEO, marketing analytics and market research while exploring how AI and digital technologies can support marketing decisions.
           </p>
-          <p style="color: var(--ink); font-weight: 600;">
+          <p class="about-philosophy">
             My approach is to understand the customer, identify meaningful opportunities and use data to guide marketing decisions.
           </p>
         </div>
 
-        <div class="case-points" style="margin-top: 0;">
-          <div class="case-box" style="background: var(--tile);">
+        <div class="about-highlights">
+          <div class="about-highlight">
             <strong>Practical SEO experience</strong>
             Technical SEO audits, XML sitemaps, <code>robots.txt</code>, indexing checks, JSON-LD schema, Hub-and-Spoke keyword clustering, and local/retail SEO (<a href="https://shreeswaminarayanjewellers.odoo.com/" target="_blank" rel="noopener noreferrer" style="color: var(--ink); text-decoration: underline; text-underline-offset: 3px;">Shree Swaminarayan Jewellers</a>).
           </div>
 
-          <div class="case-box" style="background: var(--tile);">
+          <div class="about-highlight">
             <strong>Certifications and tools</strong>
-            Certified in <a href="https://ahrefs.com/academy/certificate/6e52d1c975794d499a972223feb83484" target="_blank" rel="noopener noreferrer" style="color: var(--ink); text-decoration: underline; text-underline-offset: 3px;">Ahrefs' Marketing Platform</a> (August 2026), with practical experience using GSC, GA4, Looker Studio, Semrush, Ahrefs, Screaming Frog, Odoo, and WordPress.
+            Certified in <a href="https://ahrefs.com/academy/certificate/6e52d1c975794d499a972223feb83484" target="_blank" rel="noopener noreferrer" style="color: var(--ink); text-decoration: underline; text-underline-offset: 3px;">Ahrefs' Marketing Platform</a> (August 2026), with practical experience using GSC, GA4, Looker Studio, Semrush, Ahrefs, Odoo, and WordPress.
           </div>
 
-          <div class="case-box" style="background: var(--coral); border-color: var(--line); color: var(--ink);">
-            <strong style="color: var(--ink);">Professional opportunities</strong>
+          <div class="about-highlight">
+            <strong>Professional opportunities</strong>
             Available for SEO, digital marketing, and market research roles, academic/industry collaborations, and select project work.
             <div style="margin-top: 0.65rem; font-size: 0.85rem; font-weight: 600;">
               Connect via
@@ -1178,6 +1190,7 @@
               <a href="https://www.linkedin.com/in/karandave-seo" target="_blank" rel="noopener noreferrer" style="color: var(--ink); text-decoration: underline; text-underline-offset: 3px;">LinkedIn</a>.
             </div>
           </div>
+        </div>
         </div>
         </div>
       </section>
