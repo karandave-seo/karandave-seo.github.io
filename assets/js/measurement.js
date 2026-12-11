@@ -19,26 +19,26 @@
       const id = b.getAttribute('aria-controls') || '';
       let m;
       if (b.matches('[data-pj-project]') && (m = /^pj-project-([01])$/.exec(id))) {
-        if (b.getAttribute('aria-pressed') !== 'true') send('project_select', { project_type: projects[+m[1]] });
+        if (b.getAttribute('aria-pressed') !== 'true') send('view_project', { project_type: projects[+m[1]] });
       } else if (b.matches('[data-pj-tab]') && (m = /^pj-([01])-([0-3])$/.exec(id))) {
-        if (b.getAttribute('aria-pressed') !== 'true') send('project_detail_select', { project_type: projects[+m[1]], detail_type: sections[+m[2]] });
+        if (b.getAttribute('aria-pressed') !== 'true') send('view_project_details', { project_type: projects[+m[1]], detail_type: sections[+m[2]] });
       } else if (b.matches('[data-inspect]') && (m = /^inspect-([01])-([0-5])$/.exec(id))) {
-        if (b.getAttribute('aria-pressed') !== 'true') send('project_inspection_select', { project_type: projects[+m[1]], detail_type: inspections[+m[1]][+m[2]] });
+        if (b.getAttribute('aria-pressed') !== 'true') send('view_seo_inspection', { project_type: projects[+m[1]], detail_type: inspections[+m[1]][+m[2]] });
       } else if (b.matches('.cap-trigger') && (m = /^cap-detail-([0-5])$/.exec(id))) {
-        if (b.getAttribute('aria-expanded') !== 'true') send('capability_expand', { capability_type: capabilities[+m[1]] });
+        if (b.getAttribute('aria-expanded') !== 'true') send('view_skill', { capability_type: capabilities[+m[1]] });
       } else if (b.matches('.mr-spine') && (m = /^mr-volume-([01])$/.exec(id))) {
-        send('research_select', { research_topic: topics[+m[1]] });
+        send('select_research', { research_topic: topics[+m[1]] });
       } else if (b.matches('.mr-open') && (m = /^mr-details-([01])$/.exec(id))) {
-        if (b.getAttribute('aria-expanded') !== 'true') send('research_open', { research_topic: topics[+m[1]] });
+        if (b.getAttribute('aria-expanded') !== 'true') send('view_research', { research_topic: topics[+m[1]] });
       } else if (b.matches('button[onclick="window.print()"]') && location.pathname === '/resume/') {
-        send('resume_print_click');
+        send('print_resume');
       }
       return;
     }
     const a = e.target.closest('a[href]');
     if (!a) return;
     const href = a.getAttribute('href') || '';
-    if (href.startsWith('mailto:') || href.startsWith('https://mail.google.com/mail/?')) send('email_contact_click');
-    else if (href === '/resume/' && location.pathname === '/') send('resume_link_click');
+    if (href.startsWith('mailto:') || href.startsWith('https://mail.google.com/mail/?')) send('click_email');
+    else if (href === '/resume/' && location.pathname === '/') send('open_resume');
   }, true);
 })();
