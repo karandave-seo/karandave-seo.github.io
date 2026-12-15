@@ -1299,6 +1299,27 @@
 @keyframes kdRise{from{transform:translateY(260px)}to{transform:translateY(0)}}@keyframes kdFall{from{transform:translateY(-260px)}to{transform:translateY(0)}}@keyframes kdPortrait{from{clip-path:inset(100% 0 0);transform:scale(1.06)}to{clip-path:inset(0);transform:scale(1)}}@keyframes kdAppear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
 @media(max-width:760px){#kd-hero{height:900px;min-height:0;max-height:none}#kd-hero .kd-names{width:92%;top:3%;height:35%}#kd-hero .kd-portrait{left:5%;width:90%;height:57%;bottom:30%}#kd-hero .kd-intro{top:auto;bottom:5%;left:6%;width:88%}#kd-hero .kd-intro h1{font-size:30px;margin:12px 0}#kd-hero .kd-note{display:none}}
 @media(prefers-reduced-motion:reduce){#kd-hero *{animation:none!important}#kd-hero .kd-splash{display:none!important}}
+</style><style id="responsive-hero-refinement">
+body{padding:clamp(.75rem,2vw,1.5rem) clamp(.75rem,2.5vw,2.5rem) 3rem}
+.bento-wrap{max-width:1320px;width:100%;min-width:0}
+.bento-grid{grid-template-columns:repeat(12,minmax(0,1fr))}
+.bento-grid>*,.tile{min-width:0}
+#topbar{background:#EAF2FA;border:0;border-radius:18px 18px 0 0;margin-bottom:0;box-shadow:none;top:0}
+#topbar.is-scrolled{box-shadow:0 6px 18px #26262612}
+#kd-hero{height:auto;min-height:clamp(600px,49vw,730px);max-height:none;border-radius:0 0 18px 18px;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);align-items:center;padding:clamp(1.5rem,3vw,3rem);gap:clamp(1rem,3vw,3rem)}
+#kd-hero .kd-names{left:3.5%;top:5%;width:59%;height:66%}
+#kd-hero .kd-portrait{left:18%;width:43%;height:100%;bottom:0}
+#kd-hero .kd-intro{position:relative;grid-column:2;grid-row:1;top:auto;right:auto;width:auto;min-width:0;z-index:4;padding-block:1rem}
+#kd-hero .kd-intro h1{font-size:clamp(28px,3vw,46px);line-height:1.12;overflow-wrap:normal}
+#kd-hero .kd-note{left:3.5%;max-width:18%;font-size:clamp(12px,1vw,14px)}
+#kd-hero .kd-cta,#kd-hero .kd-resume{min-height:44px;display:inline-flex;align-items:center;margin:0 .65rem .5rem 0}
+.hero-glance .anchor-list{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:0;margin-top:.6rem}
+.hero-glance .anchor-list li{border:0;border-right:1px solid #DCD2BB;padding:.4rem clamp(.75rem,2vw,1.75rem);min-width:0}
+.hero-glance .anchor-list li:first-child{padding-left:0}
+.hero-glance .anchor-list li:last-child{border:0;padding-right:0}
+@media(max-width:1000px) and (min-width:761px){#kd-hero{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);min-height:620px}#kd-hero .kd-names{width:53%}#kd-hero .kd-portrait{left:12%;width:42%}#kd-hero .kd-note{max-width:15%}}
+@media(max-width:760px){#topbar{border-radius:12px 12px 0 0}#kd-hero{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:0;height:auto;padding:0 1.25rem 1.5rem;gap:0;border-radius:0 0 12px 12px}#kd-hero .kd-names{top:1.25rem;left:5%;width:90%;height:clamp(160px,49vw,330px)}#kd-hero .kd-portrait{position:relative;left:auto;bottom:auto;align-self:center;width:100%;height:clamp(310px,100vw,520px);object-fit:contain;object-position:bottom;margin-top:1rem}#kd-hero .kd-intro{position:relative;top:auto;left:auto;right:auto;bottom:auto;width:auto;padding:1.25rem 0 0}#kd-hero .kd-intro h1{font-size:clamp(27px,6vw,36px)}#kd-hero .kd-note{display:block;position:static;order:3;max-width:none;margin-top:.5rem;font-size:12px}#kd-hero .kd-intro{order:2} .hero-glance .anchor-list{grid-template-columns:1fr 1fr;gap:.8rem}.hero-glance .anchor-list li{padding:.4rem 0;border:0}.hero-glance .anchor-list li:nth-child(2){grid-column:1/-1;grid-row:2}}
+@media(max-width:400px){.hero-glance .anchor-list{grid-template-columns:1fr}.hero-glance .anchor-list li:nth-child(2){grid-column:auto;grid-row:auto}}
 </style></head>
 <body>
   <div class="bento-wrap">
@@ -1340,11 +1361,7 @@
             <div class="glance-detail"><span class="anchor-label">Education</span>
             BBA, <strong>Indus University</strong></div>
           </li>
-          <li>
-            <svg class="glance-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-            <div class="glance-detail"><span class="anchor-label">Location</span>
-            <strong>Ahmedabad</strong>, Gujarat</div>
-          </li>
+          
         </ul>
       </aside>
 
