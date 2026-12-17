@@ -489,7 +489,10 @@
     }
     @media (prefers-reduced-motion:reduce) { html {scroll-behavior:auto} .tile,.pill {transition:none!important;transform:none!important} }
     @media print { .bento-grid {display:block} .tile {margin-bottom:12px} .project-art {display:none} .project-box {break-inside:avoid} }
-  </style>
+    .tool-list .tool-mark { background:transparent; width:56px; height:32px; display:flex; align-items:center; justify-content:center; gap:5px; }
+    .tool-mark svg,.tool-mark img { width:28px; height:28px; object-fit:contain; flex-shrink:0; }
+    .tool-mark-pair svg { width:24px; height:24px; }
+    </style>
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Karan Dave" />
@@ -726,7 +729,33 @@
               <span class="pill">HTML / CSS &amp; GitHub Pages</span>
             </div>
           </div></section>
-      <section class="tile span-5"><span class="eyebrow">Technology</span><h2>Tools and platforms</h2><ul class="tool-list"><li><span class="tool-mark" aria-hidden="true">GSC</span><strong>Google Search Console</strong></li><li><span class="tool-mark" aria-hidden="true">GA4</span><strong>Google Analytics 4 (GA4)</strong></li><li><span class="tool-mark" aria-hidden="true">S</span><strong>Semrush</strong></li><li><span class="tool-mark" aria-hidden="true">A</span><strong>Ahrefs</strong></li><li><span class="tool-mark" aria-hidden="true">LS</span><strong>Looker Studio</strong></li></ul></section>
+      <section class="tile span-5"><span class="eyebrow">Technology</span><h2>Tools and platforms</h2><ul class="tool-list"><li><span class="tool-mark" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="256px" height="228px" viewBox="0 0 256 228" version="1.1" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid">
+    <title>Google Search Console</title>
+    <defs>
+        <radialGradient cx="21.6597926%" cy="28.7075835%" fx="21.6597926%" fy="28.7075835%" r="82.8696858%" gradientTransform="translate(0.216598,0.287076),scale(0.740246,1.000000),rotate(36.502479),translate(-0.216598,-0.287076)" id="gscRadialGradient-1">
+            <stop stop-color="#F1F2F2" offset="0%"></stop>
+            <stop stop-color="#E6E7E8" offset="100%"></stop>
+        </radialGradient>
+    </defs>
+    <g>
+        <polygon fill="#737373" points="165.979466 0 90.0205339 0 71.0965092 19.0554415 71.0965092 37.9794661 90.0205339 37.9794661 90.0205339 19.0554415 165.979466 19.0554415 165.979466 37.9794661 184.903491 37.9794661 184.903491 19.0554415"></polygon>
+        <polygon fill="#BFBFBF" points="90.020534 8.8817842e-15 90.020534 19.0554415 165.979466 19.0554415 165.979466 8.8817842e-15"></polygon>
+        <path d="M36.4024641,37.979466 L0,74.3819301 L0,208.558521 C0,219.071868 8.54209446,227.482546 18.9240246,227.482546 L237.075975,227.482546 C247.589322,227.482546 256,218.940452 256,208.558521 L256,74.5133469 L219.466119,37.979466 L36.4024641,37.979466 Z" fill="url(#gscRadialGradient-1)"></path>
+        <polygon fill="#FFFFFF" points="28.5174538 109.075975 227.613963 109.075975 227.613963 227.613963 28.5174538 227.613963"></polygon>
+        <polygon fill="#E0E0E0" points="36.4024641 37.979466 0 74.3819301 0 109.075975 256 109.075975 256 74.5133469 219.466119 37.979466"></polygon>
+        <polygon fill="#D1D1D1" points="42.710472 213.289528 128 213.289528 128 227.482546 42.710472 227.482546"></polygon>
+        <path d="M28.5174538,86.9979466 C28.5174538,78.8501027 35.0882957,72.2792608 43.2361396,72.2792608 L212.76386,72.2792608 C220.911704,72.2792608 227.482546,78.8501027 227.482546,86.9979466 L227.482546,109.075975 L28.5174538,109.075975 L28.5174538,86.9979466 Z" fill="#4285F4"></path>
+        <path d="M56.9034908,90.1519507 C56.9034908,94.0944559 53.7494867,97.24846 49.8069815,97.24846 C45.8644764,97.24846 42.7104723,94.0944559 42.7104723,90.1519507 C42.7104723,86.2094456 45.8644764,83.0554415 49.8069815,83.0554415 C53.7494867,83.0554415 56.9034908,86.2094456 56.9034908,90.1519507 M80.5585216,90.1519507 C80.5585216,94.0944559 77.4045175,97.24846 73.4620123,97.24846 C69.5195072,97.24846 66.3655031,94.0944559 66.3655031,90.1519507 C66.3655031,86.2094456 69.5195072,83.0554415 73.4620123,83.0554415 C77.4045175,83.0554415 80.5585216,86.2094456 80.5585216,90.1519507" fill="#E6E6E6"></path>
+        <path d="M227.482546,165.190965 L197.650924,135.359343 L187.663244,166.2423 L146.924025,125.634497 L145.741273,188.320329 L160.854209,211.975359 C163.088296,211.581109 149.552361,227.482546 149.552361,227.482546 L227.482546,227.482546 L227.482546,165.190965 Z" fill="#BABABA"></path>
+        <path d="M208.821355,164.008214 C208.821355,147.186858 198.965092,132.731006 184.903491,125.765914 L184.903491,165.716632 L166.110883,175.835729 L147.055441,165.716632 L147.055441,125.634497 C132.99384,132.599589 123.400411,147.186858 123.400411,163.876797 C123.400411,180.698152 133.125257,195.154004 147.186858,202.119097 L147.186858,227.482546 L185.034908,227.482546 L185.034908,202.119097 C198.965092,195.285421 208.821355,180.698152 208.821355,164.008214" fill="#4D4D4D"></path>
+        <polygon fill="#D1D1D1" points="42.710472 123.268994 109.075975 123.268994 109.075975 199.096509 42.710472 199.096509"></polygon>
+    </g>
+</svg></span><strong>Google Search Console</strong></li><li><span class="tool-mark" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="256px" height="284px" viewBox="0 0 256 284" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="xMidYMid">
+    <g>
+        <path d="M256.003159,247.933017 C256.055907,258.030289 251.77298,267.664804 244.241349,274.390297 C236.709718,281.11579 226.653817,284.285366 216.626905,283.094249 C198.58347,280.424364 185.360959,264.722632 185.800619,246.488035 L185.800619,36.8452103 C185.364944,18.5907614 198.619678,2.88144681 216.687112,0.238996295 C226.704325,-0.933476157 236.743571,2.24455542 244.261279,8.9678962 C251.778988,15.691237 256.053811,25.3147619 256.003159,35.4002282 L256.003159,247.933017 Z" fill="#F9AB00"></path>
+        <path d="M35.1010243,213.193238 C54.4867848,213.193238 70.2020487,228.908502 70.2020487,248.294263 C70.2020487,267.680023 54.4867848,283.395287 35.1010243,283.395287 C15.7152639,283.395287 0,267.680023 0,248.294263 C0,228.908502 15.7152639,213.193238 35.1010243,213.193238 Z M127.459466,106.806429 C107.981896,107.874068 92.8698765,124.212107 93.3217628,143.713681 L93.3217628,237.998765 C93.3217628,263.58699 104.580582,279.120548 121.077461,282.431965 C131.434034,284.530959 142.185473,281.860819 150.356699,275.160414 C158.527925,268.460009 163.252393,258.439904 163.222912,247.872809 L163.222912,142.088076 C163.240039,132.641687 159.462041,123.584285 152.737293,116.950107 C146.012546,110.315928 136.904752,106.661084 127.459466,106.806429 L127.459466,106.806429 Z" fill="#E37400"></path>
+    </g>
+</svg></span><strong>Google Analytics 4 (GA4)</strong></li><li><span class="tool-mark" aria-hidden="true"><svg aria-hidden="true" focusable="false" fill="#FF642D" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Semrush</title><path d="M20.698 11.911c0 .444-.226.516-.79.516-.596 0-.706-.1-.77-.554-.118-1.152-.896-2.13-2.201-2.24-.418-.034-.518-.19-.518-.706 0-.48.074-.708.446-.708 2.265.01 3.833 1.832 3.833 3.69v.002zm3.3 0c0-3.456-2.338-7.11-7.74-7.11H5.52c-.218 0-.354.11-.354.31 0 .109.082.209.156.26.388.31.97.654 1.73 1.036.743.372 1.323.616 1.903.852.246.1.336.208.336.344 0 .19-.136.308-.4.308H.372c-.254 0-.372.164-.372.326 0 .136.044.254.162.372.69.726 1.796 1.596 3.4 2.604 1.466.91 2.98 1.74 4.533 2.492.236.11.308.236.308.372-.008.154-.126.28-.4.28H4.1c-.216 0-.344.12-.344.3 0 .1.08.226.19.326.888.808 2.311 1.688 4.207 2.494 2.53 1.08 5.094 1.721 7.98 1.721 5.465 0 7.867-4.087 7.867-7.289l-.002.002zm-7.133 5.104c-2.794 0-5.132-2.276-5.132-5.114 0-2.794 2.33-5.04 5.132-5.04 2.863 0 5.111 2.24 5.111 5.04a5.086 5.086 0 0 1-5.111 5.114z"/></svg></span><strong>Semrush</strong></li><li><span class="tool-mark" aria-hidden="true"><img alt="" width="28" height="28" src="https://www.google.com/s2/favicons?domain=ahrefs.com&amp;sz=64" decoding="async"></span><strong>Ahrefs</strong></li><li><span class="tool-mark" aria-hidden="true"><img alt="" width="28" height="28" src="https://www.google.com/s2/favicons?domain=lookerstudio.google.com&amp;sz=64" decoding="async"></span><strong>Looker Studio</strong></li></ul></section>
       <!-- Education & Core Focus Lime Tile -->
       <section class="tile tile-lime span-12">
         <div>
