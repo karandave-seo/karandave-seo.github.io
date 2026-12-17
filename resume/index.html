@@ -462,23 +462,33 @@
     .btn:hover, .btn-outline:hover, .pill-cta:hover { background: #3B3B3B; border-color: #3B3B3B; color: #FFFFFF !important; }
     .btn:focus-visible, .pill-cta:focus-visible { outline: 2px solid #262626; outline-offset: 3px; }
     @media print { .tile { background: #FFFFFF !important; } }
-    /* Liquid glass: screen-only, preserving the two-tone tile hierarchy. */
     @media screen {
-      .tile {
-        background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(234,242,250,.86) 40%, rgba(212,231,245,.78) 85%, rgba(255,255,255,.88));
-        border-color: #D4E4EF;
-        box-shadow: inset 0 2px 3px #FFFFFF, inset 0 -3px 7px rgba(167,196,223,.21), 0 6px 18px rgba(105,137,164,.12);
-        color: #3B3B3B;
-      }
-      .tile.tile-light-background {
-        background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(245,249,253,.92) 40%, rgba(234,242,250,.78) 85%, rgba(255,255,255,.94));
-      }
-      .tile .eyebrow, .tile .meta-label, .tile .cv-date, .tile .skill-group-label { color: #475569; }
+      body { background:#EAF2FA; }
+      .bento-wrap { max-width:1200px; }
+      .bento-grid { grid-template-columns:repeat(12,minmax(0,1fr)); gap:14px; }
+      .tile,.tile.tile-light-background,.tile-lime,.tile-soft { background:#fff; border:1px solid #e1e8ef; border-radius:12px; padding:clamp(20px,3vw,32px); min-width:0; justify-content:flex-start; transition:transform .25s,box-shadow .25s; }
+      main > .tile:hover { transform:translateY(-2px); box-shadow:0 8px 26px #405b7810; }
+      h1,h2 { font-family:'Plus Jakarta Sans',sans-serif; letter-spacing:-.04em; }
+      h1 { font-size:clamp(2.4rem,5vw,3.5rem); }
+      h2 { font-size:1.5rem; }
+      .cv-entry,.lime-entry { border:0; padding:0; border-radius:0; }
+      .lime-entry + .lime-entry { border-top:1px solid var(--line); padding-top:1rem; }
+      .cv-bullets { gap:.65rem; }
+      .pill { background:#D9E8FA; border-color:transparent; border-radius:6px; }
+      .pill:hover { background:#fff; border-color:#D9E8FA; }
+      .project-box { background:#F8FBFD; border-radius:8px; padding:16px; justify-content:flex-start; }
+      .project-art { width:100%; height:auto; display:block; border-radius:6px; margin-bottom:12px; }
+      .project-title { font-size:1.15rem; }
+      .project-box details { border-top:1px solid var(--line); margin-top:auto; padding-top:12px; }
+      summary { cursor:pointer; font-weight:600; }
+      .tool-list { list-style:none; display:grid; gap:10px; }
+      .tool-list li { display:flex; gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); }
+      .tool-mark { width:30px;height:30px;display:grid;place-items:center;background:#EAF2FA;border-radius:6px;font-size:.7rem;font-weight:700;flex:none; }
+      .meta-link { overflow-wrap:anywhere; }
+      .skill-group + .skill-group { margin-top:1rem; }
     }
-    @media screen and (forced-colors: active) {
-      .tile, .tile.tile-light-background { background: Canvas; color: CanvasText; border-color: CanvasText; box-shadow: none; }
-      .tile .eyebrow, .tile .meta-label, .tile .cv-date, .tile .skill-group-label { color: CanvasText; }
-    }
+    @media (prefers-reduced-motion:reduce) { html {scroll-behavior:auto} .tile,.pill {transition:none!important;transform:none!important} }
+    @media print { .bento-grid {display:block} .tile {margin-bottom:12px} .project-art {display:none} .project-box {break-inside:avoid} }
   </style>
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
   <meta property="og:type" content="website" />
@@ -671,7 +681,7 @@
       </aside>
 
       <!-- Work Experience Tile -->
-      <section class="tile span-7">
+      <section class="tile span-12">
         <div>
           <span class="eyebrow">Experience</span>
           <h2>Professional experience</h2>
@@ -693,8 +703,32 @@
         </div>
       </section>
 
+
+
+      <section class="tile span-7"><span class="eyebrow">Professional capabilities</span><h2>Core expertise</h2><div class="skill-group">
+            <span class="skill-group-label"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span>Technical &amp; Local SEO</span></span>
+            <div class="pill-wrap">
+              <span class="pill">Technical Site Audits</span>
+              <span class="pill">XML Sitemaps &amp; Robots.txt</span>
+              <span class="pill">JSON-LD Schema Markup</span>
+              <span class="pill">Search Indexing &amp; Canonicals</span>
+              <span class="pill">Google Business Profile</span>
+            </div>
+          </div><div class="skill-group">
+            <span class="skill-group-label"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg><span>Content, CMS &amp; Research</span></span>
+            <div class="pill-wrap">
+              <span class="pill">Keyword Research &amp; Clustering</span>
+              <span class="pill">Search Intent Mapping</span>
+              <span class="pill">On-Page SEO</span>
+              <span class="pill">B2B Content Strategy</span>
+              <span class="pill">Odoo CMS</span>
+              <span class="pill">WordPress</span>
+              <span class="pill">HTML / CSS &amp; GitHub Pages</span>
+            </div>
+          </div></section>
+      <section class="tile span-5"><span class="eyebrow">Technology</span><h2>Tools and platforms</h2><ul class="tool-list"><li><span class="tool-mark" aria-hidden="true">GSC</span><strong>Google Search Console</strong></li><li><span class="tool-mark" aria-hidden="true">GA4</span><strong>Google Analytics 4 (GA4)</strong></li><li><span class="tool-mark" aria-hidden="true">S</span><strong>Semrush</strong></li><li><span class="tool-mark" aria-hidden="true">A</span><strong>Ahrefs</strong></li><li><span class="tool-mark" aria-hidden="true">LS</span><strong>Looker Studio</strong></li><li><span class="tool-mark" aria-hidden="true">XL</span><strong>Excel / Google Sheets</strong></li></ul></section>
       <!-- Education & Core Focus Lime Tile -->
-      <section class="tile tile-lime span-5">
+      <section class="tile tile-lime span-12">
         <div>
           <span class="eyebrow" style="color: var(--ink);">Academic Background</span>
           <h2>Education</h2>
@@ -713,49 +747,8 @@
               <span class="cv-date">2026</span>
             </div>
             <p style="font-size: 0.88rem; color: var(--ink); opacity: 0.9; margin-top: 0.25rem;">
-              Authored primary and secondary research studies on AI-driven marketing models and consumer adoption of electric two-wheelers in Ahmedabad.
+              Contributed to group dissertations on AI-driven marketing models and consumer adoption of electric two-wheelers in Ahmedabad.
             </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Skills & Stack Tile -->
-      <section class="tile tile-light-background span-12">
-        <span class="eyebrow">Capabilities &amp; Tooling</span>
-        <h2>Core competencies &amp; technical stack</h2>
-        <div class="bento-grid" style="margin-top: 0.25rem;">
-          <div class="span-4 skill-group">
-            <span class="skill-group-label"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span>Technical &amp; Local SEO</span></span>
-            <div class="pill-wrap">
-              <span class="pill">Technical Site Audits</span>
-              <span class="pill">XML Sitemaps &amp; Robots.txt</span>
-              <span class="pill">JSON-LD Schema Markup</span>
-              <span class="pill">Search Indexing &amp; Canonicals</span>
-              <span class="pill">Google Business Profile</span>
-            </div>
-          </div>
-          <div class="span-4 skill-group">
-            <span class="skill-group-label"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5m0 14h16M8 15v-4m5 4V7m5 8V3"/></svg><span>Analytics &amp; SEO Platforms</span></span>
-            <div class="pill-wrap">
-              <span class="pill">Google Search Console</span>
-              <span class="pill">Google Analytics 4 (GA4)</span>
-              <span class="pill">Semrush</span>
-              <span class="pill">Ahrefs</span>
-              <span class="pill">Looker Studio</span>
-              <span class="pill">Excel / Google Sheets</span>
-            </div>
-          </div>
-          <div class="span-4 skill-group">
-            <span class="skill-group-label"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg><span>Content, CMS &amp; Research</span></span>
-            <div class="pill-wrap">
-              <span class="pill">Keyword Research &amp; Clustering</span>
-              <span class="pill">Search Intent Mapping</span>
-              <span class="pill">On-Page SEO</span>
-              <span class="pill">B2B Content Strategy</span>
-              <span class="pill">Odoo CMS</span>
-              <span class="pill">WordPress</span>
-              <span class="pill">HTML / CSS &amp; GitHub Pages</span>
-            </div>
           </div>
         </div>
       </section>
@@ -766,52 +759,10 @@
         <p><a href="https://ahrefs.com/academy/certificate/6e52d1c975794d499a972223feb83484" target="_blank" rel="noopener noreferrer" style="color: var(--ink); text-decoration: underline; text-underline-offset: 3px;">Ahrefs' Marketing Platform</a> — August 2026</p>
       </section>
 
-      <!-- Selected Projects & Research Tile -->
-      <section class="tile tile-soft span-12">
-        <div class="cv-head" style="margin-bottom: 0.65rem;">
-          <div>
-            <span class="eyebrow" style="margin-bottom: 0.25rem;">Applied Work &amp; Research</span>
-            <h2 style="margin-bottom: 0;">Selected projects</h2>
-          </div>
-          <a href="/#research" class="meta-link no-print" style="font-size: 0.88rem;">Full Case Studies &rarr;</a>
-        </div>
-        <div class="project-grid">
-          <div class="project-box">
-            <div>
-              <span class="project-tag">Local SEO &amp; Structured Data</span>
-              <div class="project-title" style="margin-top: 0.3rem;">Multi-Branch Retail SEO &amp; Looker Studio Reporting</div>
-            </div>
-            <p class="project-desc">
-              Executed local SEO, Google Business Profile optimization, branch-specific JSON-LD schema, and Looker Studio performance reporting for an Odoo-based jewellery brand in Ahmedabad.
-            </p>
-          </div>
-          <div class="project-box">
-            <div>
-              <span class="project-tag">Technical &amp; on-page SEO</span>
-              <div class="project-title" style="margin-top: 0.3rem;">B2B service architecture at SHALIGRAM</div>
-            </div>
-            <p class="project-desc">Reviewed crawlability, indexing and metadata; mapped keywords to service pages and contributed to content briefs and structured data work.</p>
-          </div>
-          <div class="project-box">
-            <div>
-              <span class="project-tag">Strategic AI &amp; Marketing</span>
-              <div class="project-title" style="margin-top: 0.3rem;">Integration of AI in Marketing</div>
-            </div>
-            <p class="project-desc">
-              Evaluated AI-driven marketing architectures across Meta Platforms, Amazon, Spotify, and Netflix using the Mechanical, Thinking, and Feeling AI framework.
-            </p>
-          </div>
-          <div class="project-box">
-            <div>
-              <span class="project-tag">Consumer &amp; Market Research</span>
-              <div class="project-title" style="margin-top: 0.3rem;">EV Two-Wheeler Purchase Drivers in Ahmedabad</div>
-            </div>
-            <p class="project-desc">
-              Conducted primary market research analyzing price sensitivity, range expectations, charging infrastructure, and brand perception among urban two-wheeler buyers.
-            </p>
-          </div>
-        </div>
-      </section>
+      <section class="tile span-12"><span class="eyebrow">Academic research</span><h2>Selected projects</h2><div class="project-grid">
+<article class="project-box"><svg class="project-art" viewBox="0 0 300 160" role="img" aria-label="AI marketing comparison across four platforms"><rect width="300" height="160" fill="#EDF3FA"/><g stroke="#A1B8D1" fill="none"><path d="M60 35L150 80L240 35M60 125L150 80L240 125"/></g><g fill="white" stroke="#D0DDEA"><rect x="15" y="18" width="90" height="34" rx="6"/><rect x="195" y="18" width="90" height="34" rx="6"/><rect x="15" y="108" width="90" height="34" rx="6"/><rect x="195" y="108" width="90" height="34" rx="6"/><circle cx="150" cy="80" r="29"/></g><g text-anchor="middle" font-size="12" fill="#262626"><text x="60" y="39">Meta</text><text x="240" y="39">Amazon</text><text x="60" y="129">Spotify</text><text x="240" y="129">Netflix</text><text x="150" y="85" font-size="19">AI</text></g></svg><span class="project-tag">Marketing research</span><h3 class="project-title">Artificial intelligence in marketing</h3><p class="project-desc">Comparative research on AI-driven advertising, personalization, customer engagement and retention across Meta, Amazon, Spotify and Netflix.</p><div class="pill-wrap"><span class="pill">AI in marketing</span><span class="pill">Comparative analysis</span><span class="pill">Business strategy</span></div><p class="project-desc">BBA dissertation · Group research</p><details><summary>Explore research</summary><p class="project-desc">Literature review and comparative case studies using the Mechanical, Thinking and Feeling AI framework. Academic guide: Dr. Daisy Kurien.</p></details></article>
+<article class="project-box"><svg class="project-art" viewBox="0 0 300 160" role="img" aria-label="Conceptual electric two-wheeler illustration"><rect width="300" height="160" fill="#F1EFE8"/><g stroke="white" stroke-width="9"><path d="M0 55L300 110M95 0L75 160M210 0L175 160"/></g><g fill="white" stroke="#55666E" stroke-width="5"><circle cx="95" cy="112" r="22"/><circle cx="205" cy="112" r="22"/></g><path d="M95 112L120 78H160L190 43L205 112M190 43L177 30H160" stroke="#627680" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M100 100L113 60H145L165 100L200 112H125Z" fill="#90A6AE"/><rect x="105" y="53" width="48" height="9" rx="4" fill="#262626"/><text x="150" y="150" text-anchor="middle" font-size="10" fill="#55666E">AHMEDABAD · ELECTRIC MOBILITY</text></svg><span class="project-tag">Consumer and market research</span><h3 class="project-title">Consumer purchase behavior in the electric two-wheeler segment</h3><p class="project-desc">Research into EV adoption in Ahmedabad, examining purchase decisions, pricing, charging infrastructure and competitive brand strategies.</p><div class="pill-wrap"><span class="pill">Consumer behavior</span><span class="pill">Market research</span><span class="pill">Competitor analysis</span></div><p class="project-desc">BBA dissertation · Group research</p><details><summary>Explore research</summary><p class="project-desc">Secondary research and hypothetical survey scenarios; no new primary survey data collected. Academic guide: Dr. Daisy Kurien.</p></details></article>
+</div></section>
     </main>
 
     <footer>
