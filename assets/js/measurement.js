@@ -42,3 +42,20 @@
     else if (href === '/resume/' && location.pathname === '/') send('open_resume');
   }, true);
 })();
+
+/* Microsoft Clarity: portfolio only; do not grant cookie consent by default. */
+(() => {
+  'use strict';
+  if (location.hostname !== 'karandave-seo.github.io') return;
+  if (window.clarity || document.querySelector('script[src^="https://www.clarity.ms/tag/"]')) return;
+
+  window.clarity = function () {
+    (window.clarity.q = window.clarity.q || []).push(arguments);
+  };
+  window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.clarity.ms/tag/zug2z17rns';
+  document.head.appendChild(tag);
+})();
