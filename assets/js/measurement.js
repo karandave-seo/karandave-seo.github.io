@@ -40,6 +40,7 @@
     const href = a.getAttribute('href') || '';
     if (href.startsWith('mailto:') || href.startsWith('https://mail.google.com/mail/?')) send('click_email');
     else if (href === '/resume/' && location.pathname === '/') send('open_resume');
+    else if (a.matches('#market-research .ri-link') && topics.includes(a.dataset.researchTopic)) send('view_research', { research_topic: a.dataset.researchTopic });
   }, true);
 })();
 
