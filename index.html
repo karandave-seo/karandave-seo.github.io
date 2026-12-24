@@ -1109,67 +1109,55 @@
       .hero-glance .glance-detail { font-size:.85rem; overflow-wrap:anywhere; }
     }
     @media(max-width:360px) { .hero-glance .anchor-list { grid-template-columns:1fr; } }
-    /* About: signal branches, with a progressively enhanced focus map */
+    /* About: compact signal-branch layout, statement above the focus map */
     #about { background:#FFFFFF; border-color:#E4E0D8; padding:clamp(1.25rem,3vw,2.25rem); }
     #about .about-card { padding:0; border:0; background:transparent; }
     #about .case-header { margin-bottom:1.25rem; }
-    #about .case-header h2 { font-size:clamp(1.75rem,3vw,2.7rem); line-height:1.12; letter-spacing:-.035em; max-width:28ch; }
-    #about .about-signal { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:clamp(1.5rem,4vw,3.6rem); align-items:center; margin-top:2rem; }
-    #about .about-map { position:relative; display:grid; min-width:0; background:#F8FBFD; padding:1.35rem .875rem 1.35rem 1.25rem; border-radius:9px; isolation:isolate; }
-    #about .about-hub { position:relative; color:#263E50; padding:.75rem .5rem; border-left:3px solid #829FB1; }
-    #about .about-hub blockquote { margin:0; font-weight:650; line-height:1.5; font-size:clamp(1.05rem,1.8vw,1.5rem); }
-    #about .about-trigger, #about .about-reader-nav { display:none; }
-    #about.about-enhanced .about-map { grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:repeat(3,minmax(0,1fr)); align-items:center; gap:0 2.625rem; min-height:330px; }
-    #about.about-enhanced .about-map::before { content:""; position:absolute; left:calc(50% + .1875rem); top:16%; bottom:16%; width:1px; background:#B2C6D1; pointer-events:none; }
-    #about.about-enhanced .about-hub { grid-column:1; grid-row:1/4; }
-    #about.about-enhanced .about-hub::after { content:""; position:absolute; width:1.375rem; right:-1.375rem; height:1px; top:50%; background:#B2C6D1; pointer-events:none; }
-    #about.about-enhanced .about-trigger { position:relative; z-index:1; grid-column:2; display:flex; align-items:center; justify-content:flex-start; text-align:left; gap:.55rem; width:100%; min-width:0; min-height:52px; background:transparent; border:0; padding:.6rem .2rem; color:#3E5969; font:inherit; font-size:.875rem; font-weight:650; line-height:1.4; cursor:pointer; transition:color .2s; }
+    #about .case-header h2 { font-size:clamp(1.6rem,2.5vw,2.2rem); line-height:1.2; letter-spacing:-.025em; }
+    #about .about-hub { color:#263E50; padding:.5rem 0 .5rem 1rem; border-left:3px solid #829FB1; margin:0 0 1.35rem; }
+    #about .about-hub blockquote { margin:0; font-weight:650; line-height:1.55; font-size:clamp(1rem,1.6vw,1.25rem); }
+    #about .about-signal { display:grid; grid-template-columns:1fr; gap:clamp(1.25rem,3vw,2.5rem); align-items:stretch; }
+    #about.about-enhanced .about-signal { grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr); }
+    #about .about-map, #about .about-trigger, #about .about-reader-nav { display:none; }
+    #about.about-enhanced .about-map { position:relative; display:grid; min-width:0; grid-template-rows:repeat(3,minmax(52px,1fr)); background:#F8FBFD; padding:.75rem 1rem; border-radius:9px; isolation:isolate; }
+    #about.about-enhanced .about-map::before { content:""; position:absolute; left:1rem; top:calc(16.666% + .5rem); bottom:calc(16.666% + .5rem); width:1px; background:#B2C6D1; pointer-events:none; }
+    #about.about-enhanced .about-trigger { position:relative; z-index:1; display:flex; align-items:center; justify-content:flex-start; text-align:left; gap:.65rem; width:100%; min-width:0; min-height:52px; background:transparent; border:0; padding:.6rem .3rem .6rem 1.4rem; color:#3E5969; font:inherit; font-size:.94rem; font-weight:650; line-height:1.4; cursor:pointer; transition:color .2s; }
     #about .about-trigger span:last-child { min-width:0; overflow-wrap:anywhere; }
     #about .about-node-0 { grid-row:1; } #about .about-node-1 { grid-row:2; } #about .about-node-2 { grid-row:3; }
-    #about .about-trigger::before { content:""; position:absolute; left:-1.5rem; width:1.5rem; top:50%; height:1px; background:#B2C6D1; transition:height .2s,background .2s; pointer-events:none; }
+    #about .about-trigger::before { content:""; position:absolute; left:0; width:1.4rem; top:50%; height:1px; background:#B2C6D1; transition:height .2s,background .2s; pointer-events:none; }
     #about .about-trigger:hover, #about .about-trigger[aria-pressed="true"] { color:#263E50; }
     #about .about-trigger[aria-pressed="true"] { font-weight:700; }
     #about .about-trigger[aria-pressed="true"]::before { height:2px; background:#395B73; }
     #about .about-point { display:block; flex:0 0 11px; width:11px; height:11px; border:2px solid #7896A8; border-radius:50%; background:white; transition:box-shadow .25s,background .25s; }
     #about .about-trigger[aria-pressed="true"] .about-point { background:#395B73; border-color:#395B73; box-shadow:0 0 0 5px #DBE7EE; }
-    #about .about-reading { min-width:0; border-left:1px solid #CDD9DF; padding:.875rem 0 .875rem 1.75rem; }
+    #about .about-reading { min-width:0; padding:0; }
+    #about.about-enhanced .about-reading { border-left:1px solid #CDD9DF; padding:.65rem 0 .65rem 1.75rem; }
     #about .about-panel + .about-panel { margin-top:1.25rem; }
-    #about .about-panel h3 { color:#263E50; font-family:Fraunces,Georgia,serif; font-size:clamp(1.5rem,2.45vw,2.25rem); line-height:1.18; letter-spacing:-.03em; margin:0 0 .9rem; }
-    #about .about-panel-content { color:#3B3B3B; font-size:1rem; line-height:1.75; overflow-wrap:anywhere; }
+    #about .about-panel h3 { color:#263E50; font-family:Fraunces,Georgia,serif; font-size:clamp(1.35rem,2vw,1.85rem); line-height:1.2; letter-spacing:-.025em; margin:0 0 .75rem; }
+    #about .about-panel-content { color:#3B3B3B; font-size:1rem; line-height:1.7; overflow-wrap:anywhere; }
     #about.about-enhanced .about-panel + .about-panel { margin-top:0; }
     #about .about-panel[hidden] { display:none!important; }
     #about.about-enhanced .about-panel:not([hidden]) { animation:aboutSignalEnter .27s ease both; }
     @keyframes aboutSignalEnter { from { opacity:.35; transform:translateY(5px); } to { opacity:1; transform:none; } }
-    #about.about-enhanced .about-reader-nav { display:flex; align-items:center; gap:.55rem; margin-top:1.55rem; }
+    #about.about-enhanced .about-reader-nav { display:flex; align-items:center; gap:.55rem; margin-top:1.15rem; }
     #about .about-reader-nav button { width:44px; height:44px; display:grid; place-items:center; border:1px solid #BDCBD3; border-radius:50%; background:white; color:#38596E; font:inherit; font-size:1.15rem; cursor:pointer; }
     #about .about-reader-nav button:hover { background:#E8EFF4; }
     #about .about-trigger:focus-visible, #about .about-reader-nav button:focus-visible { outline:2px solid #52718C; outline-offset:3px; }
     #about .about-progress { display:flex; gap:6px; margin-left:.4rem; }
     #about .about-progress i { display:block; width:16px; height:3px; background:#D6DFE4; transition:background .2s,width .2s; }
     #about .about-signal[data-active="0"] .about-progress i:nth-child(1), #about .about-signal[data-active="1"] .about-progress i:nth-child(2), #about .about-signal[data-active="2"] .about-progress i:nth-child(3) { background:#395B73; width:23px; }
-    #about .about-narrative { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr); gap:1.5rem; border-top:1px solid #DCE1E3; margin-top:1.75rem; padding-top:1.55rem; color:var(--muted); font-size:.94rem; line-height:1.72; }
+    #about .about-narrative { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr); gap:1.5rem; border-top:1px solid #DCE1E3; margin-top:1.5rem; padding-top:1.35rem; color:var(--muted); font-size:.94rem; line-height:1.72; }
     #about .about-narrative p { margin:0; }
     @media(max-width:760px) {
       #about .case-header { flex-wrap:wrap; gap:.75rem; }
-      #about .about-signal, #about .about-narrative { grid-template-columns:1fr; gap:1.25rem; }
-      #about .about-signal { margin-top:1.5rem; }
-      #about.about-enhanced .about-map { min-height:280px; gap:0 1.375rem; padding:.75rem; }
-      #about.about-enhanced .about-map::before { left:50%; }
-      #about .about-hub { padding:.5rem .3rem; }
+      #about.about-enhanced .about-signal, #about .about-narrative { grid-template-columns:1fr; gap:1.25rem; }
+      #about .about-hub { margin-bottom:1rem; padding-left:.75rem; }
       #about .about-hub blockquote { font-size:1rem; }
-      #about.about-enhanced .about-hub::after { width:.75rem; right:-.75rem; }
-      #about .about-trigger::before { width:.6875rem; left:-.6875rem; }
-      #about.about-enhanced .about-trigger { font-size:.8rem; }
-      #about .about-reading { padding:1.25rem 0 0; border-left:0; border-top:2px solid #A4BAC8; }
+      #about.about-enhanced .about-map { padding:.65rem .85rem; }
+      #about.about-enhanced .about-map::before { left:.85rem; top:calc(16.666% + .433rem); bottom:calc(16.666% + .433rem); }
+      #about.about-enhanced .about-trigger { font-size:.9rem; }
+      #about.about-enhanced .about-reading { padding:1rem 0 0; border-left:0; border-top:2px solid #A4BAC8; }
       #about .about-panel-content { font-size:.94rem; }
-    }
-    @media(max-width:380px) {
-      #about.about-enhanced .about-map { grid-template-columns:1fr; grid-template-rows:auto repeat(3,auto); min-height:0; gap:0; }
-      #about.about-enhanced .about-map::before, #about.about-enhanced .about-hub::after, #about .about-trigger::before { display:none; }
-      #about.about-enhanced .about-hub { grid-column:1; grid-row:1; margin-bottom:.75rem; }
-      #about.about-enhanced .about-trigger { grid-column:1; padding-left:.75rem; border-left:1px solid #B2C6D1; }
-      #about .about-node-0 { grid-row:2; } #about .about-node-1 { grid-row:3; } #about .about-node-2 { grid-row:4; }
-      #about .about-panel h3 { font-size:1.5rem; }
     }
     @media(prefers-reduced-motion:reduce) { #about .about-trigger, #about .about-trigger::before, #about .about-point, #about .about-progress i, #about .about-panel { transition:none!important; animation:none!important; } }
     /* Capabilities: preserve approved layout and improve semantics */
@@ -1379,14 +1367,14 @@ body{padding:clamp(.75rem,2vw,1.5rem) clamp(.75rem,2.5vw,2.5rem) 3rem}
         <div class="about-card">
         <div class="case-header">
           <div>
-            <span class="eyebrow">About me &bull; Marketing mindset</span>
+            
             <h2>A marketing mindset backed by data and research</h2>
           </div>
           <a href="/resume/" class="text-link">View full resume &rarr;</a>
         </div>
+        <div class="about-hub"><blockquote>My approach is to understand the customer, identify meaningful opportunities and use data to guide marketing decisions.</blockquote></div>
         <div class="about-signal" data-active="0">
           <div class="about-map" role="group" aria-label="Professional focus map">
-            <div class="about-hub"><blockquote>My approach is to understand the customer, identify meaningful opportunities and use data to guide marketing decisions.</blockquote></div>
             <button type="button" class="about-trigger about-node-0" id="about-trigger-0" aria-pressed="true" aria-controls="about-panel-0"><span class="about-point" aria-hidden="true"></span><span>Practical SEO experience</span></button>
             <button type="button" class="about-trigger about-node-1" id="about-trigger-1" aria-pressed="false" aria-controls="about-panel-1"><span class="about-point" aria-hidden="true"></span><span>Certifications and tools</span></button>
             <button type="button" class="about-trigger about-node-2" id="about-trigger-2" aria-pressed="false" aria-controls="about-panel-2"><span class="about-point" aria-hidden="true"></span><span>Professional opportunities</span></button>
@@ -1428,7 +1416,7 @@ body{padding:clamp(.75rem,2vw,1.5rem) clamp(.75rem,2.5vw,2.5rem) 3rem}
       <section id="capabilities" class="tile span-12">
         <div class="case-header">
           <div>
-            <span class="eyebrow">Core capabilities &bull; Action-oriented skills</span>
+            
             <h2>What I can do</h2>
           </div>
         </div>
@@ -1523,7 +1511,7 @@ body{padding:clamp(.75rem,2vw,1.5rem) clamp(.75rem,2.5vw,2.5rem) 3rem}
       <!-- 04. How I Approach Marketing Challenges -->
       <section id="approach" class="tile tile-soft span-12">
         <div>
-          <span class="eyebrow">Strategic thinking &bull; Problem-solving process</span>
+          
           <h2>How I approach marketing challenges</h2>
           <p class="lead" style="margin-bottom: 0.25rem; max-width: 76ch;">
             Marketing starts with understanding customers and business objectives. I use research, competitive insights and performance data to identify opportunities, develop actionable recommendations and evaluate progress.
@@ -1567,7 +1555,7 @@ body{padding:clamp(.75rem,2vw,1.5rem) clamp(.75rem,2.5vw,2.5rem) 3rem}
       <section id="research" class="tile span-12">
         <div class="case-header">
           <div>
-            <span class="eyebrow">Applied work &bull; Practical execution</span>
+            
             <h2>Featured projects and case studies</h2>
             <p class="lead" style="margin-bottom: 0.25rem; max-width: 78ch;">
               Selected projects demonstrating the application of SEO, analytical thinking and digital marketing capabilities to business challenges.
@@ -1604,7 +1592,7 @@ body{padding:clamp(.75rem,2vw,1.5rem) clamp(.75rem,2.5vw,2.5rem) 3rem}
               </div><div class="pj-panel pj-2" id="pj-1-2"><h4>Local SEO inspection</h4><div class="pj-inspect-grid" role="group" aria-label="Inspection areas"><button type="button" data-inspect="0" aria-pressed="true" aria-controls="inspect-1-0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Business Profile</span></button><button type="button" data-inspect="1" aria-pressed="false" aria-controls="inspect-1-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 7V3M8 12h1m6 0h1M9 16h6"/></svg><span>NAP consistency</span></button><button type="button" data-inspect="2" aria-pressed="false" aria-controls="inspect-1-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 13 4-4M8 16l-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m2 1 2-2a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0"/></svg><span>Location-page SEO</span></button><button type="button" data-inspect="3" aria-pressed="false" aria-controls="inspect-1-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><span>LocalBusiness schema</span></button><button type="button" data-inspect="4" aria-pressed="false" aria-controls="inspect-1-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8z"/><circle cx="8" cy="8" r="1"/></svg><span>Organization schema</span></button><button type="button" data-inspect="5" aria-pressed="false" aria-controls="inspect-1-5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5-7 7 7 7m8-14 7 7-7 7M14 3l-4 18"/></svg><span>Analytics reporting</span></button></div><div class="pj-inspect-details"><div id="inspect-1-0" class="pj-inspect-detail"><strong>Business Profile</strong><p>Review and optimize showroom business listings.</p></div><div id="inspect-1-1" class="pj-inspect-detail"><strong>NAP consistency</strong><p>Review business name, address and phone consistency.</p></div><div id="inspect-1-2" class="pj-inspect-detail"><strong>Location-page SEO</strong><p>Review on-page structure for Chandkheda and Tragad.</p></div><div id="inspect-1-3" class="pj-inspect-detail"><strong>LocalBusiness schema</strong><p>Implement location-specific structured data on Odoo pages.</p></div><div id="inspect-1-4" class="pj-inspect-detail"><strong>Organization schema</strong><p>Work on organization-level JSON-LD markup.</p></div><div id="inspect-1-5" class="pj-inspect-detail"><strong>Analytics reporting</strong><p>Combine Google Search Console and GA4 data in Looker Studio.</p></div></div></div><div class="pj-panel pj-3" id="pj-1-3"><h4>Key deliverables</h4>Google Business Profile listing updates, location-page structured data work, and a Looker Studio dashboard combining search and website engagement data.
               </div></div><div class="pj-tools"><h4>Tools and methodology</h4><ul><li>Odoo</li><li>Google Business Profile</li><li>JSON-LD</li><li>Google Search Console</li><li>GA4</li><li>Looker Studio</li></ul></div></article></div></section>
 
-      <section id="market-research" class="tile span-12"><div class="case-header"><div><span class="eyebrow">Academic &amp; independent research</span><h2>Market and consumer research</h2><p class="lead" style="margin-bottom: 0.25rem; max-width: 78ch;">Research exploring consumer behavior, emerging technologies and their implications for marketing decisions.</p></div></div><div class="ri-layout"><div class="ri-tabs" role="tablist" aria-label="Research studies"><button type="button" class="ri-tab ri-ai" role="tab" id="ri-tab-0" aria-controls="ri-panel-0" aria-selected="true" aria-label="Study 1: AI models and their role in marketing"><small>Study 1</small><strong>AI models and their role in marketing</strong></button><button type="button" class="ri-tab ri-ev" role="tab" id="ri-tab-1" aria-controls="ri-panel-1" aria-selected="false" aria-label="Study 2: EV two-wheeler purchase drivers in Ahmedabad"><small>Study 2</small><strong>EV two-wheeler purchase drivers in Ahmedabad</strong></button></div><div class="ri-panels"><article class="ri-panel ri-ai" id="ri-panel-0" role="tabpanel" aria-labelledby="ri-tab-0"><span class="ri-category">Marketing strategy · AI research</span><h3>AI models and their role in marketing</h3><p>A comparative study of AI applications across Meta, Amazon, Spotify and Netflix.</p><span class="ri-label">Areas of study</span><ol class="ri-topics"><li>AI-driven advertising</li><li>Personalization</li><li>Customer engagement</li><li>Customer retention</li></ol><div class="ri-foot">BBA dissertation · Group research
+      <section id="market-research" class="tile span-12"><div class="case-header"><div><h2>Market and consumer research</h2><p class="lead" style="margin-bottom: 0.25rem; max-width: 78ch;">Research exploring consumer behavior, emerging technologies and their implications for marketing decisions.</p></div></div><div class="ri-layout"><div class="ri-tabs" role="tablist" aria-label="Research studies"><button type="button" class="ri-tab ri-ai" role="tab" id="ri-tab-0" aria-controls="ri-panel-0" aria-selected="true" aria-label="Study 1: AI models and their role in marketing"><small>Study 1</small><strong>AI models and their role in marketing</strong></button><button type="button" class="ri-tab ri-ev" role="tab" id="ri-tab-1" aria-controls="ri-panel-1" aria-selected="false" aria-label="Study 2: EV two-wheeler purchase drivers in Ahmedabad"><small>Study 2</small><strong>EV two-wheeler purchase drivers in Ahmedabad</strong></button></div><div class="ri-panels"><article class="ri-panel ri-ai" id="ri-panel-0" role="tabpanel" aria-labelledby="ri-tab-0"><span class="ri-category">Marketing strategy · AI research</span><h3>AI models and their role in marketing</h3><p>A comparative study of AI applications across Meta, Amazon, Spotify and Netflix.</p><span class="ri-label">Areas of study</span><ol class="ri-topics"><li>AI-driven advertising</li><li>Personalization</li><li>Customer engagement</li><li>Customer retention</li></ol><div class="ri-foot">BBA dissertation · Group research
 <a class="ri-link" href="https://karandave211.github.io/insights/ai-in-marketing/" data-research-topic="ai_in_marketing" aria-label="Read full research: AI models and their role in marketing">Read full research <span aria-hidden="true">↗</span></a>
 </div></article><article class="ri-panel ri-ev" id="ri-panel-1" role="tabpanel" aria-labelledby="ri-tab-1"><span class="ri-category">Consumer and market research</span><h3>EV two-wheeler purchase drivers in Ahmedabad</h3><p>Research exploring consumer purchase decisions and electric mobility adoption in Ahmedabad.</p><span class="ri-label">Areas of study</span><ol class="ri-topics"><li>Consumer preferences</li><li>Pricing and affordability</li><li>Charging infrastructure</li><li>Competitive landscape</li></ol><div class="ri-foot">BBA dissertation · Group research
 <a class="ri-link" href="https://karandave211.github.io/insights/electric-two-wheeler-research/" data-research-topic="electric_mobility" aria-label="Read full research: EV two-wheeler purchase drivers in Ahmedabad">Read full research <span aria-hidden="true">↗</span></a>
@@ -1612,7 +1600,7 @@ body{padding:clamp(.75rem,2vw,1.5rem) clamp(.75rem,2.5vw,2.5rem) 3rem}
 
       <section id="experience" class="tile tile-coral span-12">
         <div>
-          <span class="eyebrow" style="color: var(--ink);">Background &amp; credentials</span>
+          
           <h2>Experience and education</h2>
           <div class="exp-stack">
             <div class="exp-card">
