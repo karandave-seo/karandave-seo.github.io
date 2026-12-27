@@ -26,10 +26,8 @@
         if (b.getAttribute('aria-pressed') !== 'true') send('view_seo_inspection', { project_type: projects[+m[1]], detail_type: inspections[+m[1]][+m[2]] });
       } else if (b.matches('.cap-trigger') && (m = /^cap-detail-([0-5])$/.exec(id))) {
         if (b.getAttribute('aria-expanded') !== 'true') send('view_skill', { capability_type: capabilities[+m[1]] });
-      } else if (b.matches('.mr-spine') && (m = /^mr-volume-([01])$/.exec(id))) {
-        send('select_research', { research_topic: topics[+m[1]] });
-      } else if (b.matches('.mr-open') && (m = /^mr-details-([01])$/.exec(id))) {
-        if (b.getAttribute('aria-expanded') !== 'true') send('view_research', { research_topic: topics[+m[1]] });
+      } else if (b.matches('#market-research .ri-tab') && (m = /^ri-panel-([01])$/.exec(id))) {
+        if (b.getAttribute('aria-selected') !== 'true') send('select_research', { research_topic: topics[+m[1]] });
       } else if (b.matches('button[onclick="window.print()"]') && location.pathname === '/resume/') {
         send('print_resume');
       }
@@ -41,6 +39,32 @@
     if (href.startsWith('mailto:') || href.startsWith('https://mail.google.com/mail/?')) send('click_email');
     else if (href === '/resume/' && location.pathname === '/') send('open_resume');
     else if (a.matches('#market-research .ri-link') && topics.includes(a.dataset.researchTopic)) send('view_research', { research_topic: a.dataset.researchTopic });
+  }, true);
+
+  // The current tab interfaces also activate panels with arrow, Home and End keys.
+  document.addEventListener('keydown', e => {
+    if (!e.isTrusted || e.altKey || e.ctrlKey || e.metaKey || !(e.target instanceof Element)) return;
+    const b = e.target.closest('button');
+    if (!b) return;
+    const id = b.getAttribute('aria-controls') || '';
+    let m, values, name, param;
+    if (b.matches('.cap-trigger') && (m = /^cap-detail-([0-5])$/.exec(id))) {
+      values = capabilities;
+      name = 'view_skill';
+      param = 'capability_type';
+    } else if (b.matches('#market-research .ri-tab') && (m = /^ri-panel-([01])$/.exec(id))) {
+      values = topics;
+      name = 'select_research';
+      param = 'research_topic';
+    } else return;
+    const current = +m[1];
+    let next;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (current + 1) % values.length;
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (current + values.length - 1) % values.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = values.length - 1;
+    else return;
+    if (next !== current) send(name, { [param]: values[next] });
   }, true);
 })();
 
