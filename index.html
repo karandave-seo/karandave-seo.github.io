@@ -1489,6 +1489,92 @@ body{padding:clamp(.75rem,2vw,1.5rem) clamp(.75rem,2.5vw,2.5rem) 3rem}
   #stack{background:Canvas;border-color:CanvasText}
   #stack .stack-rows,#stack .stack-row{border-color:CanvasText}
 }
+</style>
+<style id="about-capabilities-editorial-redesign">
+/* About: editorial profile with three fully visible focus selectors. */
+#about .case-header{margin-bottom:1.25rem}
+#about .profile-quote{margin:0 0 1.5rem;padding:.625rem .94rem;border-left:3px solid #93AAB8;color:#254454}
+#about .profile-quote blockquote{margin:0;font-size:clamp(.95rem,1.4vw,1rem);font-weight:650;line-height:1.55}
+#about .profile-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;align-items:start}
+#about .profile-narrative{min-width:0;padding-right:1.375rem;border-right:1px solid #D7DFE3}
+#about .profile-narrative p{font-size:.875rem;line-height:1.75;margin:0 0 .9375rem;color:#414141}
+#about .profile-narrative p:last-child{margin-bottom:0}
+#about .profile-focus{min-width:0}
+#about .profile-focus-nav{display:none}
+#about.profile-enhanced .profile-focus-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid #D2DCE0;margin-bottom:1.0625rem}
+#about .profile-focus-trigger{background:none;border:0;border-bottom:3px solid transparent;padding:.625rem .5rem;color:#344C58;font:inherit;font-size:.8125rem;font-weight:600;line-height:1.45;text-align:left;min-width:0;overflow-wrap:anywhere;cursor:pointer;transition:color .2s,border-color .2s}
+#about .profile-focus-trigger[aria-pressed="true"]{color:#193D52;border-bottom-color:#345E78}
+#about .profile-focus-trigger:focus-visible{outline:2px solid #345E78;outline-offset:-3px}
+#about .profile-focus-panel{background:#F1F6F9;padding:1.25rem;border-radius:4px;min-width:0;margin-bottom:.8rem}
+#about.profile-enhanced .profile-focus-panel{min-height:175px;margin:0}
+#about .profile-focus-panel[hidden]{display:none!important}
+#about .profile-focus-panel h3{font-family:Fraunces,Georgia,serif;color:#193D52;font-size:clamp(1.3rem,2.2vw,1.625rem);line-height:1.25;margin:0 0 .75rem}
+#about .profile-focus-content{font-size:.875rem;line-height:1.7;color:#333;overflow-wrap:anywhere}
+#about.profile-enhanced .profile-focus-panel:not([hidden]){animation:profilePanelEnter .3s ease both}
+@keyframes profilePanelEnter{from{opacity:.35;transform:translateY(7px)}to{opacity:1;transform:none}}
+/* Capabilities: three full titles plus the next-topic preview at every width. */
+#capabilities{background:#FFF;box-shadow:none}
+#capabilities .lead{margin:.625rem 0 1.4375rem;max-width:80ch;font-size:.875rem;line-height:1.6;color:#444}
+#capabilities .cap-carousel-rail{display:none}
+#capabilities.cap-carousel-enhanced .cap-carousel-rail{display:block;position:relative;background:#F7FAFC;min-width:0}
+#capabilities .cap-carousel-rail::before,#capabilities .cap-carousel-rail::after{content:"";position:absolute;top:0;bottom:0;width:24px;pointer-events:none;z-index:2;opacity:0;transition:opacity .2s}
+#capabilities .cap-carousel-rail::before{left:0;background:linear-gradient(270deg,transparent,#F7FAFC)}
+#capabilities .cap-carousel-rail::after{right:0;background:linear-gradient(90deg,transparent,#F7FAFC)}
+#capabilities .cap-carousel-rail.more-left::before,#capabilities .cap-carousel-rail.more-right::after{opacity:1}
+#capabilities .cap-carousel-nav{display:block;position:relative;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y;border-top:1px solid #D1DCE3;border-bottom:1px solid #D1DCE3;min-width:0}
+#capabilities .cap-carousel-nav::-webkit-scrollbar{display:none}
+#capabilities .cap-carousel-track{position:relative;display:flex;width:100%;min-width:100%;align-items:stretch}
+#capabilities.cap-carousel-enhanced .cap-carousel-trigger{display:flex;flex:0 0 28%;align-items:center;justify-content:center;position:relative;min-width:0;min-height:64px;padding:14px 14px 17px;white-space:normal;overflow-wrap:normal;word-break:normal;text-align:center;background:none;border:0;color:#516773;font:inherit;font-size:.8125rem;font-weight:650;line-height:1.35;cursor:pointer;transition:color .2s}
+#capabilities.cap-carousel-enhanced .cap-carousel-trigger[aria-expanded="true"]{color:#193D52}
+#capabilities .cap-carousel-trigger:focus-visible{outline:2px solid #345E78;outline-offset:-3px}
+#capabilities .cap-carousel-slider{display:block;position:absolute;left:0;bottom:0;width:var(--cap-slider-w,0px);height:3px;background:#375A70;transform:translateX(var(--cap-slider-x,0px));pointer-events:none}
+#capabilities .cap-carousel-nav.cap-slider-ready .cap-carousel-slider{transition:transform .38s cubic-bezier(.2,.8,.15,1),width .38s cubic-bezier(.2,.8,.15,1)}
+#capabilities .cap-carousel-reading{background:#EDF4F8;border-radius:0 0 5px 5px;padding:1.5625rem 1.625rem;min-width:0}
+#capabilities .cap-carousel-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:2rem;align-items:start;min-width:0;margin-bottom:1.25rem}
+#capabilities.cap-carousel-enhanced .cap-carousel-panel{min-height:176px;margin:0}
+#capabilities .cap-carousel-panel:last-child{margin-bottom:0}
+#capabilities .cap-carousel-panel[hidden]{display:none!important}
+#capabilities .cap-carousel-panel h3{font-family:Fraunces,Georgia,serif;color:#193D52;font-size:clamp(1.4rem,2.3vw,1.6875rem);line-height:1.25;margin:0 0 .75rem;overflow-wrap:anywhere}
+#capabilities .cap-carousel-panel p{font-size:.875rem;line-height:1.7;color:#3B4348;margin:0}
+#capabilities .cap-carousel-skills{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 18px;min-width:0}
+#capabilities .cap-carousel-skills li{font-size:.75rem;line-height:1.5;color:#294655;padding:7px 0;margin:0;border-top:1px solid #B8CBD5;overflow-wrap:anywhere}
+#capabilities.cap-carousel-enhanced .cap-carousel-panel:not([hidden]){animation:capCarouselEnter .3s ease both}
+#capabilities.cap-carousel-enhanced .cap-carousel-panel:not([hidden]) .cap-carousel-copy,#capabilities.cap-carousel-enhanced .cap-carousel-panel:not([hidden]) .cap-carousel-skills{animation:capCarouselContent .38s ease both}
+@keyframes capCarouselEnter{from{opacity:.35;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes capCarouselContent{from{opacity:.35;transform:translateX(-8px)}to{opacity:1;transform:none}}
+@media(max-width:880px){
+  #capabilities.cap-carousel-enhanced .cap-carousel-trigger{min-height:66px;font-size:.75rem;padding:12px 8px 15px;overflow-wrap:anywhere}
+  #capabilities .cap-carousel-panel{grid-template-columns:minmax(0,1fr);gap:1.1875rem}
+  #capabilities.cap-carousel-enhanced .cap-carousel-panel{min-height:0}
+  #capabilities .cap-carousel-reading{padding:1.25rem 1.125rem}
+}
+@media(max-width:760px){
+  #about .case-header{gap:.5rem}
+  #about .profile-body{grid-template-columns:minmax(0,1fr);gap:1.0625rem}
+  #about .profile-narrative{padding-right:0;border-right:0}
+  #about .profile-focus-trigger{font-size:.6875rem;padding:.5rem .25rem}
+  #about .profile-focus-panel{padding:1rem}
+  #about.profile-enhanced .profile-focus-panel{min-height:0}
+  #about .profile-quote blockquote{font-size:.875rem}
+}
+@media(max-width:520px){
+  #capabilities .lead{font-size:.8125rem;margin-bottom:1.0625rem}
+  #capabilities.cap-carousel-enhanced .cap-carousel-trigger{flex-basis:28%;min-height:86px;font-size:clamp(.65625rem,2.8vw,.75rem);line-height:1.35;padding:9px 4px 13px;overflow-wrap:anywhere}
+  #capabilities .cap-carousel-rail::before,#capabilities .cap-carousel-rail::after{width:12px}
+  #capabilities .cap-carousel-reading{padding:1.125rem .8125rem}
+  #capabilities .cap-carousel-panel h3{font-size:1.4375rem}
+  #capabilities .cap-carousel-panel p{font-size:.8125rem}
+  #capabilities .cap-carousel-skills{gap:6px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+  #about .profile-focus-trigger,#about.profile-enhanced .profile-focus-panel:not([hidden]),#capabilities .cap-carousel-trigger,#capabilities .cap-carousel-rail::before,#capabilities .cap-carousel-rail::after,#capabilities .cap-carousel-nav.cap-slider-ready .cap-carousel-slider,#capabilities.cap-carousel-enhanced .cap-carousel-panel:not([hidden]),#capabilities.cap-carousel-enhanced .cap-carousel-panel:not([hidden]) .cap-carousel-copy,#capabilities.cap-carousel-enhanced .cap-carousel-panel:not([hidden]) .cap-carousel-skills{transition:none!important;animation:none!important}
+}
+@media(forced-colors:active){
+  #about .profile-quote,#about .profile-narrative,#about .profile-focus-nav,#about .profile-focus-panel,#capabilities .cap-carousel-nav,#capabilities .cap-carousel-reading,#capabilities .cap-carousel-skills li{background:Canvas;border-color:CanvasText}
+  #about .profile-focus-trigger[aria-pressed="true"]{border-bottom-color:Highlight}
+  #capabilities .cap-carousel-slider{background:Highlight}
+  #capabilities .cap-carousel-rail::before,#capabilities .cap-carousel-rail::after{display:none}
+}
 </style></head>
 <body>
   <div class="bento-wrap">
@@ -1547,24 +1633,27 @@ body{padding:clamp(.75rem,2vw,1.5rem) clamp(.75rem,2.5vw,2.5rem) 3rem}
           </div>
           <a href="/resume/" class="text-link">View full resume &rarr;</a>
         </div>
-        <div class="about-hub"><blockquote>My approach is to understand the customer, identify meaningful opportunities and use data to guide marketing decisions.</blockquote></div>
-        <div class="about-signal" data-active="0">
-          <div class="about-map" role="group" aria-label="Professional focus map">
-            <button type="button" class="about-trigger about-node-0" id="about-trigger-0" aria-pressed="true" aria-controls="about-panel-0"><span>Practical SEO experience</span><span class="about-direction" aria-hidden="true">↗</span></button>
-            <button type="button" class="about-trigger about-node-1" id="about-trigger-1" aria-pressed="false" aria-controls="about-panel-1"><span>Certifications and tools</span><span class="about-direction" aria-hidden="true">↗</span></button>
-            <button type="button" class="about-trigger about-node-2" id="about-trigger-2" aria-pressed="false" aria-controls="about-panel-2"><span>Professional opportunities</span><span class="about-direction" aria-hidden="true">↗</span></button>
-            <span class="about-route" aria-hidden="true"></span>
-            <span class="about-slider" aria-hidden="true"></span>
-          </div>
-          <div class="about-reading">
-            <div class="about-reader-content" aria-live="polite">
-              <article class="about-panel" id="about-panel-0" aria-labelledby="about-topic-0"><h3 id="about-topic-0">Practical SEO experience</h3><div class="about-panel-content">
+        <div class="profile-quote"><blockquote>My approach is to understand the customer, identify meaningful opportunities and use data to guide marketing decisions.</blockquote></div>
+        <div class="profile-body">
+          <div class="profile-narrative">
+          <p>I'm <strong style="color: var(--ink);">Karan Dave</strong>, an SEO Analyst at <strong style="color: var(--ink);">SHALIGRAM</strong> and a BBA graduate from Indus University. I combine my business education with practical SEO experience and an interest in marketing strategy, consumer behavior and business growth.</p>
+          <p>I apply marketing fundamentals and analytical thinking to understand customer needs, search behavior and competitive opportunities. I can identify technical SEO issues, map keywords to search intent and interpret website performance data using Google Search Console, GA4 and Looker Studio.</p>
+          <p>Through academic research, independent learning and practical work at SHALIGRAM, I bring together SEO, marketing analytics and market research while exploring how AI and digital technologies can support marketing decisions.</p>
+        </div>
+          <div class="profile-focus">
+            <div class="profile-focus-nav" role="group" aria-label="Professional focus">
+              <button type="button" class="profile-focus-trigger" id="about-trigger-0" aria-pressed="true" aria-controls="about-panel-0">Practical SEO experience</button>
+              <button type="button" class="profile-focus-trigger" id="about-trigger-1" aria-pressed="false" aria-controls="about-panel-1">Certifications and tools</button>
+              <button type="button" class="profile-focus-trigger" id="about-trigger-2" aria-pressed="false" aria-controls="about-panel-2">Professional opportunities</button>
+            </div>
+            <div class="profile-focus-reading" aria-live="polite">
+              <article class="profile-focus-panel" id="about-panel-0" aria-labelledby="about-topic-0"><h3 id="about-topic-0">Practical SEO experience</h3><div class="profile-focus-content">
                 Technical SEO audits, XML sitemaps, <code>robots.txt</code>, indexing checks, JSON-LD schema, Hub-and-Spoke keyword clustering, and local/retail SEO (<a href="https://shreeswaminarayanjewellers.odoo.com/" target="_blank" rel="noopener noreferrer" style="color: var(--ink); text-decoration: underline; text-underline-offset: 3px;">Shree Swaminarayan Jewellers</a>).
               </div></article>
-              <article class="about-panel" id="about-panel-1" aria-labelledby="about-topic-1"><h3 id="about-topic-1">Certifications and tools</h3><div class="about-panel-content">
+              <article class="profile-focus-panel" id="about-panel-1" aria-labelledby="about-topic-1"><h3 id="about-topic-1">Certifications and tools</h3><div class="profile-focus-content">
                 Certified in <a href="https://www.credential.net/43be217d-9d97-42d6-842e-7f0648c3bbb1" target="_blank" rel="noopener noreferrer" style="color: var(--ink); text-decoration: underline; text-underline-offset: 3px;">Google Analytics</a> and <a href="https://ahrefs.com/academy/certificate/6e52d1c975794d499a972223feb83484" target="_blank" rel="noopener noreferrer" style="color: var(--ink); text-decoration: underline; text-underline-offset: 3px;">Ahrefs' Marketing Platform</a>, with practical experience using GSC, GA4, Looker Studio, Semrush, Ahrefs, Odoo, and WordPress.
               </div></article>
-              <article class="about-panel" id="about-panel-2" aria-labelledby="about-topic-2"><h3 id="about-topic-2">Professional opportunities</h3><div class="about-panel-content">
+              <article class="profile-focus-panel" id="about-panel-2" aria-labelledby="about-topic-2"><h3 id="about-topic-2">Professional opportunities</h3><div class="profile-focus-content">
                 Available for SEO, digital marketing, and market research roles, academic/industry collaborations, and select project work.
             <div style="margin-top: 0.65rem; font-size: 0.85rem; font-weight: 600;">
               Connect via
@@ -1575,11 +1664,6 @@ body{padding:clamp(.75rem,2vw,1.5rem) clamp(.75rem,2.5vw,2.5rem) 3rem}
               </div></article>
             </div>
           </div>
-        </div>
-        <div class="about-narrative">
-          <p>I'm <strong style="color: var(--ink);">Karan Dave</strong>, an SEO Analyst at <strong style="color: var(--ink);">SHALIGRAM</strong> and a BBA graduate from Indus University. I combine my business education with practical SEO experience and an interest in marketing strategy, consumer behavior and business growth.</p>
-          <p>I apply marketing fundamentals and analytical thinking to understand customer needs, search behavior and competitive opportunities. I can identify technical SEO issues, map keywords to search intent and interpret website performance data using Google Search Console, GA4 and Looker Studio.</p>
-          <p>Through academic research, independent learning and practical work at SHALIGRAM, I bring together SEO, marketing analytics and market research while exploring how AI and digital technologies can support marketing decisions.</p>
         </div>
         </div>
       </section>
@@ -1592,93 +1676,50 @@ body{padding:clamp(.75rem,2vw,1.5rem) clamp(.75rem,2.5vw,2.5rem) 3rem}
             <h2>What I can do</h2>
           </div>
         </div>
-        <p class="lead" style="margin-bottom: 0.25rem; max-width: 72ch;">
+        <p class="lead">
           I combine marketing fundamentals, analytical capabilities and digital tools to address business and marketing challenges. My practical work focuses on SEO, content planning, performance reporting and research, supported by broader marketing knowledge.
         </p>
 
-        <div class="cap-scroll"><div class="cap-sticky"><div class="cap-grid">
-          <div class="cap-card" style="--cap-tone:#C9D8E6"><h3 class="cap-heading"><button type="button" class="cap-trigger" id="cap-trigger-0" aria-expanded="true" aria-controls="cap-detail-0"><span class="cap-label">Search engine optimization (SEO)</span></button></h3><div class="cap-detail" id="cap-detail-0" role="region" aria-labelledby="cap-trigger-0"><div class="cap-detail-inner"><div><h3 class="cap-fallback-heading">Search engine optimization (SEO)</h3>
-              <p>Audit site structure, crawlability, indexation, metadata, internal links, and structured data. Use keyword and competitor research to guide on-page improvements and strengthen organic search visibility.</p>
+        <div class="cap-carousel-rail">
+          <div class="cap-carousel-nav" role="group" aria-label="Select a capability">
+            <div class="cap-carousel-track">
+              <button type="button" class="cap-trigger cap-carousel-trigger" id="cap-trigger-0" aria-expanded="true" aria-controls="cap-detail-0">Search engine optimization (SEO)</button>
+              <button type="button" class="cap-trigger cap-carousel-trigger" id="cap-trigger-1" aria-expanded="false" aria-controls="cap-detail-1">Marketing analytics and reporting</button>
+              <button type="button" class="cap-trigger cap-carousel-trigger" id="cap-trigger-2" aria-expanded="false" aria-controls="cap-detail-2">Content marketing and strategy</button>
+              <button type="button" class="cap-trigger cap-carousel-trigger" id="cap-trigger-3" aria-expanded="false" aria-controls="cap-detail-3">Market and consumer research</button>
+              <button type="button" class="cap-trigger cap-carousel-trigger" id="cap-trigger-4" aria-expanded="false" aria-controls="cap-detail-4">Digital marketing strategy</button>
+              <button type="button" class="cap-trigger cap-carousel-trigger" id="cap-trigger-5" aria-expanded="false" aria-controls="cap-detail-5">AI in marketing</button>
+              <span class="cap-carousel-slider" aria-hidden="true"></span>
             </div>
-            <div class="cap-tags">
-              <span class="cap-tag">Technical SEO Audits</span>
-              <span class="cap-tag">On-Page SEO</span>
-              <span class="cap-tag">Keyword Research &amp; Clustering</span>
-              <span class="cap-tag">Search Intent Analysis</span>
-              <span class="cap-tag">Competitor SEO Analysis</span>
-              <span class="cap-tag">Internal Linking</span>
-              <span class="cap-tag">Local SEO</span>
-              <span class="cap-tag">Structured Data (JSON-LD)</span>
-            </div>
-          </div></div></div>
-
-          <div class="cap-card" style="--cap-tone:#D2DFEA"><h3 class="cap-heading"><button type="button" class="cap-trigger" id="cap-trigger-1" aria-expanded="true" aria-controls="cap-detail-1"><span class="cap-label">Marketing analytics and reporting</span></button></h3><div class="cap-detail" id="cap-detail-1" role="region" aria-labelledby="cap-trigger-1"><div class="cap-detail-inner"><div><h3 class="cap-fallback-heading">Marketing analytics and reporting</h3>
-              <p>Use Google Search Console and GA4 data to monitor organic visibility, clicks, CTR, landing-page engagement, and acquisition trends. Build Looker Studio reports to make performance easier to review.</p>
-            </div>
-            <div class="cap-tags">
-              <span class="cap-tag">Website Traffic Analysis</span>
-              <span class="cap-tag">Organic Search Performance</span>
-              <span class="cap-tag">User Acquisition Analysis</span>
-              <span class="cap-tag">Marketing KPI Identification</span>
-              <span class="cap-tag">Conversion Funnel Analysis</span>
-              <span class="cap-tag">Performance Reporting</span>
-              <span class="cap-tag">Data Visualization</span>
-            </div>
-          </div></div></div>
-
-          <div class="cap-card" style="--cap-tone:#DBE5EE"><h3 class="cap-heading"><button type="button" class="cap-trigger" id="cap-trigger-2" aria-expanded="true" aria-controls="cap-detail-2"><span class="cap-label">Content marketing and strategy</span></button></h3><div class="cap-detail" id="cap-detail-2" role="region" aria-labelledby="cap-trigger-2"><div class="cap-detail-inner"><div><h3 class="cap-fallback-heading">Content marketing and strategy</h3>
-              <p>Plan and refine search-focused content using keyword mapping, search intent, content gaps, and competitor analysis.</p>
-            </div>
-            <div class="cap-tags">
-              <span class="cap-tag">Content Gap Analysis</span>
-              <span class="cap-tag">SEO Content Planning</span>
-              <span class="cap-tag">Topic Clustering</span>
-              <span class="cap-tag">Content Optimization</span>
-              <span class="cap-tag">Keyword Mapping</span>
-              <span class="cap-tag">Search-Focused Content Briefs</span>
-            </div>
-          </div></div></div>
-
-          <div class="cap-card" style="--cap-tone:#E4ECF3"><h3 class="cap-heading"><button type="button" class="cap-trigger" id="cap-trigger-3" aria-expanded="true" aria-controls="cap-detail-3"><span class="cap-label">Market and consumer research</span></button></h3><div class="cap-detail" id="cap-detail-3" role="region" aria-labelledby="cap-trigger-3"><div class="cap-detail-inner"><div><h3 class="cap-fallback-heading">Market and consumer research</h3>
-              <p>Conduct primary and secondary research into customer preferences, purchase factors, and market conditions. Analyze survey responses and competitor information to understand the findings.</p>
-            </div>
-            <div class="cap-tags">
-              <span class="cap-tag">Primary &amp; Secondary Research</span>
-              <span class="cap-tag">Consumer Behavior Analysis</span>
-              <span class="cap-tag">Competitor Research</span>
-              <span class="cap-tag">Market Segmentation</span>
-              <span class="cap-tag">SWOT Analysis</span>
-              <span class="cap-tag">Survey Analysis</span>
-            </div>
-          </div></div></div>
-
-          <div class="cap-card" style="--cap-tone:#EDF2F7"><h3 class="cap-heading"><button type="button" class="cap-trigger" id="cap-trigger-4" aria-expanded="true" aria-controls="cap-detail-4"><span class="cap-label">Digital marketing strategy</span></button></h3><div class="cap-detail" id="cap-detail-4" role="region" aria-labelledby="cap-trigger-4"><div class="cap-detail-inner"><div><h3 class="cap-fallback-heading">Digital marketing strategy</h3>
-              <p>Connect audience needs and business goals with channel priorities, customer journeys, and practical ideas for customer acquisition and engagement.</p>
-            </div>
-            <div class="cap-tags">
-              <span class="cap-tag">Target Audience Identification</span>
-              <span class="cap-tag">Customer Journey Mapping</span>
-              <span class="cap-tag">Marketing Funnel Analysis</span>
-              <span class="cap-tag">Digital Channel Selection</span>
-              <span class="cap-tag">B2B &amp; B2C Concepts</span>
-              <span class="cap-tag">Lead Generation Strategy</span>
-            </div>
-          </div></div></div>
-
-          <div class="cap-card" style="--cap-tone:#F6F9FB"><h3 class="cap-heading"><button type="button" class="cap-trigger" id="cap-trigger-5" aria-expanded="true" aria-controls="cap-detail-5"><span class="cap-label">AI in marketing</span></button></h3><div class="cap-detail" id="cap-detail-5" role="region" aria-labelledby="cap-trigger-5"><div class="cap-detail-inner"><div><h3 class="cap-fallback-heading">AI in marketing</h3>
-              <p>Compare how platforms use recommendation systems, personalization, and generative AI, and assess where these approaches fit into marketing workflows.</p>
-            </div>
-            <div class="cap-tags">
-              <span class="cap-tag">AI-Powered Marketing Research</span>
-              <span class="cap-tag">AI Personalization Models</span>
-              <span class="cap-tag">Generative AI Workflows</span>
-              <span class="cap-tag">Recommendation Systems</span>
-              <span class="cap-tag">AI-Assisted Content Research</span>
-              <span class="cap-tag">Responsible AI Usage</span>
-            </div>
-          </div></div></div>
-
-        </div></div></div></section>
+          </div>
+        </div>
+        <div class="cap-carousel-reading">
+          <article class="cap-carousel-panel" id="cap-detail-0" role="region" aria-labelledby="cap-heading-0">
+            <div class="cap-carousel-copy"><h3 id="cap-heading-0">Search engine optimization (SEO)</h3><p>Audit site structure, crawlability, indexation, metadata, internal links, and structured data. Use keyword and competitor research to guide on-page improvements and strengthen organic search visibility.</p></div>
+            <ul class="cap-carousel-skills"><li>Technical SEO Audits</li><li>On-Page SEO</li><li>Keyword Research &amp; Clustering</li><li>Search Intent Analysis</li><li>Competitor SEO Analysis</li><li>Internal Linking</li><li>Local SEO</li><li>Structured Data (JSON-LD)</li></ul>
+          </article>
+          <article class="cap-carousel-panel" id="cap-detail-1" role="region" aria-labelledby="cap-heading-1">
+            <div class="cap-carousel-copy"><h3 id="cap-heading-1">Marketing analytics and reporting</h3><p>Use Google Search Console and GA4 data to monitor organic visibility, clicks, CTR, landing-page engagement, and acquisition trends. Build Looker Studio reports to make performance easier to review.</p></div>
+            <ul class="cap-carousel-skills"><li>Website Traffic Analysis</li><li>Organic Search Performance</li><li>User Acquisition Analysis</li><li>Marketing KPI Identification</li><li>Conversion Funnel Analysis</li><li>Performance Reporting</li><li>Data Visualization</li></ul>
+          </article>
+          <article class="cap-carousel-panel" id="cap-detail-2" role="region" aria-labelledby="cap-heading-2">
+            <div class="cap-carousel-copy"><h3 id="cap-heading-2">Content marketing and strategy</h3><p>Plan and refine search-focused content using keyword mapping, search intent, content gaps, and competitor analysis.</p></div>
+            <ul class="cap-carousel-skills"><li>Content Gap Analysis</li><li>SEO Content Planning</li><li>Topic Clustering</li><li>Content Optimization</li><li>Keyword Mapping</li><li>Search-Focused Content Briefs</li></ul>
+          </article>
+          <article class="cap-carousel-panel" id="cap-detail-3" role="region" aria-labelledby="cap-heading-3">
+            <div class="cap-carousel-copy"><h3 id="cap-heading-3">Market and consumer research</h3><p>Conduct primary and secondary research into customer preferences, purchase factors, and market conditions. Analyze survey responses and competitor information to understand the findings.</p></div>
+            <ul class="cap-carousel-skills"><li>Primary &amp; Secondary Research</li><li>Consumer Behavior Analysis</li><li>Competitor Research</li><li>Market Segmentation</li><li>SWOT Analysis</li><li>Survey Analysis</li></ul>
+          </article>
+          <article class="cap-carousel-panel" id="cap-detail-4" role="region" aria-labelledby="cap-heading-4">
+            <div class="cap-carousel-copy"><h3 id="cap-heading-4">Digital marketing strategy</h3><p>Connect audience needs and business goals with channel priorities, customer journeys, and practical ideas for customer acquisition and engagement.</p></div>
+            <ul class="cap-carousel-skills"><li>Target Audience Identification</li><li>Customer Journey Mapping</li><li>Marketing Funnel Analysis</li><li>Digital Channel Selection</li><li>B2B &amp; B2C Concepts</li><li>Lead Generation Strategy</li></ul>
+          </article>
+          <article class="cap-carousel-panel" id="cap-detail-5" role="region" aria-labelledby="cap-heading-5">
+            <div class="cap-carousel-copy"><h3 id="cap-heading-5">AI in marketing</h3><p>Compare how platforms use recommendation systems, personalization, and generative AI, and assess where these approaches fit into marketing workflows.</p></div>
+            <ul class="cap-carousel-skills"><li>AI-Powered Marketing Research</li><li>AI Personalization Models</li><li>Generative AI Workflows</li><li>Recommendation Systems</li><li>AI-Assisted Content Research</li><li>Responsible AI Usage</li></ul>
+          </article>
+        </div>
+      </section>
 
       <!-- 04. How I Approach Marketing Challenges -->
       <section id="approach" class="tile tile-soft span-12">
@@ -1882,17 +1923,31 @@ body{padding:clamp(.75rem,2vw,1.5rem) clamp(.75rem,2.5vw,2.5rem) 3rem}
     }
   </script>
 <script>
-(()=>{const section=document.getElementById('capabilities');if(!section)return;const cards=[...section.querySelectorAll('.cap-card')],track=section.querySelector('.cap-scroll');if(cards.length!==6)return;const desktop=matchMedia('(min-width:900px) and (min-height:650px)'),motion=matchMedia('(prefers-reduced-motion:reduce)');let active=0;
-let overflowTimer;function activate(i){clearTimeout(overflowTimer);section.classList.add('cap-resizing');overflowTimer=setTimeout(()=>section.classList.remove('cap-resizing'),500);active=i;cards.forEach((card,j)=>{const selected=i===j;card.classList.toggle('is-active',selected);card.querySelector('button').setAttribute('aria-expanded',String(selected));const detail=card.querySelector('.cap-detail');detail.hidden=desktop.matches&&!selected;detail.inert=!selected;detail.setAttribute('aria-hidden',String(!selected));});}
-section.classList.add('cap-enhanced');activate(0);
-if('IntersectionObserver' in window && !motion.matches){const entrance=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){section.classList.add('cap-entered');entrance.disconnect();}},{threshold:0.1});entrance.observe(section.querySelector('.cap-grid'));}
-cards.forEach((card,i)=>{const button=card.querySelector('button');function choose(){activate(i);}button.addEventListener('click',choose);card.addEventListener('mouseenter',()=>{if(desktop.matches&&matchMedia('(hover:hover)').matches)choose();});button.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();const j=(i+(['ArrowRight','ArrowDown'].includes(e.key)?1:5))%6;cards[j].querySelector('button').focus({preventScroll:true});activate(j);}});});
-window.addEventListener('resize',()=>activate(active));})();
+(()=>{const section=document.getElementById('capabilities');if(!section)return;
+const nav=section.querySelector('.cap-carousel-nav'),rail=section.querySelector('.cap-carousel-rail'),tabs=[...section.querySelectorAll('.cap-carousel-trigger')],panels=[...section.querySelectorAll('.cap-carousel-panel')];
+if(!nav||!rail||tabs.length!==6||panels.length!==6)return;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)');let current=0;
+function edges(){rail.classList.toggle('more-left',nav.scrollLeft>1);rail.classList.toggle('more-right',nav.scrollLeft<nav.scrollWidth-nav.clientWidth-1)}
+function sync(scroll=false,animate=false){const tab=tabs[current];if(!tab.offsetWidth)return;nav.style.setProperty('--cap-slider-x',tab.offsetLeft+'px');nav.style.setProperty('--cap-slider-w',tab.offsetWidth+'px');if(scroll){const first=tabs[Math.max(0,current-1)],target=Math.max(0,Math.min(first.offsetLeft,nav.scrollWidth-nav.clientWidth));nav.scrollTo({left:target,behavior:animate&&!reduce.matches?'smooth':'auto'})}edges()}
+function select(i,focus=false,animate=true){current=(i+tabs.length)%tabs.length;tabs.forEach((tab,j)=>{const active=j===current;tab.setAttribute('aria-expanded',String(active));tab.tabIndex=active?0:-1;panels[j].hidden=!active});sync(true,animate);if(focus)tabs[current].focus({preventScroll:true})}
+tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>select(i));tab.addEventListener('keydown',e=>{let n;if(e.key==='ArrowRight'||e.key==='ArrowDown')n=current+1;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=current-1;else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;else return;e.preventDefault();select(n,true)})});
+nav.addEventListener('scroll',edges,{passive:true});section.classList.add('cap-carousel-enhanced');select(0,false,false);
+requestAnimationFrame(()=>{sync();requestAnimationFrame(()=>nav.classList.add('cap-slider-ready'))});
+if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(()=>sync(true,false));observer.observe(nav);tabs.forEach(tab=>observer.observe(tab))}else window.addEventListener('resize',()=>sync(true,false));
+if(document.fonts)document.fonts.ready.then(()=>sync(true,false));
+})();
 </script>
 <script>
 (()=>{const header=document.getElementById('topbar'),toggle=header.querySelector('.nav-toggle'),nav=document.getElementById('primary-navigation'),mobile=matchMedia('(max-width:760px)');function setOpen(open){header.classList.toggle('nav-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');}header.classList.add('nav-enhanced');toggle.addEventListener('click',()=>setOpen(!header.classList.contains('nav-open')));nav.addEventListener('click',e=>{if(e.target.closest('a')&&mobile.matches)setOpen(false);});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&header.classList.contains('nav-open')){setOpen(false);toggle.focus();}});document.addEventListener('click',e=>{if(!header.contains(e.target))setOpen(false);});mobile.addEventListener('change',()=>setOpen(false));})();
 </script>
-<script>(()=>{const section=document.getElementById('about');if(!section)return;const signal=section.querySelector('.about-signal'),map=section.querySelector('.about-map'),nodes=[...section.querySelectorAll('.about-trigger')],panels=[...section.querySelectorAll('.about-panel')];if(!signal||!map||nodes.length!==3||panels.length!==3)return;const mobile=matchMedia('(max-width:760px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');let selected=0;function syncMobile(animate){if(!mobile.matches)return;const node=nodes[selected];if(!node.offsetWidth)return;map.style.setProperty('--about-slider-offset',node.offsetLeft+'px');map.style.setProperty('--about-slider-width',node.offsetWidth+'px');const target=Math.max(0,Math.min(node.offsetLeft+(node.offsetWidth-map.clientWidth)/2,map.scrollWidth-map.clientWidth));map.scrollTo({left:target,behavior:animate&&!reduce.matches?'smooth':'auto'});map.classList.add('about-carousel-ready');}function select(index,animate=true){selected=(index+nodes.length)%nodes.length;signal.dataset.active=String(selected);nodes.forEach((node,i)=>node.setAttribute('aria-pressed',String(i===selected)));panels.forEach((panel,i)=>panel.hidden=i!==selected);const route=signal.querySelector('.about-route');if(route)route.replaceWith(route.cloneNode(true));syncMobile(animate);}nodes.forEach((node,i)=>{node.addEventListener('click',()=>select(i));node.addEventListener('keydown',e=>{let n;if(e.key==='ArrowRight'||e.key==='ArrowDown')n=selected+1;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=selected-1;else if(e.key==='Home')n=0;else if(e.key==='End')n=nodes.length-1;else return;e.preventDefault();select(n);if(mobile.matches)nodes[selected].focus({preventScroll:true});else nodes[selected].focus();});});section.classList.add('about-enhanced');select(0,false);mobile.addEventListener('change',()=>syncMobile(false));if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(()=>syncMobile(false));observer.observe(map);nodes.forEach(node=>observer.observe(node));}else window.addEventListener('resize',()=>syncMobile(false));if(document.fonts)document.fonts.ready.then(()=>syncMobile(false));})();</script>
+<script>
+(()=>{const section=document.getElementById('about');if(!section)return;
+const buttons=[...section.querySelectorAll('.profile-focus-trigger')],panels=[...section.querySelectorAll('.profile-focus-panel')];if(buttons.length!==3||panels.length!==3)return;let selected=0;
+function select(i,focus=false){selected=(i+buttons.length)%buttons.length;buttons.forEach((button,j)=>{const active=j===selected;button.setAttribute('aria-pressed',String(active));button.tabIndex=active?0:-1;panels[j].hidden=!active});if(focus)buttons[selected].focus({preventScroll:true})}
+buttons.forEach((button,i)=>{button.addEventListener('click',()=>select(i));button.addEventListener('keydown',e=>{let n;if(e.key==='ArrowRight'||e.key==='ArrowDown')n=selected+1;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=selected-1;else if(e.key==='Home')n=0;else if(e.key==='End')n=buttons.length-1;else return;e.preventDefault();select(n,true)})});
+section.classList.add('profile-enhanced');select(0);
+})();
+</script>
 <script>(()=>{const section=document.getElementById('approach');if(!section)return;const steps=[...section.querySelectorAll('.approach-step')],mobile=matchMedia('(max-width:899px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');let value=-.01,target=-.01,frame=0,last=0;const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));function paint(){steps.forEach((step,i)=>{step.style.setProperty('--line-fill',clamp(value-i,0,1)*100+'%');step.classList.toggle('is-reached',value>=i-.001);step.classList.toggle('is-current',value>=0&&Math.round(value)===i);});}function tick(now){const dt=last?Math.min(now-last,40):16;last=now;const diff=target-value;value=reduce.matches||Math.abs(diff)<.008?target:value+Math.sign(diff)*Math.min(Math.abs(diff),dt/145);paint();if(value!==target){frame=requestAnimationFrame(tick);}else{frame=0;last=0;}}function go(v){target=v;if(!frame)frame=requestAnimationFrame(tick);}function scrollProgress(){if(!mobile.matches)return;const y=innerHeight*.48,points=steps.map(step=>{const r=step.querySelector('.step-num').getBoundingClientRect();return r.top+r.height/2;});if(y<points[0]){go(-.01);return;}for(let i=0;i<points.length-1;i++){if(y<points[i+1]){go(i+clamp((y-points[i])/(points[i+1]-points[i]),0,1));return;}}go(steps.length-1);}let autoFrame=0,elapsed=0,previous=0,visible=false;function autoPaint(p,fade){steps.forEach((step,i)=>{step.style.setProperty('--line-fill',clamp(p-i,0,1)*100+'%');step.style.setProperty('--loop-fade',fade);step.style.setProperty('--node-tone',clamp((p-i+.2)/.2,0,1)*fade*100+'%');});}function stopAuto(){cancelAnimationFrame(autoFrame);autoFrame=0;previous=0;}function autoTick(now){autoFrame=0;if(mobile.matches||reduce.matches||!visible||document.hidden){previous=0;return;}if(previous)elapsed+=Math.min(50,now-previous);previous=now;const t=elapsed%6300;let p=0,fade=1;if(t<4000)p=t/1000;else if(t<5200)p=4;else if(t<5900){p=4;const u=(t-5200)/700;fade=1-u*u*(3-2*u);}else fade=0;autoPaint(p,fade);autoFrame=requestAnimationFrame(autoTick);}function sync(){stopAuto();if(mobile.matches){section.classList.remove('approach-auto');scrollProgress();return;}cancelAnimationFrame(frame);frame=0;last=0;section.classList.add('approach-auto');if(reduce.matches){autoPaint(4,1);return;}if(visible&&!document.hidden)autoFrame=requestAnimationFrame(autoTick);}new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();},{threshold:.15}).observe(section.querySelector('.approach-grid'));addEventListener('scroll',scrollProgress,{passive:true});addEventListener('resize',scrollProgress);mobile.addEventListener('change',sync);reduce.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);paint();sync();})();</script>
 <script>(()=>{const r=document.getElementById('research');if(!r)return;const cards=[...r.querySelectorAll('.pj-card')],switches=[...r.querySelectorAll('[data-pj-project]')],mq=matchMedia('(max-width:760px)');let project=0;function animate(el){el.classList.remove('pj-enter');void el.offsetWidth;el.classList.add('pj-enter')}function render(){cards.forEach((c,i)=>{c.hidden=mq.matches&&i!==project;c.querySelectorAll('.pj-panel').forEach(p=>p.hidden=false)});switches.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===project)))}switches.forEach((b,i)=>b.addEventListener('click',()=>{project=i;render();animate(cards[i])}));mq.addEventListener('change',render);r.classList.add('pj-enhanced');render();})();</script>
 <script>(()=>{document.querySelectorAll('#research .pj-2').forEach(panel=>{const buttons=[...panel.querySelectorAll('[data-inspect]')],details=[...panel.querySelectorAll('.pj-inspect-detail')];if(!buttons.length)return;function select(i){buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));details.forEach((d,k)=>d.hidden=k!==i)}buttons.forEach((b,i)=>b.addEventListener('click',()=>select(i)));panel.classList.add('pj-inspect-ready');select(0)})})();</script><script>(()=>{const root=document.getElementById('market-research');if(!root)return;const tabs=[...root.querySelectorAll('.ri-tab')],panels=[...root.querySelectorAll('.ri-panel')],strip=root.querySelector('.ri-tabs'),reduce=matchMedia('(prefers-reduced-motion: reduce)');if(tabs.length!==2||panels.length!==2)return;function select(i,animate){tabs.forEach((t,k)=>{t.setAttribute('aria-selected',String(i===k));t.tabIndex=i===k?0:-1});panels.forEach((p,k)=>{p.hidden=i!==k});strip.style.setProperty('--ri-slide',i*100+'%');if(animate&&!reduce.matches)panels[i].animate?.([{opacity:.45,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'})}tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(i,true));t.addEventListener('keydown',e=>{let n;if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(i+1)%2;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(i+1)%2;else if(e.key==='Home')n=0;else if(e.key==='End')n=1;else return;e.preventDefault();select(n,true);tabs[n].focus({preventScroll:true})})});root.classList.add('ri-ready');select(0,false)})();</script><script>(()=>{const root=document.getElementById('kd-hero');if(!root||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const splash=root.querySelector('#kd-splash'),w=root.querySelector('#kd-w'),l=root.querySelector('#kd-l');for(const [id,word,y] of [['kd-first','KARAN',235],['kd-last','DAVE',480]]){const g=root.querySelector('#'+id);g.replaceChildren();[...word].forEach((c,i)=>{const t=document.createElementNS('http://www.w3.org/2000/svg','text'),width=1000/word.length;t.setAttribute('x',i*width);t.setAttribute('y',y);t.setAttribute('font-size',280);t.setAttribute('font-weight',900);t.setAttribute('textLength',width*.98);t.setAttribute('lengthAdjust','spacingAndGlyphs');t.setAttribute('class','kd-letter '+(id==='kd-last'?'kd-last':''));t.style.setProperty('--d',((id==='kd-last'?1.65:1.5)+(id==='kd-last'?word.length-1-i:i)*.055)+'s');t.textContent=c;g.append(t)})}root.classList.add('kd-running');splash.hidden=false;const start=performance.now(),p=(t,a,d)=>Math.max(0,Math.min(1,(t-a)/d));function frame(now){const t=(now-start)/1000,f=p(t,.7,.65),h=p(t,1.4,.85);w.setAttribute('width',1000*p(t,.1,.75));l.setAttribute('cx',-260+760*f);l.setAttribute('r',70+690*f);const r=h*h*(3-2*h)*(Math.hypot(root.clientWidth,root.clientHeight)/2+4)+1;splash.style.maskImage='radial-gradient(circle '+r+'px at center,transparent '+Math.max(0,r-1)+'px,black '+r+'px)';if(t<2.25)requestAnimationFrame(frame);else splash.hidden=true}setTimeout(()=>{splash.hidden=true},2600);requestAnimationFrame(frame)})();</script>
