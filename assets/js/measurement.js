@@ -12,6 +12,11 @@
   ];
   const capabilities = ['seo', 'marketing_analytics', 'content_strategy', 'market_research', 'digital_strategy', 'ai_in_marketing'];
   const topics = ['ai_in_marketing', 'electric_mobility'];
+  const profileDetails = ['seo_experience', 'certifications_tools', 'professional_opportunities'];
+  const credentials = new Map([
+    ['https://www.credential.net/43be217d-9d97-42d6-842e-7f0648c3bbb1', 'google_analytics'],
+    ['https://ahrefs.com/academy/certificate/6e52d1c975794d499a972223feb83484', 'ahrefs_marketing']
+  ]);
   document.addEventListener('click', e => {
     if (!e.isTrusted || !(e.target instanceof Element)) return;
     const b = e.target.closest('button');
@@ -24,6 +29,8 @@
         if (b.getAttribute('aria-pressed') !== 'true') send('view_project_details', { project_type: projects[+m[1]], detail_type: sections[+m[2]] });
       } else if (b.matches('[data-inspect]') && (m = /^inspect-([01])-([0-5])$/.exec(id))) {
         if (b.getAttribute('aria-pressed') !== 'true') send('view_seo_inspection', { project_type: projects[+m[1]], detail_type: inspections[+m[1]][+m[2]] });
+      } else if (b.matches('#about .profile-focus-trigger') && (m = /^about-panel-([0-2])$/.exec(id))) {
+        if (b.getAttribute('aria-pressed') !== 'true') send('view_about_detail', { detail_type: profileDetails[+m[1]] });
       } else if (b.matches('.cap-trigger') && (m = /^cap-detail-([0-5])$/.exec(id))) {
         if (b.getAttribute('aria-expanded') !== 'true') send('view_skill', { capability_type: capabilities[+m[1]] });
       } else if (b.matches('#market-research .ri-tab') && (m = /^ri-panel-([01])$/.exec(id))) {
@@ -37,6 +44,8 @@
     if (!a) return;
     const href = a.getAttribute('href') || '';
     if (href.startsWith('mailto:') || href.startsWith('https://mail.google.com/mail/?')) send('click_email');
+    else if (/^https:\/\/www\.linkedin\.com\/in\/karandave-seo\/?$/.test(href)) send('click_linkedin');
+    else if (credentials.has(href)) send('verify_certificate', { certificate_type: credentials.get(href) });
     else if (href === '/resume/' && location.pathname === '/') send('open_resume');
     else if (a.matches('#market-research .ri-link') && topics.includes(a.dataset.researchTopic)) send('view_research', { research_topic: a.dataset.researchTopic });
   }, true);
@@ -52,6 +61,10 @@
       values = capabilities;
       name = 'view_skill';
       param = 'capability_type';
+    } else if (b.matches('#about .profile-focus-trigger') && (m = /^about-panel-([0-2])$/.exec(id))) {
+      values = profileDetails;
+      name = 'view_about_detail';
+      param = 'detail_type';
     } else if (b.matches('#market-research .ri-tab') && (m = /^ri-panel-([01])$/.exec(id))) {
       values = topics;
       name = 'select_research';
