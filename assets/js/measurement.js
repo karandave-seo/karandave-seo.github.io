@@ -82,5 +82,28 @@
   const tag = document.createElement('script');
   tag.async = true;
   tag.src = 'https://www.clarity.ms/tag/zug2z17rns';
-  document.head.appendChild(tag);
+  // Keep the resume behavior unchanged. On the homepage, let the hero render
+  // before starting session recording, or start early on the first interaction.
+  if (location.pathname !== '/') { document.head.appendChild(tag); return; }
+  let started = false;
+  const start = () => {
+    if (started) return;
+    started = true;
+    window.removeEventListener('pointerdown', start, true);
+    window.removeEventListener('keydown', start, true);
+    window.removeEventListener('touchstart', start, true);
+    document.head.appendChild(tag);
+  };
+  const afterLoad = () => {
+    setTimeout(start, 1800);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if ('requestIdleCallback' in window) window.requestIdleCallback(start, { timeout: 1200 });
+      else setTimeout(start, 0);
+    }));
+  };
+  window.addEventListener('pointerdown', start, { capture: true, passive: true, once: true });
+  window.addEventListener('touchstart', start, { capture: true, passive: true, once: true });
+  window.addEventListener('keydown', start, { capture: true, once: true });
+  if (document.readyState === 'complete') afterLoad();
+  else window.addEventListener('load', afterLoad, { once: true });
 })();
