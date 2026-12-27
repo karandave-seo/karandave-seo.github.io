@@ -1423,7 +1423,45 @@ body{padding:clamp(.75rem,2vw,1.5rem) clamp(.75rem,2.5vw,2.5rem) 3rem}
 }
 @media(max-width:760px) and (prefers-reduced-motion:reduce){#research .pj-chart-pending .pj-chart-node.pj-chart-revealed{animation:none}}
 </style>
-</head>
+
+<style id="exp-career-path-redesign">
+#experience .exp-path-header{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;margin-bottom:1.65rem}
+#experience .exp-path-header h2{margin:0;color:#263C30;font-size:clamp(1.55rem,2.4vw,1.875rem);line-height:1.2}
+#experience .exp-path-resume{color:#263C30;font-weight:700;font-size:.875rem;white-space:nowrap}
+#experience .exp-path{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.25rem,3.5vw,2.375rem);margin-top:.75rem}
+#experience .exp-path::before{content:"";position:absolute;left:8px;right:0;top:10px;height:2px;background:#B3C8BC;pointer-events:none}
+#experience .exp-path-entry{position:relative;padding:2.05rem 0 0;min-width:0}
+#experience .exp-path-entry::before{content:"";position:absolute;top:3px;left:0;width:15px;height:15px;border:2px solid #729786;border-radius:50%;background:#EAF2ED;box-sizing:border-box;z-index:1;pointer-events:none}
+#experience .exp-path-entry:last-child::before{background:#527663;border-color:#527663}
+#experience .exp-path-label,#experience .exp-path-meta{display:block;color:#456653;font-size:.75rem;line-height:1.4;font-weight:600}
+#experience .exp-path-label{margin-bottom:.75rem}
+#experience .exp-path-entry h3{font-family:Fraunces,Georgia,serif;color:#263C30;font-size:clamp(1.3rem,2vw,1.5rem);line-height:1.25;margin:0;font-weight:700;overflow-wrap:anywhere}
+#experience .exp-path-entry:last-child h3{font-size:clamp(1.45rem,2.4vw,1.875rem)}
+#experience .exp-path-meta{margin-top:.375rem}
+#experience .exp-path-entry p{margin:.625rem 0 0;color:#262626;font-size:.9375rem;line-height:1.65}
+@media(max-width:760px){
+  #experience .exp-path-header{flex-direction:column;align-items:flex-start;gap:.55rem;margin-bottom:1.5rem}
+  #experience .exp-path-header h2{font-size:1.6875rem;line-height:1.18}
+  #experience .exp-path-resume{font-size:.75rem}
+  #experience .exp-path{grid-template-columns:minmax(0,1fr);gap:0;padding-left:23px;margin-top:0}
+  #experience .exp-path::before{display:none}
+  #experience .exp-path-entry{padding:0 0 25px}
+  #experience .exp-path-entry:last-child{padding-bottom:2px}
+  #experience .exp-path-entry:first-child::after{content:"";position:absolute;top:8px;bottom:-8px;left:-17px;width:1px;background:#93AF9D;pointer-events:none}
+  #experience .exp-path-entry::before{left:-22px;top:4px;width:11px;height:11px}
+  #experience .exp-path-label,#experience .exp-path-meta{font-size:.6875rem}
+  #experience .exp-path-label{margin-bottom:7px}
+  #experience .exp-path-entry h3{font-size:1.375rem}
+  #experience .exp-path-entry:last-child h3{font-size:1.5rem}
+  #experience .exp-path-meta{margin-top:7px}
+  #experience .exp-path-entry p{font-size:.8125rem;margin-top:9px}
+}
+@media(forced-colors:active){
+  #experience .exp-path::before,#experience .exp-path-entry:first-child::after{background:CanvasText}
+  #experience .exp-path-entry::before{background:Canvas;border-color:CanvasText}
+  #experience .exp-path-entry:last-child::before{background:CanvasText}
+}
+</style></head>
 <body>
   <div class="bento-wrap">
     <header class="topbar" id="topbar">
@@ -1707,33 +1745,23 @@ body{padding:clamp(.75rem,2vw,1.5rem) clamp(.75rem,2.5vw,2.5rem) 3rem}
 </div></article></div></div></section>
 
       <section id="experience" class="tile tile-coral span-12">
-        <div>
-          
+        <div class="exp-path-header">
           <h2>Experience and education</h2>
-          <div class="exp-stack">
-            <div class="exp-card">
-              <div class="exp-top">
-                <span class="exp-role">SEO Analyst &mdash; SHALIGRAM</span>
-                <span class="exp-date">Mar 2026 &ndash; Present</span>
-              </div>
-              <p class="exp-desc">
-                Conducting technical SEO audits, optimizing B2B service pages, implementing JSON-LD structured data and tracking organic search performance using Google Search Console, GA4, Semrush and Ahrefs.
-              </p>
-            </div>
-            <div class="exp-card">
-              <div class="exp-top">
-                <span class="exp-role">BBA &mdash; Indus University</span>
-                <span class="exp-date">Ahmedabad</span>
-              </div>
-              <p class="exp-desc">
-                Academic foundation in business administration, marketing principles and consumer research, applied to understanding customer behavior and marketing decisions.
-              </p>
-            </div>
-          </div>
+          <a href="/resume/" class="text-link exp-path-resume" aria-label="View resume — full career and academic record">View resume &rarr;</a>
         </div>
-        <div class="coral-footer">
-          <span class="coral-note">Full career &amp; academic record</span>
-          <a href="/resume/" class="btn btn-sm">View resume &rarr;</a>
+        <div class="exp-path">
+          <article class="exp-path-entry">
+            <span class="exp-path-label">Academic foundation</span>
+            <h3>BBA &mdash; Indus University</h3>
+            <span class="exp-path-meta">Ahmedabad</span>
+            <p>Academic foundation in business administration, marketing principles and consumer research, applied to understanding customer behavior and marketing decisions.</p>
+          </article>
+          <article class="exp-path-entry">
+            <span class="exp-path-label">Professional experience</span>
+            <h3>SEO Analyst &mdash; SHALIGRAM</h3>
+            <span class="exp-path-meta">Mar 2026 &ndash; Present</span>
+            <p>Conducting technical SEO audits, optimizing B2B service pages, implementing JSON-LD structured data and tracking organic search performance using Google Search Console, GA4, Semrush and Ahrefs.</p>
+          </article>
         </div>
       </section>
 
