@@ -1598,7 +1598,43 @@ body{padding:clamp(.75rem,2vw,1.5rem) clamp(.75rem,2.5vw,2.5rem) 3rem}
   #capabilities .cap-carousel-slider{background:Highlight}
   #capabilities .cap-carousel-rail::before,#capabilities .cap-carousel-rail::after{display:none}
 }
-</style></head>
+</style><style id="pj-sticky-chapters">
+@media(min-width:1024px){
+  #research[data-story="chapters-compact"]{--story-top:76px;overflow-anchor:none}
+  #research[data-story="chapters-compact"] .pj-card{gap:1.25rem;overflow-anchor:none}
+  #research[data-story="chapters-compact"] .pj-card+.pj-card{padding-top:2.5rem}
+  #research[data-story="chapters-compact"] .pj-card>.pj-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr;gap:0;padding:0;min-height:0;overflow:hidden;isolation:isolate;border-radius:5px 5px 0 0;transition:grid-template-rows .60s cubic-bezier(.25,.65,.25,1)}
+  #research[data-story="chapters-compact"] .pj-hero.story-title-out{grid-template-rows:0fr}
+  #research[data-story="chapters-compact"] .story-title-clip{min-height:0;min-width:0;overflow:hidden}
+  #research[data-story="chapters-compact"] .story-title-content{padding:.95rem 1.3rem .85rem}
+  #research[data-story="chapters-compact"] .pj-hero h3{margin:.22rem 0 0;font-size:clamp(1.4rem,2.1vw,1.88rem);line-height:1.15}
+  #research[data-story="chapters-compact"] .pj-hero .step-num,
+  #research[data-story="chapters-compact"] .pj-hero h3{transform:translate3d(0,0,0);opacity:1;transition:transform .60s cubic-bezier(.25,.65,.25,1),opacity .60s ease-in-out}
+  #research[data-story="chapters-compact"] .pj-hero.story-title-out .step-num,
+  #research[data-story="chapters-compact"] .pj-hero.story-title-out h3{transform:translate3d(-110%,0,0);opacity:0}
+  #research[data-story="chapters-compact"] .story-band-nav{position:sticky;top:var(--story-top);z-index:8;display:flex;align-items:center;gap:clamp(1rem,2.3vw,2rem);flex-wrap:wrap;background:var(--pj-main);border:0;border-radius:0 0 5px 5px;margin-top:-1.25rem;padding:.5rem 1.3rem .72rem;box-shadow:0 4px 0 #fff}
+  #research[data-story="chapters-compact"] .story-band-nav::before{position:absolute;content:"";left:1.3rem;right:1.3rem;top:0;height:1px;background:var(--pj-line)}
+  #research[data-story="chapters-compact"] .pj-hero.story-title-out+.story-band-nav{border-radius:5px}
+  #research[data-story="chapters-compact"] .pj-hero.story-title-out+.story-band-nav::before{opacity:0}
+  #research[data-story="chapters-compact"] .story-band-nav a{display:block;position:relative;background:none;border:0;border-bottom:2px solid transparent;padding:.4rem .1rem;font:600 .78rem 'Plus Jakarta Sans',Arial,sans-serif;color:var(--pj-accent);text-decoration:none;cursor:pointer;transition:color .18s ease,border-color .18s ease}
+  #research[data-story="chapters-compact"] .story-band-nav a[aria-current="location"]{color:var(--pj-ink);border-color:var(--pj-accent)}
+  #research[data-story="chapters-compact"] .story-band-nav a:focus-visible{outline:2px solid var(--pj-accent);outline-offset:3px}
+  #research[data-story="chapters-compact"] .story-summary{max-width:92ch;line-height:1.65;font-size:.88rem;margin:0;color:#3b3b3b;padding:.15rem 0}
+  #research[data-story="chapters-compact"] .pj-details{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:0;align-items:start}
+  #research[data-story="chapters-compact"] .pj-details>.pj-panel{grid-column:1;grid-row:auto;display:grid;grid-template-columns:minmax(155px,.28fr) minmax(0,1fr);gap:2rem;padding:1.5rem 0;align-items:start;border-top:1px solid var(--pj-line);scroll-margin-top:calc(var(--story-top) + var(--story-nav-height,50px) + 18px)}
+  #research[data-story="chapters-compact"] .pj-details>.pj-panel h4{font-family:Fraunces,Georgia,serif;font-size:clamp(1.2rem,1.65vw,1.6rem);line-height:1.2;margin:0}
+  #research[data-story="chapters-compact"] .story-chapter-content{min-width:0}
+  #research[data-story="chapters-compact"] .pj-details>.pj-3{padding:1.2rem;background:var(--pj-soft);border:0;border-left:3px solid var(--pj-line)}
+  #research[data-story="chapters-compact"] .pj-desktop-chart{height:clamp(260px,24vw,310px)}
+}
+@media(prefers-reduced-motion:reduce){
+  #research[data-story="chapters-compact"] .pj-hero,
+  #research[data-story="chapters-compact"] .pj-hero .step-num,
+  #research[data-story="chapters-compact"] .pj-hero h3,
+  #research[data-story="chapters-compact"] .story-band-nav a{transition:none}
+}
+</style>
+</head>
 <body>
   <div class="bento-wrap">
     <header class="topbar" id="topbar">
@@ -2038,6 +2074,79 @@ section.classList.add('profile-enhanced');select(0);
   desktop.addEventListener('change',setup);
   mobile.addEventListener('change',setup);
   reduced.addEventListener('change',e=>{if(e.matches&&enabled())states.forEach(s=>{if(s.visible&&s.revealed<s.nodes.length){cancel(s);reveal(s,true)}})});
+  setup();
+})();
+</script>
+<script id="pj-chapter-navigation">
+(()=>{
+  const root=document.getElementById('research'),header=document.getElementById('topbar');
+  if(!root||!header)return;
+  const desktop=matchMedia('(min-width:1024px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  const records=[...root.querySelectorAll('.pj-card')].map(card=>{
+    const hero=card.querySelector('.pj-hero'),details=card.querySelector('.pj-details');
+    return {card,hero,summary:hero.querySelector('.project-summary'),panels:[...details.children],wraps:[],nav:null,clip:null,links:[]};
+  });
+  let enabled=false,frame=0,near=false,observer=null,resizer=null;
+  const make=(tag,cls)=>{const el=document.createElement(tag);el.className=cls;return el};
+  function measure(){
+    if(!enabled)return;
+    root.style.setProperty('--story-top',Math.ceil(header.getBoundingClientRect().height+12)+'px');
+    for(const r of records)r.card.style.setProperty('--story-nav-height',Math.ceil(r.nav.getBoundingClientRect().height)+'px');
+  }
+  function refresh(){
+    frame=0;if(!enabled)return;
+    const top=header.getBoundingClientRect().bottom+12;
+    // Read geometry before changing classes to avoid forced reflow per project.
+    const states=records.map(r=>{
+      const threshold=top+12,wasOut=r.hero.classList.contains('story-title-out'),projectTop=r.hero.getBoundingClientRect().top;
+      const out=!reduced.matches&&(wasOut?projectTop<threshold+20:projectTop<=threshold);
+      const marker=top+r.nav.getBoundingClientRect().height+70;
+      let active=0;r.panels.forEach((p,i)=>{if(p.getBoundingClientRect().top<=marker)active=i});
+      return {r,out,active};
+    });
+    for(const {r,out,active} of states){
+      r.hero.classList.toggle('story-title-out',out);
+      r.links.forEach((a,i)=>{if(i===active){if(a.getAttribute('aria-current')!=='location')a.setAttribute('aria-current','location')}else if(a.hasAttribute('aria-current'))a.removeAttribute('aria-current')});
+    }
+  }
+  function schedule(){if(enabled&&near&&!frame)frame=requestAnimationFrame(refresh)}
+  function setup(){
+    if(desktop.matches===enabled)return;
+    if(desktop.matches){
+      enabled=true;
+      for(const r of records){
+        r.summary.classList.add('story-summary');r.hero.after(r.summary);
+        const clip=make('div','story-title-clip'),content=make('div','story-title-content');
+        [...r.hero.childNodes].forEach(n=>content.append(n));clip.append(content);r.hero.append(clip);r.clip=clip;
+        for(const p of r.panels){
+          const body=make('div','story-chapter-content'),heading=p.querySelector('h4');
+          [...p.childNodes].filter(n=>n!==heading).forEach(n=>body.append(n));p.append(body);r.wraps.push(body);
+        }
+        const nav=make('nav','story-band-nav');nav.setAttribute('aria-label',r.hero.querySelector('h3').textContent.trim()+' chapters');
+        r.links=r.panels.map((p,i)=>{
+          const a=make('a','');a.href='#'+p.id;a.textContent=p.querySelector('h4').textContent.trim();
+          if(i===0)a.setAttribute('aria-current','location');
+          a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();p.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'})});
+          nav.append(a);return a;
+        });
+        r.hero.after(nav);r.nav=nav;
+      }
+      root.dataset.story='chapters-compact';measure();refresh();
+      if('IntersectionObserver'in window){observer=new IntersectionObserver(entries=>{near=entries.some(e=>e.isIntersecting);if(near)schedule()},{rootMargin:'200px 0px'});observer.observe(root)}else near=true;
+      if('ResizeObserver'in window){resizer=new ResizeObserver(()=>{measure();schedule()});resizer.observe(header);records.forEach(r=>resizer.observe(r.nav))}
+    }else{
+      enabled=false;near=false;observer?.disconnect();resizer?.disconnect();if(frame)cancelAnimationFrame(frame);frame=0;
+      delete root.dataset.story;root.style.removeProperty('--story-top');
+      for(const r of records){
+        r.hero.classList.remove('story-title-out');r.card.style.removeProperty('--story-nav-height');
+        for(const body of r.wraps){const panel=body.parentElement;while(body.firstChild)panel.insertBefore(body.firstChild,body);body.remove()}r.wraps=[];
+        const content=r.clip.firstElementChild;while(content.firstChild)r.hero.insertBefore(content.firstChild,r.clip);
+        r.clip.remove();r.clip=null;r.hero.append(r.summary);r.summary.classList.remove('story-summary');r.nav.remove();r.nav=null;r.links=[];
+      }
+    }
+  }
+  desktop.addEventListener('change',setup);reduced.addEventListener('change',()=>{if(enabled)refresh()});
+  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',()=>{if(enabled){measure();schedule()}},{passive:true});
   setup();
 })();
 </script>
