@@ -1634,6 +1634,14 @@ body{padding:clamp(.75rem,2vw,1.5rem) clamp(.75rem,2.5vw,2.5rem) 3rem}
   #research[data-story="chapters-compact"] .story-band-nav a{transition:none}
 }
 </style>
+<style id="about-sentence-reveal">
+#about .profile-narrative[data-sentence-reveal="waiting"] .profile-sentence{opacity:0}
+#about .profile-narrative[data-sentence-reveal="revealing"] .profile-sentence{animation:profileSentenceReveal .42s ease-out var(--sentence-delay,0ms) both}
+@keyframes profileSentenceReveal{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  #about .profile-narrative .profile-sentence{opacity:1!important;animation:none!important}
+}
+</style>
 </head>
 <body>
   <div class="bento-wrap">
@@ -1695,9 +1703,9 @@ body{padding:clamp(.75rem,2vw,1.5rem) clamp(.75rem,2.5vw,2.5rem) 3rem}
         <div class="profile-quote"><blockquote>My approach is to understand the customer, identify meaningful opportunities and use data to guide marketing decisions.</blockquote></div>
         <div class="profile-body">
           <div class="profile-narrative">
-          <p>I'm <strong style="color: var(--ink);">Karan Dave</strong>, an SEO Analyst at <strong style="color: var(--ink);">SHALIGRAM</strong> and a BBA graduate from Indus University. I combine my business education with practical SEO experience and an interest in marketing strategy, consumer behavior and business growth.</p>
-          <p>I apply marketing fundamentals and analytical thinking to understand customer needs, search behavior and competitive opportunities. I can identify technical SEO issues, map keywords to search intent and interpret website performance data using Google Search Console, GA4 and Looker Studio.</p>
-          <p>Through academic research, independent learning and practical work at SHALIGRAM, I bring together SEO, marketing analytics and market research while exploring how AI and digital technologies can support marketing decisions.</p>
+          <p><span class="profile-sentence" style="--sentence-delay:0ms">I'm <strong style="color: var(--ink);">Karan Dave</strong>, an SEO Analyst at <strong style="color: var(--ink);">SHALIGRAM</strong> and a BBA graduate from Indus University.</span> <span class="profile-sentence" style="--sentence-delay:280ms">I combine my business education with practical SEO experience and an interest in marketing strategy, consumer behavior and business growth.</span></p>
+          <p><span class="profile-sentence" style="--sentence-delay:560ms">I apply marketing fundamentals and analytical thinking to understand customer needs, search behavior and competitive opportunities.</span> <span class="profile-sentence" style="--sentence-delay:840ms">I can identify technical SEO issues, map keywords to search intent and interpret website performance data using Google Search Console, GA4 and Looker Studio.</span></p>
+          <p><span class="profile-sentence" style="--sentence-delay:1120ms">Through academic research, independent learning and practical work at SHALIGRAM, I bring together SEO, marketing analytics and market research while exploring how AI and digital technologies can support marketing decisions.</span></p>
         </div>
           <div class="profile-focus">
             <div class="profile-focus-nav" role="group" aria-label="Professional focus">
@@ -2148,6 +2156,37 @@ section.classList.add('profile-enhanced');select(0);
   desktop.addEventListener('change',setup);reduced.addEventListener('change',()=>{if(enabled)refresh()});
   addEventListener('scroll',schedule,{passive:true});addEventListener('resize',()=>{if(enabled){measure();schedule()}},{passive:true});
   setup();
+})();
+</script>
+<script id="about-sentence-reveal-init">
+(()=>{
+  const narrative=document.querySelector('#about .profile-narrative');
+  if(!narrative||!('IntersectionObserver'in window))return;
+  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  // Leave content visible for reduced motion, anchor links and restored scroll positions.
+  if(reduced.matches||narrative.getBoundingClientRect().top<=window.innerHeight)return;
+  const sentences=narrative.querySelectorAll('.profile-sentence');
+  if(!sentences.length)return;
+  const last=sentences[sentences.length-1];
+  let observer;
+  function finish(){
+    observer?.disconnect();
+    narrative.removeAttribute('data-sentence-reveal');
+    last.removeEventListener('animationend',onEnd);
+    reduced.removeEventListener('change',onPreference);
+  }
+  function onEnd(e){if(e.animationName==='profileSentenceReveal')finish()}
+  function onPreference(e){if(e.matches)finish()}
+  observer=new IntersectionObserver(entries=>{
+    if(!entries.some(entry=>entry.isIntersecting))return;
+    observer.disconnect();
+    if(reduced.matches){finish();return}
+    narrative.dataset.sentenceReveal='revealing';
+    last.addEventListener('animationend',onEnd);
+  },{threshold:0});
+  narrative.dataset.sentenceReveal='waiting';
+  reduced.addEventListener('change',onPreference);
+  observer.observe(narrative);
 })();
 </script>
 </body>
