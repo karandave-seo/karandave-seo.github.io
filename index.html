@@ -1642,6 +1642,28 @@ body{padding:clamp(.75rem,2vw,1.5rem) clamp(.75rem,2.5vw,2.5rem) 3rem}
   #about .profile-narrative .profile-sentence{opacity:1!important;animation:none!important}
 }
 </style>
+
+<style id="portfolio-approved-motion">
+/* Approved scroll depth: keep the existing 1.8s opening and fixed hero geometry. */
+.kd-scroll-stage{position:relative;grid-column:1/-1;min-width:0;--kd-scroll-top:66px;--kd-scroll-travel:420px;--kd-scroll-progress:0;--kd-scroll-drop:70%;--kd-scroll-scale:.19}
+@supports(translate:0 0) and (scale:1){
+  @media(prefers-reduced-motion:no-preference){
+    .kd-scroll-stage #kd-hero .kd-names{translate:0 calc(var(--kd-scroll-progress)*var(--kd-scroll-drop));opacity:calc(1 - var(--kd-scroll-progress))}
+    .kd-scroll-stage #kd-hero .kd-portrait{scale:calc(1 + var(--kd-scroll-progress)*var(--kd-scroll-scale));transform-origin:bottom center}
+    @media(min-width:761px) and (min-height:760px){
+      .kd-scroll-stage #kd-hero{position:sticky;top:var(--kd-scroll-top);width:100%;margin:0}
+      .kd-scroll-stage::after{content:"";display:block;height:var(--kd-scroll-travel);pointer-events:none}
+    }
+    @media(max-width:760px){
+      .kd-scroll-stage{--kd-scroll-travel:280px;--kd-scroll-drop:57%;--kd-scroll-scale:.12}
+    }
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .kd-scroll-stage #kd-hero .kd-names,.kd-scroll-stage #kd-hero .kd-portrait{translate:none;scale:none;opacity:1}
+}
+</style>
+<noscript><style>.kd-scroll-stage #kd-hero{position:relative!important;top:auto!important}.kd-scroll-stage::after{display:none!important}</style></noscript>
 </head>
 <body>
   <div class="bento-wrap">
@@ -1662,7 +1684,7 @@ body{padding:clamp(.75rem,2vw,1.5rem) clamp(.75rem,2.5vw,2.5rem) 3rem}
 
     <main class="bento-grid">
             <!-- 01. Hero Tile -->
-      <section id="kd-hero" class="span-12" aria-label="Karan Dave portfolio"><div class="kd-names" aria-hidden="true"><svg viewBox="0 0 1000 500" preserveAspectRatio="none"><defs><clipPath id="kd-a"><rect width="1000" height="250"/></clipPath><clipPath id="kd-b"><rect y="250" width="1000" height="250"/></clipPath></defs><g id="kd-first" clip-path="url(#kd-a)" fill="#345b80"><text x="0" y="235" font-size="280" font-weight="900" textLength="1000" lengthAdjust="spacingAndGlyphs">KARAN</text></g><g id="kd-last" clip-path="url(#kd-b)" fill="#262626"><text x="0" y="480" font-size="280" font-weight="900" textLength="1000" lengthAdjust="spacingAndGlyphs">DAVE</text></g></svg></div><img class="kd-portrait" alt="Karan Dave" width="1269" height="1240" decoding="async" fetchpriority="high" src="/assets/images/portrait-960.webp" srcset="/assets/images/portrait-640.webp 640w, /assets/images/portrait-960.webp 960w, /assets/images/portrait-1269.webp 1269w" sizes="(max-width: 760px) calc(100vw - 48px), (max-width: 960px) 42vw, min(43vw, 560px)"><div class="kd-note">Based in Ahmedabad, India<br>SEO, analytics and <br>market research.</div><div class="kd-intro"><div class="kd-eyebrow">SEO ANALYST</div><h1>Where marketing, data, and technology meet</h1><p>I combine marketing knowledge, analytical thinking, and digital technologies to understand consumer behavior, improve online visibility, identify growth opportunities, and support data-driven business decisions.</p><a class="kd-cta" href="#research">Explore my work ↗</a> <a class="kd-resume" href="/resume/">View resume</a></div><div class="kd-splash" id="kd-splash" aria-hidden="true" hidden><svg viewBox="0 0 1000 500"><defs><clipPath id="kd-wipe"><rect id="kd-w" width="1000" height="500"/></clipPath><clipPath id="kd-light"><circle id="kd-l" cx="-260" cy="250" r="70"/></clipPath></defs><g clip-path="url(#kd-wipe)" fill="none" stroke-width="2"><text x="0" y="235" font-size="280" font-weight="900" textLength="1000" lengthAdjust="spacingAndGlyphs" stroke="#a8c5df">KARAN</text><text x="0" y="480" font-size="280" font-weight="900" textLength="1000" lengthAdjust="spacingAndGlyphs" stroke="white">DAVE</text></g><g clip-path="url(#kd-light)"><text x="0" y="235" font-size="280" font-weight="900" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="#a8c5df">KARAN</text><text x="0" y="480" font-size="280" font-weight="900" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="white">DAVE</text></g></svg></div></section>
+      <div class="kd-scroll-stage span-12"><section id="kd-hero" class="span-12" aria-label="Karan Dave portfolio"><div class="kd-names" aria-hidden="true"><svg viewBox="0 0 1000 500" preserveAspectRatio="none"><defs><clipPath id="kd-a"><rect width="1000" height="250"/></clipPath><clipPath id="kd-b"><rect y="250" width="1000" height="250"/></clipPath></defs><g id="kd-first" clip-path="url(#kd-a)" fill="#345b80"><text x="0" y="235" font-size="280" font-weight="900" textLength="1000" lengthAdjust="spacingAndGlyphs">KARAN</text></g><g id="kd-last" clip-path="url(#kd-b)" fill="#262626"><text x="0" y="480" font-size="280" font-weight="900" textLength="1000" lengthAdjust="spacingAndGlyphs">DAVE</text></g></svg></div><img class="kd-portrait" alt="Karan Dave" width="1269" height="1240" decoding="async" fetchpriority="high" src="/assets/images/portrait-960.webp" srcset="/assets/images/portrait-640.webp 640w, /assets/images/portrait-960.webp 960w, /assets/images/portrait-1269.webp 1269w" sizes="(max-width: 760px) calc(100vw - 48px), (max-width: 960px) 42vw, min(43vw, 560px)"><div class="kd-note">Based in Ahmedabad, India<br>SEO, analytics and <br>market research.</div><div class="kd-intro"><div class="kd-eyebrow">SEO ANALYST</div><h1>Where marketing, data, and technology meet</h1><p>I combine marketing knowledge, analytical thinking, and digital technologies to understand consumer behavior, improve online visibility, identify growth opportunities, and support data-driven business decisions.</p><a class="kd-cta" href="#research">Explore my work ↗</a> <a class="kd-resume" href="/resume/">View resume</a></div><div class="kd-splash" id="kd-splash" aria-hidden="true" hidden><svg viewBox="0 0 1000 500"><defs><clipPath id="kd-wipe"><rect id="kd-w" width="1000" height="500"/></clipPath><clipPath id="kd-light"><circle id="kd-l" cx="-260" cy="250" r="70"/></clipPath></defs><g clip-path="url(#kd-wipe)" fill="none" stroke-width="2"><text x="0" y="235" font-size="280" font-weight="900" textLength="1000" lengthAdjust="spacingAndGlyphs" stroke="#a8c5df">KARAN</text><text x="0" y="480" font-size="280" font-weight="900" textLength="1000" lengthAdjust="spacingAndGlyphs" stroke="white">DAVE</text></g><g clip-path="url(#kd-light)"><text x="0" y="235" font-size="280" font-weight="900" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="#a8c5df">KARAN</text><text x="0" y="480" font-size="280" font-weight="900" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="white">DAVE</text></g></svg></div></section></div>
 
       <!-- At a Glance Tile -->
       <aside class="tile hero-glance span-12">
@@ -2187,6 +2209,154 @@ section.classList.add('profile-enhanced');select(0);
   narrative.dataset.sentenceReveal='waiting';
   reduced.addEventListener('change',onPreference);
   observer.observe(narrative);
+})();
+</script>
+
+<script id="portfolio-approved-motion-init">
+(()=>{
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const stage=document.querySelector('.kd-scroll-stage'),hero=document.getElementById('kd-hero'),header=document.getElementById('topbar');
+  // Read geometry only on resize/initialization; a single rAF writes the scroll progress while the hero is in view.
+  if(stage&&hero&&header&&window.CSS?.supports('translate','0 0')&&CSS.supports('scale','1')){
+    let frame=0,near=true,start=0,distance=420,last=-1;
+    let opening=hero.classList.contains('kd-running');
+    const paint=()=>{
+      frame=0;
+      const p=opening||reduced.matches?0:Math.max(0,Math.min(1,(window.scrollY-start)/distance));
+      const value=Math.round(p*1000)/1000;
+      if(value!==last){last=value;stage.style.setProperty('--kd-scroll-progress',String(value))}
+    };
+    const measure=()=>{
+      const h=header.getBoundingClientRect().height;
+      stage.style.setProperty('--kd-scroll-top',h+'px');
+      start=stage.getBoundingClientRect().top+window.scrollY-h;
+      distance=parseFloat(getComputedStyle(stage).getPropertyValue('--kd-scroll-travel'))||420;
+      paint();
+    };
+    const schedule=()=>{if(near&&!frame)frame=requestAnimationFrame(paint)};
+    if('IntersectionObserver'in window)new IntersectionObserver(entries=>{
+      near=entries[0].isIntersecting;
+      if(near)schedule();
+      else if(frame){cancelAnimationFrame(frame);frame=0}
+    },{rootMargin:'100px 0px'}).observe(stage);
+    window.addEventListener('scroll',schedule,{passive:true});
+    window.addEventListener('resize',measure,{passive:true});
+    if('ResizeObserver'in window){const ro=new ResizeObserver(measure);ro.observe(header);ro.observe(stage)}
+    if(document.fonts)document.fonts.ready.then(measure);
+    window.addEventListener('pageshow',measure);
+    reduced.addEventListener('change',measure);
+    // Do not alter, delay, or restart the existing entrance.
+    if(opening)setTimeout(()=>{opening=false;if(near)measure()},1800);
+    measure();
+  }
+
+  // Enhancements remain progressive: no script or reduced motion means all normal content is visible.
+  if(!('IntersectionObserver'in window)||!Element.prototype.animate)return;
+  const q=(selector,root=document)=>root.querySelector(selector);
+  const qa=(selector,root=document)=>[...root.querySelectorAll(selector)];
+  const active=new Map(),seen=new WeakSet(),jobs=new WeakMap();
+  const ease='cubic-bezier(.18,1,.3,1)';
+  function cancelUnder(root){
+    for(const [el,animation] of active)if(root===el||root.contains(el)||el.contains(root)){
+      animation.cancel();active.delete(el);
+    }
+  }
+  function animate(el,frames,duration,delay=0){
+    if(!el||reduced.matches||!el.getClientRects().length||el.contains(document.activeElement))return;
+    active.get(el)?.cancel();
+    const animation=el.animate(frames,{duration,delay,easing:ease,fill:'backwards'});
+    active.set(el,animation);
+    animation.onfinish=animation.oncancel=()=>{if(active.get(el)===animation)active.delete(el)};
+  }
+  const rise=(el,delay=0,y=24)=>animate(el,[{opacity:0,transform:'translateY('+y+'px)'},{opacity:1,transform:'none'}],650,delay);
+  const slide=(el,delay=0)=>animate(el,[{opacity:0,transform:'translateX(-26px)'},{opacity:1,transform:'none'}],680,delay);
+  const wipe=(el,delay=0)=>animate(el,[{opacity:.25,clipPath:'inset(0 100% 0 0)'},{opacity:1,clipPath:'inset(0)'}],720,delay);
+  function fillStatement(el){
+    // Split only text nodes, keeping the original wording and whitespace in the accessible DOM.
+    if(!el.dataset.motionWords){
+      const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[];
+      while(walker.nextNode())nodes.push(walker.currentNode);
+      for(const node of nodes){
+        const fragment=document.createDocumentFragment();
+        for(const part of node.data.split(/(\s+)/)){
+          if(!part)continue;
+          if(/^\s+$/.test(part)){fragment.append(document.createTextNode(part));continue}
+          const span=document.createElement('span');span.className='motion-word';span.textContent=part;fragment.append(span);
+        }
+        node.replaceWith(fragment);
+      }
+      el.dataset.motionWords='true';
+    }
+    qa('.motion-word',el).forEach((word,i)=>animate(word,[{opacity:.16},{opacity:1}],360,i*60));
+  }
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      const el=entry.target;
+      if(!entry.isIntersecting||seen.has(el)||reduced.matches)continue;
+      seen.add(el);observer.unobserve(el);
+      jobs.get(el)?.(el);
+    }
+  },{threshold:.08,rootMargin:'0px 0px -5% 0px'});
+  function watch(el,job){if(!el)return;jobs.set(el,job);if(!reduced.matches&&!seen.has(el))observer.observe(el)}
+  function watchPanel(panel,job){
+    watch(panel,job);
+    // Tab controls and their keyboard handling stay intact; replay only when their active panel becomes visible.
+    if('MutationObserver'in window)new MutationObserver(()=>{
+      if(panel.hidden){cancelUnder(panel);seen.delete(panel);observer.unobserve(panel)}
+      else if(!reduced.matches&&!seen.has(panel))observer.observe(panel)
+    }).observe(panel,{attributes:true,attributeFilter:['hidden']});
+  }
+
+  // Glance B: the three existing facts sweep in horizontally.
+  watch(q('.hero-glance .anchor-list'),el=>qa('li',el).forEach((item,i)=>slide(item,i*170)));
+  // About A: word fill on the statement only; existing sentence and focus interactions remain.
+  watch(q('#about .profile-quote blockquote'),fillStatement);
+  // Capabilities B: copy first, then the existing skills, staggered on panel activation.
+  qa('#capabilities .cap-carousel-panel').forEach(panel=>watchPanel(panel,el=>{
+    rise(q('.cap-carousel-copy',el));
+    qa('.cap-carousel-skills li',el).forEach((item,i)=>rise(item,160+i*55,12));
+  }));
+  // Marketing approach B: sequential horizontal wipe, without replacing the approved connector animation.
+  watch(q('#approach .approach-grid'),el=>qa('.approach-step',el).forEach((step,i)=>{
+    [...step.children].forEach((child,j)=>wipe(child,i*235+j*45));
+  }));
+  // Featured projects B: use the live chapter structure, never transform its sticky navigation or collapsing header.
+  qa('#research .pj-hero').forEach(el=>watch(el,heading=>{
+    if(heading.classList.contains('story-title-out'))return;
+    const content=q('.story-title-content',heading);
+    if(content)rise(content,0,18);
+    else qa('.step-num,h3,.project-summary',heading).forEach((part,i)=>rise(part,i*100,18));
+  }));
+  qa('#research .pj-skills').forEach(el=>watch(el,skills=>qa('.pj-skill',skills).forEach((item,i)=>rise(item,i*120))));
+  qa('#research .pj-panel').forEach(el=>watch(el,panel=>{
+    const title=q('h4',panel);
+    rise(title);
+    // The original inspection diagram has its own visible-only canvas/label animation.
+    if(panel.classList.contains('pj-2'))return;
+    const content=q('.story-chapter-content',panel);
+    if(content)rise(content,120);
+    else [...panel.children].filter(child=>child!==title).forEach((child,i)=>rise(child,120+i*90));
+  }));
+  qa('#research .pj-tools').forEach(el=>watch(el,tools=>{
+    rise(q('h4',tools),0,12);
+    qa('li',tools).forEach((item,i)=>rise(item,80+i*50,12));
+  }));
+  // Research B: active study contents cascade; retain the non-pill selectors and research links.
+  qa('#market-research .ri-panel').forEach(panel=>watchPanel(panel,el=>[...el.children].forEach((child,i)=>rise(child,i*90,17))));
+  // Experience A: both existing entries deal upward.
+  watch(q('#experience .exp-path'),el=>qa('.exp-path-entry',el).forEach((entry,i)=>rise(entry,i*180,42)));
+  // Tech stack B: headings and genuine logos rise in a short sequence.
+  watch(q('#stack .stack-rows'),el=>qa('.stack-row',el).forEach((row,i)=>{
+    rise(q('h3',row),i*155,12);
+    qa('.stack-tool',row).forEach((item,j)=>rise(item,i*155+100+j*45,15));
+  }));
+
+  // Never leave interactive items obscured when a keyboard user focuses an element.
+  document.addEventListener('focusin',e=>{if(e.target instanceof Element)cancelUnder(e.target)});
+  reduced.addEventListener('change',()=>{
+    if(reduced.matches){observer.disconnect();for(const animation of active.values())animation.cancel();active.clear()}
+    // On re-enabling motion, preserve visible content; future tab changes may still animate.
+  });
 })();
 </script>
 </body>
