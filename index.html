@@ -1644,16 +1644,20 @@ body{padding:clamp(.75rem,2vw,1.5rem) clamp(.75rem,2.5vw,2.5rem) 3rem}
 </style>
 
 <style id="portfolio-approved-motion">
-/* Approved scroll depth: keep the existing 1.8s opening and fixed hero geometry. */
-.kd-scroll-stage{position:relative;grid-column:1/-1;min-width:0;--kd-scroll-top:66px;--kd-scroll-travel:420px;--kd-scroll-progress:0;--kd-scroll-drop:70%;--kd-scroll-scale:.19}
+/* Keep the 1.8s opening. Pin only when the hero can fill the viewport without excessive stretching. */
+.kd-scroll-stage{position:relative;grid-column:1/-1;min-width:0;--kd-scroll-top:66px;--kd-scroll-travel:420px;--kd-hero-natural:clamp(600px,49vw,730px);--kd-scroll-progress:0;--kd-scroll-drop:70%;--kd-scroll-scale:.19}
 @supports(translate:0 0) and (scale:1){
   @media(prefers-reduced-motion:no-preference){
     .kd-scroll-stage #kd-hero .kd-names{translate:0 calc(var(--kd-scroll-progress)*var(--kd-scroll-drop));opacity:calc(1 - var(--kd-scroll-progress))}
     .kd-scroll-stage #kd-hero .kd-portrait{scale:calc(1 + var(--kd-scroll-progress)*var(--kd-scroll-scale));transform-origin:bottom center}
-    @media(min-width:761px) and (min-height:760px){
-      .kd-scroll-stage #kd-hero{position:sticky;top:var(--kd-scroll-top);width:100%;margin:0}
+    @media(min-width:761px) and (max-width:1000px){.kd-scroll-stage{--kd-hero-natural:620px}}
+    /* A pinned hero must reach the lower edge of the viewport, so the scroll track stays behind it. */
+    @media(min-width:761px) and (min-height:760px) and (max-height:1100px) and (min-aspect-ratio:4/3){
+      .kd-scroll-stage{--kd-scroll-travel:clamp(420px,52.5svh,560px)}
+      .kd-scroll-stage #kd-hero{position:sticky;top:var(--kd-scroll-top);width:100%;margin:0;min-height:max(var(--kd-hero-natural),calc(100vh - var(--kd-scroll-top)));min-height:max(var(--kd-hero-natural),calc(100svh - var(--kd-scroll-top)))}
       .kd-scroll-stage::after{content:"";display:block;height:var(--kd-scroll-travel);pointer-events:none}
     }
+    /* Compact, portrait and unusually tall viewports use the same transform in normal flow, without a spacer. */
     @media(max-width:760px){
       .kd-scroll-stage{--kd-scroll-travel:280px;--kd-scroll-drop:57%;--kd-scroll-scale:.12}
     }
@@ -2229,8 +2233,12 @@ section.classList.add('profile-enhanced');select(0);
     const measure=()=>{
       const h=header.getBoundingClientRect().height;
       stage.style.setProperty('--kd-scroll-top',h+'px');
-      start=stage.getBoundingClientRect().top+window.scrollY-h;
-      distance=parseFloat(getComputedStyle(stage).getPropertyValue('--kd-scroll-travel'))||420;
+      const stageRect=stage.getBoundingClientRect();
+      start=stageRect.top+window.scrollY-h;
+      // Read the actual track in pixels (rather than parsing an unresolved CSS clamp).
+      const track=parseFloat(getComputedStyle(stage,'::after').height)||0;
+      // In normal flow there is no reserved track; scale the reveal against the visible hero.
+      distance=track>0?track:matchMedia('(max-width:760px)').matches?280:Math.min(560,Math.max(340,hero.getBoundingClientRect().height*.58));
       paint();
     };
     const schedule=()=>{if(near&&!frame)frame=requestAnimationFrame(paint)};
