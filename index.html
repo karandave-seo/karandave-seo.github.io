@@ -1681,6 +1681,16 @@ body{padding:clamp(.75rem,2vw,1.5rem) clamp(.75rem,2.5vw,2.5rem) 3rem}
 @media(prefers-reduced-motion:reduce){
   .kd-scroll-stage #kd-hero .kd-names,.kd-scroll-stage #kd-hero .kd-portrait{translate:none;scale:none;opacity:1}
 }
+/* Mobile: let only the transparent portrait cross the sticky header.
+   Keep the hero background, name and copy below the header's stacking layer. */
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+  .kd-scroll-stage{z-index:auto}
+  #kd-hero{isolation:auto;overflow:visible;z-index:auto}
+  #kd-hero .kd-portrait{z-index:51;pointer-events:none}
+  #kd-hero .kd-splash{z-index:60}
+  #topbar{position:sticky;top:0;z-index:50}
+  #topbar.nav-open,#topbar:focus-visible,#topbar:has(:focus-visible){z-index:70}
+}
 </style>
 <noscript><style>.kd-scroll-stage #kd-hero{position:relative!important;top:auto!important}.kd-scroll-stage::after{display:none!important}</style></noscript>
 </head>
