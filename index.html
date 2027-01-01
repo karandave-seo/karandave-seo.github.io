@@ -1549,41 +1549,53 @@ body{padding:clamp(.75rem,2vw,1.5rem) clamp(.75rem,2.5vw,2.5rem) 3rem}
 #about .profile-focus-content{font-size:.875rem;line-height:1.7;color:#333;overflow-wrap:anywhere}
 #about.profile-enhanced .profile-focus-panel:not([hidden]){animation:profilePanelEnter .3s ease both}
 @keyframes profilePanelEnter{from{opacity:.35;transform:translateY(7px)}to{opacity:1;transform:none}}
-/* Capabilities: three full titles plus the next-topic preview at every width. */
-#capabilities{background:#FFF;box-shadow:none}
+/* Capabilities — pinned contents and overlapping scroll panels. */
+#capabilities{background:#FFF;box-shadow:none;isolation:isolate;--cap-pin-top:84px;--cap-panel-top:var(--cap-pin-top);--cap-nav-height:72px}
 #capabilities .lead{margin:.625rem 0 1.4375rem;max-width:80ch;font-size:.875rem;line-height:1.6;color:#444}
-#capabilities .cap-carousel-rail{display:none}
-#capabilities.cap-carousel-enhanced .cap-carousel-rail{display:block;position:relative;background:#F7FAFC;min-width:0}
-#capabilities .cap-carousel-rail::before,#capabilities .cap-carousel-rail::after{content:"";position:absolute;top:0;bottom:0;width:24px;pointer-events:none;z-index:2;opacity:0;transition:opacity .2s}
-#capabilities .cap-carousel-rail::before{left:0;background:linear-gradient(270deg,transparent,#F7FAFC)}
-#capabilities .cap-carousel-rail::after{right:0;background:linear-gradient(90deg,transparent,#F7FAFC)}
-#capabilities .cap-carousel-rail.more-left::before,#capabilities .cap-carousel-rail.more-right::after{opacity:1}
-#capabilities .cap-carousel-nav{display:block;position:relative;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y;border-top:1px solid #D1DCE3;border-bottom:1px solid #D1DCE3;min-width:0}
-#capabilities .cap-carousel-nav::-webkit-scrollbar{display:none}
-#capabilities .cap-carousel-track{position:relative;display:flex;width:100%;min-width:100%;align-items:stretch}
-#capabilities.cap-carousel-enhanced .cap-carousel-trigger{display:flex;flex:0 0 28%;align-items:center;justify-content:center;position:relative;min-width:0;min-height:64px;padding:14px 14px 17px;white-space:normal;overflow-wrap:normal;word-break:normal;text-align:center;background:none;border:0;color:#516773;font:inherit;font-size:.8125rem;font-weight:650;line-height:1.35;cursor:pointer;transition:color .2s}
-#capabilities.cap-carousel-enhanced .cap-carousel-trigger[aria-expanded="true"]{color:#193D52}
-#capabilities .cap-carousel-trigger:focus-visible{outline:2px solid #345E78;outline-offset:-3px}
-#capabilities .cap-carousel-slider{display:block;position:absolute;left:0;bottom:0;width:var(--cap-slider-w,0px);height:3px;background:#375A70;transform:translateX(var(--cap-slider-x,0px));pointer-events:none}
-#capabilities .cap-carousel-nav.cap-slider-ready .cap-carousel-slider{transition:transform .38s cubic-bezier(.2,.8,.15,1),width .38s cubic-bezier(.2,.8,.15,1)}
-#capabilities .cap-carousel-reading{background:#EDF4F8;border-radius:0 0 5px 5px;padding:1.5625rem 1.625rem;min-width:0}
-#capabilities .cap-carousel-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:2rem;align-items:start;min-width:0;margin-bottom:1.25rem}
-#capabilities.cap-carousel-enhanced .cap-carousel-panel{min-height:176px;margin:0}
-#capabilities .cap-carousel-panel:last-child{margin-bottom:0}
-#capabilities .cap-carousel-panel[hidden]{display:none!important}
-#capabilities .cap-carousel-panel h3{font-family:Fraunces,Georgia,serif;color:#193D52;font-size:clamp(1.4rem,2.3vw,1.6875rem);line-height:1.25;margin:0 0 .75rem;overflow-wrap:anywhere}
-#capabilities .cap-carousel-panel p{font-size:.875rem;line-height:1.7;color:#3B4348;margin:0}
-#capabilities .cap-carousel-skills{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 18px;min-width:0}
-#capabilities .cap-carousel-skills li{font-size:.75rem;line-height:1.5;color:#294655;padding:7px 0;margin:0;border-top:1px solid #B8CBD5;overflow-wrap:anywhere}
-#capabilities.cap-carousel-enhanced .cap-carousel-panel:not([hidden]){animation:capCarouselEnter .3s ease both}
-#capabilities.cap-carousel-enhanced .cap-carousel-panel:not([hidden]) .cap-carousel-copy,#capabilities.cap-carousel-enhanced .cap-carousel-panel:not([hidden]) .cap-carousel-skills{animation:capCarouselContent .38s ease both}
-@keyframes capCarouselEnter{from{opacity:.35;transform:translateY(7px)}to{opacity:1;transform:none}}
-@keyframes capCarouselContent{from{opacity:.35;transform:translateX(-8px)}to{opacity:1;transform:none}}
+#capabilities .cap-stack-layout{display:grid;grid-template-columns:minmax(230px,.72fr) minmax(0,1.8fr);gap:clamp(1.5rem,4vw,3.75rem);align-items:start;min-width:0}
+#capabilities .cap-stack-nav{min-width:0;background:#fff;border-top:1px solid #B9CBD5;align-self:start;z-index:20}
+#capabilities.cap-stack-ready .cap-stack-nav{position:sticky;top:var(--cap-pin-top);max-height:calc(100dvh - var(--cap-pin-top) - 12px);overflow-y:auto}
+#capabilities .cap-stack-nav ul{list-style:none;margin:0;padding:0}
+#capabilities .cap-stack-nav li{border-bottom:1px solid #D8E2E8;margin:0}
+#capabilities .cap-stack-link{display:flex;align-items:center;justify-content:space-between;gap:.75rem;text-decoration:none;font-size:.875rem;line-height:1.5;font-weight:600;color:#546B78;padding:1.125rem .75rem;min-height:64px;overflow-wrap:anywhere}
+#capabilities .cap-stack-arrow{font-size:1rem;color:#879DA9;flex:none}
+#capabilities .cap-stack-link[aria-current="true"]{background:#EDF3F7;color:#193D52;box-shadow:inset 3px 0 #315A76}
+#capabilities .cap-stack-link:hover{color:#193D52;background:#F2F6F8}
+#capabilities .cap-stack-link:focus-visible{outline:2px solid #345E78;outline-offset:-3px}
+#capabilities .cap-stack-track{position:relative;min-width:0}
+#capabilities .cap-stack-anchor{height:0;scroll-margin-top:var(--cap-panel-top);pointer-events:none}
+#capabilities .cap-stack-card{--cap-shade:#EAF2F8;position:relative;isolation:isolate;z-index:var(--cap-layer);min-width:0;min-height:370px;border:1px solid #CBDCE5;border-top:3px solid #91ADBF;background:var(--cap-shade);padding:clamp(1.5rem,3vw,2.375rem);border-radius:10px;box-shadow:0 -5px 16px rgba(29,56,73,.065);margin-bottom:34px}
+#capabilities .cap-stack-card:nth-of-type(even){--cap-shade:#EEF4F7}
+#capabilities.cap-stack-overlap .cap-stack-card{position:sticky;top:var(--cap-panel-top);min-height:var(--cap-card-height,370px)}
+#capabilities .cap-stack-card:last-child{margin-bottom:0}
+#capabilities .cap-stack-card.is-active{border-top-color:#315A76}
+#capabilities .cap-stack-card h3{font-family:Fraunces,Georgia,serif;font-size:clamp(1.5rem,2.5vw,2.125rem);line-height:1.2;letter-spacing:-.025em;color:#193D52;overflow-wrap:anywhere}
+#capabilities .cap-stack-card p{font-size:.9375rem;line-height:1.75;color:#3D4A50;margin:.875rem 0 1.375rem;max-width:70ch}
+#capabilities .cap-stack-skills{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.5625rem}
+#capabilities .cap-stack-skills li{padding:.75rem 0;border-top:1px solid #B9CED8;font-size:.8125rem;line-height:1.45;color:#29495A;overflow-wrap:anywhere;margin:0}
 @media(max-width:880px){
-  #capabilities.cap-carousel-enhanced .cap-carousel-trigger{min-height:66px;font-size:.75rem;padding:12px 8px 15px;overflow-wrap:anywhere}
-  #capabilities .cap-carousel-panel{grid-template-columns:minmax(0,1fr);gap:1.1875rem}
-  #capabilities.cap-carousel-enhanced .cap-carousel-panel{min-height:0}
-  #capabilities .cap-carousel-reading{padding:1.25rem 1.125rem}
+  #capabilities{--cap-panel-top:calc(var(--cap-pin-top) + var(--cap-nav-height) + 10px)}
+  #capabilities .cap-stack-layout{grid-template-columns:minmax(0,1fr);gap:.875rem}
+  #capabilities .cap-stack-nav,#capabilities.cap-stack-ready .cap-stack-nav{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;border-bottom:1px solid #D8E2E8;max-height:none;box-shadow:0 5px 8px rgba(0,0,0,.035)}
+  #capabilities .cap-stack-nav::-webkit-scrollbar{display:none}
+  #capabilities .cap-stack-nav ul{display:flex;align-items:stretch;width:max-content}
+  #capabilities .cap-stack-nav li{border:0;flex:none;width:160px;display:flex}
+  #capabilities .cap-stack-link{width:100%;min-height:72px;font-size:.75rem;padding:.625rem;line-height:1.35;gap:.375rem}
+  #capabilities .cap-stack-link[aria-current="true"]{box-shadow:inset 0 -3px #315A76}
+  #capabilities .cap-stack-arrow{font-size:.8125rem}
+  #capabilities .cap-stack-card{min-height:0;padding:1.25rem 1rem;margin-bottom:24px}
+  #capabilities.cap-stack-overlap .cap-stack-card{min-height:var(--cap-card-height,0px)}
+  #capabilities .cap-stack-card h3{font-size:1.5625rem}
+  #capabilities .cap-stack-card p{font-size:.8125rem;margin:.8125rem 0 1.0625rem}
+  #capabilities .cap-stack-skills{column-gap:.875rem}
+  #capabilities .cap-stack-skills li{font-size:.75rem;padding:.625rem 0}
+}
+@media(max-width:520px){#capabilities .lead{font-size:.8125rem;margin-bottom:1.0625rem}}
+@media(prefers-reduced-motion:reduce){#capabilities.cap-stack-overlap .cap-stack-card{position:relative;top:auto;min-height:0}}
+@media(forced-colors:active){
+  #capabilities .cap-stack-nav,#capabilities .cap-stack-card{background:Canvas;border-color:CanvasText}
+  #capabilities .cap-stack-link[aria-current="true"]{border-inline-start:3px solid Highlight;color:Highlight}
+  #capabilities .cap-stack-arrow{color:CanvasText}
 }
 @media(max-width:760px){
   #about .case-header{gap:.5rem}
@@ -1594,23 +1606,12 @@ body{padding:clamp(.75rem,2vw,1.5rem) clamp(.75rem,2.5vw,2.5rem) 3rem}
   #about.profile-enhanced .profile-focus-panel{min-height:0}
   #about .profile-quote blockquote{font-size:.875rem}
 }
-@media(max-width:520px){
-  #capabilities .lead{font-size:.8125rem;margin-bottom:1.0625rem}
-  #capabilities.cap-carousel-enhanced .cap-carousel-trigger{flex-basis:28%;min-height:86px;font-size:clamp(.65625rem,2.8vw,.75rem);line-height:1.35;padding:9px 4px 13px;overflow-wrap:anywhere}
-  #capabilities .cap-carousel-rail::before,#capabilities .cap-carousel-rail::after{width:12px}
-  #capabilities .cap-carousel-reading{padding:1.125rem .8125rem}
-  #capabilities .cap-carousel-panel h3{font-size:1.4375rem}
-  #capabilities .cap-carousel-panel p{font-size:.8125rem}
-  #capabilities .cap-carousel-skills{gap:6px 12px}
-}
 @media(prefers-reduced-motion:reduce){
-  #about .profile-focus-trigger,#about.profile-enhanced .profile-focus-panel:not([hidden]),#capabilities .cap-carousel-trigger,#capabilities .cap-carousel-rail::before,#capabilities .cap-carousel-rail::after,#capabilities .cap-carousel-nav.cap-slider-ready .cap-carousel-slider,#capabilities.cap-carousel-enhanced .cap-carousel-panel:not([hidden]),#capabilities.cap-carousel-enhanced .cap-carousel-panel:not([hidden]) .cap-carousel-copy,#capabilities.cap-carousel-enhanced .cap-carousel-panel:not([hidden]) .cap-carousel-skills{transition:none!important;animation:none!important}
+  #about .profile-focus-trigger,#about.profile-enhanced .profile-focus-panel:not([hidden]){transition:none!important;animation:none!important}
 }
 @media(forced-colors:active){
-  #about .profile-quote,#about .profile-narrative,#about .profile-focus-nav,#about .profile-focus-panel,#capabilities .cap-carousel-nav,#capabilities .cap-carousel-reading,#capabilities .cap-carousel-skills li{background:Canvas;border-color:CanvasText}
+  #about .profile-quote,#about .profile-narrative,#about .profile-focus-nav,#about .profile-focus-panel{background:Canvas;border-color:CanvasText}
   #about .profile-focus-trigger[aria-pressed="true"]{border-bottom-color:Highlight}
-  #capabilities .cap-carousel-slider{background:Highlight}
-  #capabilities .cap-carousel-rail::before,#capabilities .cap-carousel-rail::after{display:none}
 }
 </style><style id="pj-sticky-chapters">
 @media(min-width:1024px){
@@ -1787,44 +1788,49 @@ body{padding:clamp(.75rem,2vw,1.5rem) clamp(.75rem,2.5vw,2.5rem) 3rem}
           I combine marketing fundamentals, analytical capabilities and digital tools to address business and marketing challenges. My practical work focuses on SEO, content planning, performance reporting and research, supported by broader marketing knowledge.
         </p>
 
-        <div class="cap-carousel-rail">
-          <div class="cap-carousel-nav" role="group" aria-label="Select a capability">
-            <div class="cap-carousel-track">
-              <button type="button" class="cap-trigger cap-carousel-trigger" id="cap-trigger-0" aria-expanded="true" aria-controls="cap-detail-0">Search engine optimization (SEO)</button>
-              <button type="button" class="cap-trigger cap-carousel-trigger" id="cap-trigger-1" aria-expanded="false" aria-controls="cap-detail-1">Marketing analytics and reporting</button>
-              <button type="button" class="cap-trigger cap-carousel-trigger" id="cap-trigger-2" aria-expanded="false" aria-controls="cap-detail-2">Content marketing and strategy</button>
-              <button type="button" class="cap-trigger cap-carousel-trigger" id="cap-trigger-3" aria-expanded="false" aria-controls="cap-detail-3">Market and consumer research</button>
-              <button type="button" class="cap-trigger cap-carousel-trigger" id="cap-trigger-4" aria-expanded="false" aria-controls="cap-detail-4">Digital marketing strategy</button>
-              <button type="button" class="cap-trigger cap-carousel-trigger" id="cap-trigger-5" aria-expanded="false" aria-controls="cap-detail-5">AI in marketing</button>
-              <span class="cap-carousel-slider" aria-hidden="true"></span>
-            </div>
+        <div class="cap-stack-layout">
+          <nav class="cap-stack-nav" aria-label="Capabilities">
+            <ul>
+              <li><a class="cap-stack-link" id="cap-trigger-0" href="#cap-detail-0" aria-current="true">Search engine optimization (SEO)<span class="cap-stack-arrow" aria-hidden="true">↗</span></a></li>
+              <li><a class="cap-stack-link" id="cap-trigger-1" href="#cap-detail-1">Marketing analytics and reporting<span class="cap-stack-arrow" aria-hidden="true">↗</span></a></li>
+              <li><a class="cap-stack-link" id="cap-trigger-2" href="#cap-detail-2">Content marketing and strategy<span class="cap-stack-arrow" aria-hidden="true">↗</span></a></li>
+              <li><a class="cap-stack-link" id="cap-trigger-3" href="#cap-detail-3">Market and consumer research<span class="cap-stack-arrow" aria-hidden="true">↗</span></a></li>
+              <li><a class="cap-stack-link" id="cap-trigger-4" href="#cap-detail-4">Digital marketing strategy<span class="cap-stack-arrow" aria-hidden="true">↗</span></a></li>
+              <li><a class="cap-stack-link" id="cap-trigger-5" href="#cap-detail-5">AI in marketing<span class="cap-stack-arrow" aria-hidden="true">↗</span></a></li>
+            </ul>
+          </nav>
+          <div class="cap-stack-track">
+            <div class="cap-stack-anchor" id="cap-detail-0" aria-hidden="true"></div>
+            <article class="cap-stack-card is-active" style="--cap-layer:1" aria-labelledby="cap-heading-0">
+            <div class="cap-stack-inner"><div class="cap-stack-copy"><h3 id="cap-heading-0">Search engine optimization (SEO)</h3><p>Audit site structure, crawlability, indexation, metadata, internal links, and structured data. Use keyword and competitor research to guide on-page improvements and strengthen organic search visibility.</p></div>
+            <ul class="cap-stack-skills"><li>Technical SEO Audits</li><li>On-Page SEO</li><li>Keyword Research &amp; Clustering</li><li>Search Intent Analysis</li><li>Competitor SEO Analysis</li><li>Internal Linking</li><li>Local SEO</li><li>Structured Data (JSON-LD)</li></ul>
+          </div></article>
+            <div class="cap-stack-anchor" id="cap-detail-1" aria-hidden="true"></div>
+            <article class="cap-stack-card" style="--cap-layer:2" aria-labelledby="cap-heading-1">
+            <div class="cap-stack-inner"><div class="cap-stack-copy"><h3 id="cap-heading-1">Marketing analytics and reporting</h3><p>Use Google Search Console and GA4 data to monitor organic visibility, clicks, CTR, landing-page engagement, and acquisition trends. Build Looker Studio reports to make performance easier to review.</p></div>
+            <ul class="cap-stack-skills"><li>Website Traffic Analysis</li><li>Organic Search Performance</li><li>User Acquisition Analysis</li><li>Marketing KPI Identification</li><li>Conversion Funnel Analysis</li><li>Performance Reporting</li><li>Data Visualization</li></ul>
+          </div></article>
+            <div class="cap-stack-anchor" id="cap-detail-2" aria-hidden="true"></div>
+            <article class="cap-stack-card" style="--cap-layer:3" aria-labelledby="cap-heading-2">
+            <div class="cap-stack-inner"><div class="cap-stack-copy"><h3 id="cap-heading-2">Content marketing and strategy</h3><p>Plan and refine search-focused content using keyword mapping, search intent, content gaps, and competitor analysis.</p></div>
+            <ul class="cap-stack-skills"><li>Content Gap Analysis</li><li>SEO Content Planning</li><li>Topic Clustering</li><li>Content Optimization</li><li>Keyword Mapping</li><li>Search-Focused Content Briefs</li></ul>
+          </div></article>
+            <div class="cap-stack-anchor" id="cap-detail-3" aria-hidden="true"></div>
+            <article class="cap-stack-card" style="--cap-layer:4" aria-labelledby="cap-heading-3">
+            <div class="cap-stack-inner"><div class="cap-stack-copy"><h3 id="cap-heading-3">Market and consumer research</h3><p>Conduct primary and secondary research into customer preferences, purchase factors, and market conditions. Analyze survey responses and competitor information to understand the findings.</p></div>
+            <ul class="cap-stack-skills"><li>Primary &amp; Secondary Research</li><li>Consumer Behavior Analysis</li><li>Competitor Research</li><li>Market Segmentation</li><li>SWOT Analysis</li><li>Survey Analysis</li></ul>
+          </div></article>
+            <div class="cap-stack-anchor" id="cap-detail-4" aria-hidden="true"></div>
+            <article class="cap-stack-card" style="--cap-layer:5" aria-labelledby="cap-heading-4">
+            <div class="cap-stack-inner"><div class="cap-stack-copy"><h3 id="cap-heading-4">Digital marketing strategy</h3><p>Connect audience needs and business goals with channel priorities, customer journeys, and practical ideas for customer acquisition and engagement.</p></div>
+            <ul class="cap-stack-skills"><li>Target Audience Identification</li><li>Customer Journey Mapping</li><li>Marketing Funnel Analysis</li><li>Digital Channel Selection</li><li>B2B &amp; B2C Concepts</li><li>Lead Generation Strategy</li></ul>
+          </div></article>
+            <div class="cap-stack-anchor" id="cap-detail-5" aria-hidden="true"></div>
+            <article class="cap-stack-card" style="--cap-layer:6" aria-labelledby="cap-heading-5">
+            <div class="cap-stack-inner"><div class="cap-stack-copy"><h3 id="cap-heading-5">AI in marketing</h3><p>Compare how platforms use recommendation systems, personalization, and generative AI, and assess where these approaches fit into marketing workflows.</p></div>
+            <ul class="cap-stack-skills"><li>AI-Powered Marketing Research</li><li>AI Personalization Models</li><li>Generative AI Workflows</li><li>Recommendation Systems</li><li>AI-Assisted Content Research</li><li>Responsible AI Usage</li></ul>
+          </div></article>
           </div>
-        </div>
-        <div class="cap-carousel-reading">
-          <article class="cap-carousel-panel" id="cap-detail-0" role="region" aria-labelledby="cap-heading-0">
-            <div class="cap-carousel-copy"><h3 id="cap-heading-0">Search engine optimization (SEO)</h3><p>Audit site structure, crawlability, indexation, metadata, internal links, and structured data. Use keyword and competitor research to guide on-page improvements and strengthen organic search visibility.</p></div>
-            <ul class="cap-carousel-skills"><li>Technical SEO Audits</li><li>On-Page SEO</li><li>Keyword Research &amp; Clustering</li><li>Search Intent Analysis</li><li>Competitor SEO Analysis</li><li>Internal Linking</li><li>Local SEO</li><li>Structured Data (JSON-LD)</li></ul>
-          </article>
-          <article class="cap-carousel-panel" id="cap-detail-1" role="region" aria-labelledby="cap-heading-1">
-            <div class="cap-carousel-copy"><h3 id="cap-heading-1">Marketing analytics and reporting</h3><p>Use Google Search Console and GA4 data to monitor organic visibility, clicks, CTR, landing-page engagement, and acquisition trends. Build Looker Studio reports to make performance easier to review.</p></div>
-            <ul class="cap-carousel-skills"><li>Website Traffic Analysis</li><li>Organic Search Performance</li><li>User Acquisition Analysis</li><li>Marketing KPI Identification</li><li>Conversion Funnel Analysis</li><li>Performance Reporting</li><li>Data Visualization</li></ul>
-          </article>
-          <article class="cap-carousel-panel" id="cap-detail-2" role="region" aria-labelledby="cap-heading-2">
-            <div class="cap-carousel-copy"><h3 id="cap-heading-2">Content marketing and strategy</h3><p>Plan and refine search-focused content using keyword mapping, search intent, content gaps, and competitor analysis.</p></div>
-            <ul class="cap-carousel-skills"><li>Content Gap Analysis</li><li>SEO Content Planning</li><li>Topic Clustering</li><li>Content Optimization</li><li>Keyword Mapping</li><li>Search-Focused Content Briefs</li></ul>
-          </article>
-          <article class="cap-carousel-panel" id="cap-detail-3" role="region" aria-labelledby="cap-heading-3">
-            <div class="cap-carousel-copy"><h3 id="cap-heading-3">Market and consumer research</h3><p>Conduct primary and secondary research into customer preferences, purchase factors, and market conditions. Analyze survey responses and competitor information to understand the findings.</p></div>
-            <ul class="cap-carousel-skills"><li>Primary &amp; Secondary Research</li><li>Consumer Behavior Analysis</li><li>Competitor Research</li><li>Market Segmentation</li><li>SWOT Analysis</li><li>Survey Analysis</li></ul>
-          </article>
-          <article class="cap-carousel-panel" id="cap-detail-4" role="region" aria-labelledby="cap-heading-4">
-            <div class="cap-carousel-copy"><h3 id="cap-heading-4">Digital marketing strategy</h3><p>Connect audience needs and business goals with channel priorities, customer journeys, and practical ideas for customer acquisition and engagement.</p></div>
-            <ul class="cap-carousel-skills"><li>Target Audience Identification</li><li>Customer Journey Mapping</li><li>Marketing Funnel Analysis</li><li>Digital Channel Selection</li><li>B2B &amp; B2C Concepts</li><li>Lead Generation Strategy</li></ul>
-          </article>
-          <article class="cap-carousel-panel" id="cap-detail-5" role="region" aria-labelledby="cap-heading-5">
-            <div class="cap-carousel-copy"><h3 id="cap-heading-5">AI in marketing</h3><p>Compare how platforms use recommendation systems, personalization, and generative AI, and assess where these approaches fit into marketing workflows.</p></div>
-            <ul class="cap-carousel-skills"><li>AI-Powered Marketing Research</li><li>AI Personalization Models</li><li>Generative AI Workflows</li><li>Recommendation Systems</li><li>AI-Assisted Content Research</li><li>Responsible AI Usage</li></ul>
-          </article>
         </div>
       </section>
 
@@ -2033,19 +2039,87 @@ body{padding:clamp(.75rem,2vw,1.5rem) clamp(.75rem,2.5vw,2.5rem) 3rem}
       });
     }
   </script>
-<script>
-(()=>{const section=document.getElementById('capabilities');if(!section)return;
-const nav=section.querySelector('.cap-carousel-nav'),rail=section.querySelector('.cap-carousel-rail'),tabs=[...section.querySelectorAll('.cap-carousel-trigger')],panels=[...section.querySelectorAll('.cap-carousel-panel')];
-if(!nav||!rail||tabs.length!==6||panels.length!==6)return;
-const reduce=matchMedia('(prefers-reduced-motion:reduce)');let current=0;
-function edges(){rail.classList.toggle('more-left',nav.scrollLeft>1);rail.classList.toggle('more-right',nav.scrollLeft<nav.scrollWidth-nav.clientWidth-1)}
-function sync(scroll=false,animate=false){const tab=tabs[current];if(!tab.offsetWidth)return;nav.style.setProperty('--cap-slider-x',tab.offsetLeft+'px');nav.style.setProperty('--cap-slider-w',tab.offsetWidth+'px');if(scroll){const first=tabs[Math.max(0,current-1)],target=Math.max(0,Math.min(first.offsetLeft,nav.scrollWidth-nav.clientWidth));nav.scrollTo({left:target,behavior:animate&&!reduce.matches?'smooth':'auto'})}edges()}
-function select(i,focus=false,animate=true){current=(i+tabs.length)%tabs.length;tabs.forEach((tab,j)=>{const active=j===current;tab.setAttribute('aria-expanded',String(active));tab.tabIndex=active?0:-1;panels[j].hidden=!active});sync(true,animate);if(focus)tabs[current].focus({preventScroll:true})}
-tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>select(i));tab.addEventListener('keydown',e=>{let n;if(e.key==='ArrowRight'||e.key==='ArrowDown')n=current+1;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=current-1;else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;else return;e.preventDefault();select(n,true)})});
-nav.addEventListener('scroll',edges,{passive:true});section.classList.add('cap-carousel-enhanced');select(0,false,false);
-requestAnimationFrame(()=>{sync();requestAnimationFrame(()=>nav.classList.add('cap-slider-ready'))});
-if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(()=>sync(true,false));observer.observe(nav);tabs.forEach(tab=>observer.observe(tab))}else window.addEventListener('resize',()=>sync(true,false));
-if(document.fonts)document.fonts.ready.then(()=>sync(true,false));
+<script id="capability-scroll-stack">
+(()=>{
+  const section=document.getElementById('capabilities');if(!section)return;
+  const header=document.getElementById('topbar'),nav=section.querySelector('.cap-stack-nav');
+  const links=[...section.querySelectorAll('.cap-stack-link')],cards=[...section.querySelectorAll('.cap-stack-card')],anchors=[...section.querySelectorAll('.cap-stack-anchor')];
+  if(!header||!nav||links.length!==6||cards.length!==6||anchors.length!==6)return;
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)'),mobile=matchMedia('(max-width:880px)');
+  let active=0,near=false,frame=0,measureFrame=0,pin=84,panelTop=84;
+  const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
+  function setActive(i,scrollNav=true){
+    if(i!==active){
+      active=i;
+      links.forEach((link,j)=>{
+        if(j===i){link.setAttribute('aria-current','true');link.querySelector('.cap-stack-arrow').textContent='→';}
+        else{link.removeAttribute('aria-current');link.querySelector('.cap-stack-arrow').textContent='↗';}
+        cards[j].classList.toggle('is-active',j===i);
+      });
+    }
+    if(scrollNav&&mobile.matches&&nav.scrollWidth>nav.clientWidth){
+      const link=links[i],r=link.getBoundingClientRect(),nr=nav.getBoundingClientRect();
+      if(r.left<nr.left||r.right>nr.right){
+        const left=clamp(nav.scrollLeft+r.left-nr.left-(nav.clientWidth-r.width)/2,0,nav.scrollWidth-nav.clientWidth);
+        nav.scrollTo({left,behavior:reduce.matches?'instant':'smooth'});
+      }
+    }
+  }
+  function update(){
+    frame=0;if(!near)return;
+    let i=0;for(let j=0;j<anchors.length;j++){if(anchors[j].getBoundingClientRect().top<=panelTop+18)i=j;else break;}
+    if(i!==active)setActive(i);
+  }
+  function schedule(){if(near&&!frame)frame=requestAnimationFrame(update);}
+  function measure(){
+    measureFrame=0;
+    pin=Math.ceil(header.getBoundingClientRect().height)+12;
+    const navHeight=Math.ceil(nav.getBoundingClientRect().height);
+    panelTop=mobile.matches?pin+navHeight+10:pin;
+    section.style.setProperty('--cap-pin-top',pin+'px');
+    section.style.setProperty('--cap-nav-height',navHeight+'px');
+    // Measure contents, not sticky card boxes, so heights can shrink on resize.
+    const tallest=Math.ceil(Math.max(mobile.matches?0:370,...cards.map(card=>{
+      const style=getComputedStyle(card),inner=card.querySelector('.cap-stack-inner');
+      return inner.getBoundingClientRect().height+parseFloat(style.paddingTop)+parseFloat(style.paddingBottom)+parseFloat(style.borderTopWidth)+parseFloat(style.borderBottomWidth);
+    })));
+    const fits=!reduce.matches&&panelTop+tallest+16<=innerHeight;
+    section.style.setProperty('--cap-card-height',tallest+'px');
+    section.classList.toggle('cap-stack-overlap',fits);
+    schedule();
+  }
+  function scheduleMeasure(){if(!measureFrame)measureFrame=requestAnimationFrame(measure);}
+  function jump(i,focus=false){
+    if(focus)links[i].focus({preventScroll:true});
+    const top=Math.max(0,window.scrollY+anchors[i].getBoundingClientRect().top-panelTop);
+    window.scrollTo({top,behavior:reduce.matches?'instant':'smooth'});
+    history.replaceState(null,'','#cap-detail-'+i);
+  }
+  links.forEach((link,i)=>{
+    link.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();jump(i);});
+    link.addEventListener('keydown',e=>{
+      if(e.altKey||e.ctrlKey||e.metaKey)return;
+      let next;
+      if(e.key==='ArrowRight'||e.key==='ArrowDown')next=(i+1)%links.length;
+      else if(e.key==='ArrowLeft'||e.key==='ArrowUp')next=(i+links.length-1)%links.length;
+      else if(e.key==='Home')next=0;else if(e.key==='End')next=links.length-1;else return;
+      e.preventDefault();jump(next,true);
+    });
+  });
+  links[0].querySelector('.cap-stack-arrow').textContent='→';
+  section.classList.add('cap-stack-ready');
+  if('IntersectionObserver'in window)new IntersectionObserver(entries=>{
+    near=entries[0].isIntersecting;if(near)scheduleMeasure();
+    else if(frame){cancelAnimationFrame(frame);frame=0;}
+  },{rootMargin:'200px 0px'}).observe(section);
+  else near=true;
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',scheduleMeasure,{passive:true});
+  if('ResizeObserver'in window){const observer=new ResizeObserver(scheduleMeasure);observer.observe(header);observer.observe(nav);cards.forEach(card=>observer.observe(card.querySelector('.cap-stack-inner')));}
+  if(document.fonts)document.fonts.ready.then(scheduleMeasure);
+  reduce.addEventListener('change',scheduleMeasure);
+  mobile.addEventListener('change',scheduleMeasure);
+  scheduleMeasure();
 })();
 </script>
 <script>
@@ -2361,11 +2435,7 @@ function autoPaint(p,fade){
   watch(q('.hero-glance .anchor-list'),el=>qa('li',el).forEach((item,i)=>slide(item,i*170)));
   // About A: word fill on the statement only; existing sentence and focus interactions remain.
   watch(q('#about .profile-quote blockquote'),fillStatement);
-  // Capabilities B: copy first, then the existing skills, staggered on panel activation.
-  qa('#capabilities .cap-carousel-panel').forEach(panel=>watchPanel(panel,el=>{
-    rise(q('.cap-carousel-copy',el));
-    qa('.cap-carousel-skills li',el).forEach((item,i)=>rise(item,160+i*55,12));
-  }));
+  // Capability motion is provided by the native sticky scroll stack.
   // Desktop text wipes share the connector clock. Keep the existing mobile entrance.
   watch(q('#approach .approach-grid'),el=>{
     if(!matchMedia('(max-width:899px)').matches)return;

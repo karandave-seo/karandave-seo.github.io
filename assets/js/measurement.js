@@ -43,7 +43,10 @@
     const a = e.target.closest('a[href]');
     if (!a) return;
     const href = a.getAttribute('href') || '';
-    if (href.startsWith('mailto:') || href.startsWith('https://mail.google.com/mail/?')) send('click_email');
+    const capability = a.matches('#capabilities .cap-stack-link') && /^#cap-detail-([0-5])$/.exec(href);
+    if (capability) {
+      if (a.getAttribute('aria-current') !== 'true') send('view_skill', { capability_type: capabilities[+capability[1]] });
+    } else if (href.startsWith('mailto:') || href.startsWith('https://mail.google.com/mail/?')) send('click_email');
     else if (/^https:\/\/www\.linkedin\.com\/in\/karandave-seo\/?$/.test(href)) send('click_linkedin');
     else if (credentials.has(href)) send('verify_certificate', { certificate_type: credentials.get(href) });
     else if (href === '/resume/' && location.pathname === '/') send('open_resume');
@@ -53,11 +56,11 @@
   // The current tab interfaces also activate panels with arrow, Home and End keys.
   document.addEventListener('keydown', e => {
     if (!e.isTrusted || e.altKey || e.ctrlKey || e.metaKey || !(e.target instanceof Element)) return;
-    const b = e.target.closest('button');
+    const b = e.target.closest('button, #capabilities .cap-stack-link');
     if (!b) return;
-    const id = b.getAttribute('aria-controls') || '';
+    const id = b.getAttribute('aria-controls') || (b.matches('#capabilities .cap-stack-link') ? (b.getAttribute('href') || '').slice(1) : '');
     let m, values, name, param;
-    if (b.matches('.cap-trigger') && (m = /^cap-detail-([0-5])$/.exec(id))) {
+    if (b.matches('.cap-trigger, #capabilities .cap-stack-link') && (m = /^cap-detail-([0-5])$/.exec(id))) {
       values = capabilities;
       name = 'view_skill';
       param = 'capability_type';
