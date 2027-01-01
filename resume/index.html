@@ -591,6 +591,17 @@
             "@type": "Organization",
             "name": "Ahrefs"
           }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "SEO Essentials with Semrush Certification Exam",
+          "credentialCategory": "Certificate",
+          "identifier": "hxbof5i9zs65",
+          "url": "https://karandave-seo.github.io/semrush-certificate.webp",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Semrush Academy"
+          }
         }
       ],
       "knowsAbout": [
@@ -691,19 +702,43 @@
 .resume-redesign .education-entry{display:grid;grid-template-columns:minmax(220px,.9fr) minmax(0,1.3fr);gap:25px;padding:12px 0;border-top:1px solid var(--resume-line)}
 .resume-redesign .edu-name h3{font-size:1.05rem;margin-bottom:4px}
 .resume-redesign .edu-name .date{display:block}
-/* Certifications — Side-by-side mini features. */
-.resume-redesign .certificates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.resume-redesign .certificate{min-width:0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start;gap:12px;border-top:2px solid #B8CCE0;padding-top:14px}
-.resume-redesign .credential-heading{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+/* Certifications — desktop gallery (A), mobile credential explorer (C). */
+.resume-redesign .certificates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.resume-redesign .certificate{min-width:0;display:flex;flex-direction:column;gap:18px;border-top:2px solid #B8CCE0;padding-top:16px}
+.resume-redesign .credential{min-width:0;display:flex;flex-direction:column;flex:1}
+.resume-redesign .credential-heading{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px}
 .resume-redesign .credential-heading h3{font-size:1rem;line-height:1.35;margin:0 0 3px}
 .resume-redesign .credential-logo{width:30px;height:30px;display:flex;align-items:center;justify-content:center;flex:none}
 .resume-redesign .credential-logo img,.resume-redesign .credential-logo svg{width:100%;height:100%;object-fit:contain}
 .resume-redesign .credential .issuer{font-size:.75rem;color:#53616C}
 .resume-redesign .credential .credential-meta{font-size:.6875rem;overflow-wrap:anywhere;color:#53616C;margin-bottom:7px}
 .resume-redesign .credential .credential-description{font-size:.8125rem;margin-bottom:10px}
-.resume-redesign .cert-verify{font-size:.75rem;font-weight:700}
-.resume-redesign .certificate-art{min-width:0;background:#F6F8FA;border:1px solid #E0E8EF;border-radius:4px;padding:6px;display:flex;align-items:center;justify-content:center}
-.resume-redesign .certificate-image{display:block;width:100%;height:auto;max-height:150px;object-fit:contain}
+.resume-redesign .cert-verify{font-size:.75rem;font-weight:700;margin-top:auto;align-self:flex-start}
+.resume-redesign .certificate-art{order:-1;min-width:0;height:clamp(150px,17vw,210px);background:#F6F8FA;padding:12px;display:flex;align-items:center;justify-content:center}
+.resume-redesign .certificate-image{display:block;width:100%;height:100%;object-fit:contain}
+.resume-redesign .certificate-tabs{display:none}
+@media screen and (max-width:800px){
+ .resume-redesign .cert-explorer-ready .certificate-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:16px}
+ .resume-redesign .certificate-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:10px 5px;font:inherit;font-size:.75rem;font-weight:600;line-height:1.35;color:#315675;background:transparent;border:0;border-bottom:2px solid #DCE5EF;text-align:center;cursor:pointer;min-width:0;min-height:64px}
+ .resume-redesign .certificate-tabs button[aria-selected="true"]{border-color:#315675;background:#EEF4F7;color:#253E4D}
+ .resume-redesign .certificate-tabs button:focus-visible{outline:2px solid #315675;outline-offset:2px}
+ .resume-redesign .cert-explorer-ready .certificate:not(.is-active){display:none}
+ .resume-redesign .cert-explorer-ready .certificate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:18px;border:0;background:#EEF4F7;padding:18px}
+ .resume-redesign .certificate-art{order:0;height:210px;background:#fff}
+ .resume-redesign .cert-explorer-ready .credential-heading h3{font-family:Georgia,serif;font-size:1.2rem;color:#253E4D}
+ .resume-redesign .cert-explorer-ready .cert-verify{margin-top:6px}
+}
+@media screen and (max-width:520px){
+ .resume-redesign .cert-explorer-ready .certificate{grid-template-columns:minmax(0,1fr);gap:14px;padding:14px}
+ .resume-redesign .certificate-art{height:190px}
+}
+@media print{
+ .resume-redesign .certificate{flex-direction:row;align-items:start;gap:12px}
+ .resume-redesign .certificate-art{order:0;flex:0 0 155px;height:100px;padding:4px}
+}
+@media (forced-colors:active){
+ .resume-redesign .certificate-tabs button[aria-selected="true"]{border-bottom-color:Highlight;color:Highlight}
+}
 /* Selected projects — Research index. */
 .resume-redesign .research-list{display:grid;gap:20px}
 .resume-redesign .research-project{display:grid;grid-template-columns:minmax(125px,210px) minmax(0,1fr);gap:18px;padding:13px 0;border-top:1px solid var(--resume-line);min-width:0;align-items:start}
@@ -737,8 +772,7 @@
 @media screen and (max-width:520px){
  .resume-redesign>.tile{padding:20px 15px}
  .resume-redesign .identity .role,.resume-redesign .summary p{font-size:.8125rem}
- .resume-redesign .expertise-groups,.resume-redesign .certificate,.resume-redesign .research-project{grid-template-columns:minmax(0,1fr)}
- .resume-redesign .certificate-image{max-height:220px}
+ .resume-redesign .expertise-groups,.resume-redesign .research-project{grid-template-columns:minmax(0,1fr)}
  .resume-signoff{flex-wrap:wrap;padding:14px 12px;gap:8px}
  .resume-signoff .footer-links{gap:10px}
 }
@@ -910,9 +944,15 @@
 <p>Contributed to group dissertations on AI-driven marketing models and consumer adoption of electric two-wheelers in Ahmedabad.</p></article>
 </div></section>
 
-<section class="tile certifications span-12" data-variant="d" id="resume-certifications"><h2>Certifications</h2>
+<section class="tile certifications span-12" data-variant="a-c" id="resume-certifications"><h2>Certifications</h2>
+<div class="certificate-tabs" role="tablist" aria-label="Certifications">
+<button type="button" id="cert-tab-0" role="tab" aria-controls="cert-panel-0" aria-selected="true"><span class="credential-logo" aria-hidden="true"><svg aria-hidden="true" focusable="false" class="cert-logo" width="44" height="44" viewbox="0 0 256 284" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" preserveaspectratio="xMidYMid"><g><path d="M256.003159,247.933017 C256.055907,258.030289 251.77298,267.664804 244.241349,274.390297 C236.709718,281.11579 226.653817,284.285366 216.626905,283.094249 C198.58347,280.424364 185.360959,264.722632 185.800619,246.488035 L185.800619,36.8452103 C185.364944,18.5907614 198.619678,2.88144681 216.687112,0.238996295 C226.704325,-0.933476157 236.743571,2.24455542 244.261279,8.9678962 C251.778988,15.691237 256.053811,25.3147619 256.003159,35.4002282 L256.003159,247.933017 Z" fill="#F9AB00"></path><path d="M35.1010243,213.193238 C54.4867848,213.193238 70.2020487,228.908502 70.2020487,248.294263 C70.2020487,267.680023 54.4867848,283.395287 35.1010243,283.395287 C15.7152639,283.395287 0,267.680023 0,248.294263 C0,228.908502 15.7152639,213.193238 35.1010243,213.193238 Z M127.459466,106.806429 C107.981896,107.874068 92.8698765,124.212107 93.3217628,143.713681 L93.3217628,237.998765 C93.3217628,263.58699 104.580582,279.120548 121.077461,282.431965 C131.434034,284.530959 142.185473,281.860819 150.356699,275.160414 C158.527925,268.460009 163.252393,258.439904 163.222912,247.872809 L163.222912,142.088076 C163.240039,132.641687 159.462041,123.584285 152.737293,116.950107 C146.012546,110.315928 136.904752,106.661084 127.459466,106.806429 L127.459466,106.806429 Z" fill="#E37400"></path></g></svg></span><span>Google Skillshop</span></button>
+<button type="button" id="cert-tab-1" role="tab" aria-controls="cert-panel-1" aria-selected="false" tabindex="-1"><span class="credential-logo" aria-hidden="true"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0ibm9uZSIgdmlld0JveD0iMCAwIDEyOCAxMjgiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0ibTI0IDh2MjRoNjR2MTZsLTI2LjEwNCAwLjQ1NmMtMzUuMDk2IDMuMjU2LTQ1Ljg5NiAxMS42MjQtNDUuODk2IDM2LjUwNHY2LjUxMmMwIDE5LjA2NCAxNC4zMjggMjguNTI4IDMyIDI4LjUyOCA3Ljk4NCAwIDE2LjMyLTEuNTYgMjUuMDQtNS45NzZsMTQuOTYtNi4wMjR2MTJoMjR2LTExMnptNjQgNzYtMTguMTEyIDcuNDcyYy02LjI5NiAzLjQ4OC0xMi44MzIgNS4zNDQtMTcuOTIgNS4zNDQtNi4yODggMC0xMS45NjgtMS4xMzYtMTEuOTY4LTguODE2di01LjEyYzAuNDgtOC4xMzYgNy4zNzYtMTEuMTc2IDI2LjI1Ni0xMy4wMzJsMjEuNzQ0LTEuODQ4eiIgZmlsbD0iI2Y4MCIvPjwvc3ZnPg==" alt="" width="30" height="30"></span><span>Ahrefs Academy</span></button>
+<button type="button" id="cert-tab-2" role="tab" aria-controls="cert-panel-2" aria-selected="false" tabindex="-1"><span class="credential-logo" aria-hidden="true"><svg aria-hidden="true" focusable="false" fill="#FF642D" role="img" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Semrush</title>
+<path d="M20.698 11.911c0 .444-.226.516-.79.516-.596 0-.706-.1-.77-.554-.118-1.152-.896-2.13-2.201-2.24-.418-.034-.518-.19-.518-.706 0-.48.074-.708.446-.708 2.265.01 3.833 1.832 3.833 3.69v.002zm3.3 0c0-3.456-2.338-7.11-7.74-7.11H5.52c-.218 0-.354.11-.354.31 0 .109.082.209.156.26.388.31.97.654 1.73 1.036.743.372 1.323.616 1.903.852.246.1.336.208.336.344 0 .19-.136.308-.4.308H.372c-.254 0-.372.164-.372.326 0 .136.044.254.162.372.69.726 1.796 1.596 3.4 2.604 1.466.91 2.98 1.74 4.533 2.492.236.11.308.236.308.372-.008.154-.126.28-.4.28H4.1c-.216 0-.344.12-.344.3 0 .1.08.226.19.326.888.808 2.311 1.688 4.207 2.494 2.53 1.08 5.094 1.721 7.98 1.721 5.465 0 7.867-4.087 7.867-7.289l-.002.002zm-7.133 5.104c-2.794 0-5.132-2.276-5.132-5.114 0-2.794 2.33-5.04 5.132-5.04 2.863 0 5.111 2.24 5.111 5.04a5.086 5.086 0 0 1-5.111 5.114z"></path></svg></span><span>Semrush Academy</span></button>
+</div>
 <div class="certificates">
-<article class="certificate"><div class="credential">
+<article class="certificate is-active" id="cert-panel-0"><div class="credential">
 <div class="credential-heading">
 <span class="credential-logo" aria-hidden="true"><svg aria-hidden="true" focusable="false" class="cert-logo" width="44" height="44" viewbox="0 0 256 284" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" preserveaspectratio="xMidYMid"><g><path d="M256.003159,247.933017 C256.055907,258.030289 251.77298,267.664804 244.241349,274.390297 C236.709718,281.11579 226.653817,284.285366 216.626905,283.094249 C198.58347,280.424364 185.360959,264.722632 185.800619,246.488035 L185.800619,36.8452103 C185.364944,18.5907614 198.619678,2.88144681 216.687112,0.238996295 C226.704325,-0.933476157 236.743571,2.24455542 244.261279,8.9678962 C251.778988,15.691237 256.053811,25.3147619 256.003159,35.4002282 L256.003159,247.933017 Z" fill="#F9AB00"></path><path d="M35.1010243,213.193238 C54.4867848,213.193238 70.2020487,228.908502 70.2020487,248.294263 C70.2020487,267.680023 54.4867848,283.395287 35.1010243,283.395287 C15.7152639,283.395287 0,267.680023 0,248.294263 C0,228.908502 15.7152639,213.193238 35.1010243,213.193238 Z M127.459466,106.806429 C107.981896,107.874068 92.8698765,124.212107 93.3217628,143.713681 L93.3217628,237.998765 C93.3217628,263.58699 104.580582,279.120548 121.077461,282.431965 C131.434034,284.530959 142.185473,281.860819 150.356699,275.160414 C158.527925,268.460009 163.252393,258.439904 163.222912,247.872809 L163.222912,142.088076 C163.240039,132.641687 159.462041,123.584285 152.737293,116.950107 C146.012546,110.315928 136.904752,106.661084 127.459466,106.806429 L127.459466,106.806429 Z" fill="#E37400"></path></g></svg></span><div>
 <h3>Google Analytics Certification</h3>
@@ -922,9 +962,9 @@
 <p class="credential-description">Event-based measurement, reporting, attribution, audiences and marketing analysis.</p>
 <a class="cert-verify" href="https://www.credential.net/43be217d-9d97-42d6-842e-7f0648c3bbb1" target="_blank" rel="noopener noreferrer">Verify credential ↗</a>
 </div>
-<div class="certificate-art"><img src="/google-analytics-certificate.jpg" alt="Karan Dave’s Google Analytics certificate" width="596" height="462" loading="lazy" class="certificate-image"></div></article><article class="certificate"><div class="credential">
+<div class="certificate-art"><img src="/google-analytics-certificate.jpg" alt="Karan Dave’s Google Analytics certificate" width="596" height="462" loading="lazy" class="certificate-image"></div></article><article class="certificate" id="cert-panel-1"><div class="credential">
 <div class="credential-heading">
-<span class="credential-logo" aria-hidden="true"><img class="cert-logo" src="https://www.google.com/s2/favicons?domain=ahrefs.com&amp;sz=64" alt="" width="44" height="44"></span><div>
+<span class="credential-logo" aria-hidden="true"><img class="cert-logo" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0ibm9uZSIgdmlld0JveD0iMCAwIDEyOCAxMjgiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0ibTI0IDh2MjRoNjR2MTZsLTI2LjEwNCAwLjQ1NmMtMzUuMDk2IDMuMjU2LTQ1Ljg5NiAxMS42MjQtNDUuODk2IDM2LjUwNHY2LjUxMmMwIDE5LjA2NCAxNC4zMjggMjguNTI4IDMyIDI4LjUyOCA3Ljk4NCAwIDE2LjMyLTEuNTYgMjUuMDQtNS45NzZsMTQuOTYtNi4wMjR2MTJoMjR2LTExMnptNjQgNzYtMTguMTEyIDcuNDcyYy02LjI5NiAzLjQ4OC0xMi44MzIgNS4zNDQtMTcuOTIgNS4zNDQtNi4yODggMC0xMS45NjgtMS4xMzYtMTEuOTY4LTguODE2di01LjEyYzAuNDgtOC4xMzYgNy4zNzYtMTEuMTc2IDI2LjI1Ni0xMy4wMzJsMjEuNzQ0LTEuODQ4eiIgZmlsbD0iI2Y4MCIvPjwvc3ZnPg==" alt="" width="44" height="44"></span><div>
 <h3>Certified in Ahrefs’ Marketing Platform</h3>
 <p class="issuer">Ahrefs Academy</p>
 </div>
@@ -933,7 +973,18 @@
 <p class="credential-description">Keyword research, backlink analysis and technical SEO audits.</p>
 <a class="cert-verify" href="https://ahrefs.com/academy/certificate/6e52d1c975794d499a972223feb83484" target="_blank" rel="noopener noreferrer">Verify credential ↗</a>
 </div>
-<div class="certificate-art"><img src="/ahrefs-certificate.png" alt="Karan Dave’s Ahrefs Marketing Platform certificate" loading="lazy" class="certificate-image"></div></article>
+<div class="certificate-art"><img src="/ahrefs-certificate.png" alt="Karan Dave’s Ahrefs Marketing Platform certificate" width="1920" height="961" loading="lazy" class="certificate-image"></div></article>
+<article class="certificate" id="cert-panel-2"><div class="credential">
+<div class="credential-heading"><span class="credential-logo" aria-hidden="true"><svg aria-hidden="true" focusable="false" fill="#FF642D" role="img" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Semrush</title>
+<path d="M20.698 11.911c0 .444-.226.516-.79.516-.596 0-.706-.1-.77-.554-.118-1.152-.896-2.13-2.201-2.24-.418-.034-.518-.19-.518-.706 0-.48.074-.708.446-.708 2.265.01 3.833 1.832 3.833 3.69v.002zm3.3 0c0-3.456-2.338-7.11-7.74-7.11H5.52c-.218 0-.354.11-.354.31 0 .109.082.209.156.26.388.31.97.654 1.73 1.036.743.372 1.323.616 1.903.852.246.1.336.208.336.344 0 .19-.136.308-.4.308H.372c-.254 0-.372.164-.372.326 0 .136.044.254.162.372.69.726 1.796 1.596 3.4 2.604 1.466.91 2.98 1.74 4.533 2.492.236.11.308.236.308.372-.008.154-.126.28-.4.28H4.1c-.216 0-.344.12-.344.3 0 .1.08.226.19.326.888.808 2.311 1.688 4.207 2.494 2.53 1.08 5.094 1.721 7.98 1.721 5.465 0 7.867-4.087 7.867-7.289l-.002.002zm-7.133 5.104c-2.794 0-5.132-2.276-5.132-5.114 0-2.794 2.33-5.04 5.132-5.04 2.863 0 5.111 2.24 5.111 5.04a5.086 5.086 0 0 1-5.111 5.114z"></path></svg></span><div>
+<h3>SEO Essentials with Semrush Certification Exam</h3>
+<p class="issuer">Semrush Academy</p>
+</div></div>
+<p class="credential-meta">Credential ID: hxbof5i9zs65</p>
+<p class="credential-description">SEO fundamentals and practical use of Semrush.</p>
+<a class="cert-verify" href="/semrush-certificate.webp" target="_blank" rel="noopener noreferrer">View certificate ↗</a>
+</div>
+<div class="certificate-art"><img src="/semrush-certificate.webp" alt="Karan Dave’s SEO Essentials with Semrush certificate" width="1100" height="850" loading="lazy" decoding="async" class="certificate-image"></div></article>
 </div></section>
 
 <section class="tile projects span-12" data-variant="d" id="resume-projects"><h2>Selected projects</h2>
@@ -995,5 +1046,54 @@
     window.addEventListener('scroll', updateTopbarOnScroll, { passive: true });
     updateTopbarOnScroll();
   </script>
+<script>
+(function(){
+  const section=document.getElementById('resume-certifications');
+  if(!section||!window.matchMedia)return;
+  const tabs=Array.from(section.querySelectorAll('[role="tab"]'));
+  const panels=Array.from(section.querySelectorAll('.certificate'));
+  if(tabs.length!==panels.length||!tabs.length)return;
+  const mobile=window.matchMedia('(max-width: 800px)');
+  let active=0;
+  function select(index,focus){
+    active=index;
+    tabs.forEach((tab,i)=>{
+      tab.setAttribute('aria-selected',String(i===active));
+      tab.tabIndex=i===active?0:-1;
+      panels[i].classList.toggle('is-active',i===active);
+    });
+    if(focus)tabs[active].focus();
+  }
+  function syncMode(){
+    tabs.forEach((tab,i)=>{
+      if(mobile.matches){
+        panels[i].setAttribute('role','tabpanel');
+        panels[i].setAttribute('aria-labelledby',tab.id);
+      }else{
+        panels[i].removeAttribute('role');
+        panels[i].removeAttribute('aria-labelledby');
+      }
+    });
+    section.classList.toggle('cert-explorer-ready',mobile.matches);
+  }
+  tabs.forEach((tab,i)=>{
+    tab.addEventListener('click',()=>select(i,false));
+    tab.addEventListener('keydown',event=>{
+      let next;
+      if(event.key==='ArrowRight')next=(i+1)%tabs.length;
+      else if(event.key==='ArrowLeft')next=(i+tabs.length-1)%tabs.length;
+      else if(event.key==='Home')next=0;
+      else if(event.key==='End')next=tabs.length-1;
+      else return;
+      event.preventDefault();
+      select(next,true);
+    });
+  });
+  select(0,false);
+  syncMode();
+  if(mobile.addEventListener)mobile.addEventListener('change',syncMode);
+  else if(mobile.addListener)mobile.addListener(syncMode);
+})();
+</script>
 </body>
 </html>
